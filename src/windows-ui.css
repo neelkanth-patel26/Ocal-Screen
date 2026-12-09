@@ -1,0 +1,142 @@
+/* Windows 11 / Fluent desktop surfaces. Keep canvas and media styling independent. */
+:root {
+  --radius: 8px;
+  --win-shell: #202020;
+  --win-surface: #272727;
+  --win-raised: #2d2d2d;
+  --win-border: rgba(255,255,255,.08);
+  --win-text: #f5f5f5;
+  --win-muted: #b8b8b8;
+  --win-accent: #60cdff;
+}
+:root.light, :root[data-theme="light"], .light, [data-theme="light"] {
+  --win-shell: #f3f3f3;
+  --win-surface: #fafafa;
+  --win-raised: #fff;
+  --win-border: rgba(0,0,0,.08);
+  --win-text: #1a1a1a;
+  --win-muted: #606060;
+  --win-accent: #0067c0;
+}
+body {
+  font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, select, textarea { font-family: inherit; }
+button:focus-visible, [role="button"]:focus-visible, a:focus-visible {
+  outline: 2px solid var(--win-accent);
+  outline-offset: 2px;
+}
+.win-command-bar {
+  height: 52px;
+  padding: 8px 12px;
+  background: var(--win-shell) !important;
+  border-color: var(--win-border) !important;
+  box-shadow: none !important;
+  gap: 12px;
+}
+.win-command-bar button { border-radius: 4px; font-weight: 400; box-shadow: none; }
+.win-command-bar div.rounded-full { border-radius: 4px; background: transparent; border-color: transparent; box-shadow: none; }
+.win-command-bar span.rounded-full { border-radius: 4px; box-shadow: none; }
+.win-command-bar .animate-pulse { animation: none; }
+.editor-workspace {
+  padding: 6px;
+  gap: 6px;
+  background: var(--win-shell) !important;
+}
+.editor-preview-panel, .editor-timeline-panel, .editor-inspector-shell,
+.light .editor-preview-panel, .light .editor-timeline-panel, .light .editor-inspector-shell {
+  border-radius: 8px;
+  border: 1px solid var(--win-border);
+  background: var(--win-surface);
+  box-shadow: none;
+}
+.editor-inspector-shell button:not([role="switch"]), .editor-settings-rail button:not([role="switch"]),
+.editor-timeline-panel button:not([role="switch"]) { border-radius: 4px; box-shadow: none; }
+.editor-inspector-shell .editor-panel-section, .editor-settings-rail .editor-panel-section {
+  border-radius: 6px;
+  box-shadow: none;
+  border-color: var(--win-border);
+}
+.editor-resize-handle, .editor-resize-handle-col { background: transparent; }
+.editor-resize-handle > div, .editor-resize-handle-col > div { background: var(--win-border); }
+[role="dialog"] { border-radius: 8px !important; box-shadow: 0 16px 48px #0005; }
+[role="menu"], [role="listbox"], [data-radix-popper-content-wrapper] > div {
+  border-radius: 8px;
+  backdrop-filter: blur(24px);
+}
+[role="menuitem"], [role="option"] { border-radius: 4px; }
+[role="tablist"] { border-radius: 4px; box-shadow: none; }
+[role="tab"] { position: relative; border-radius: 4px; box-shadow: none !important; }
+[role="tab"][data-state="active"]::after {
+  content: ""; position: absolute; bottom: 0; left: 28%; right: 28%;
+  height: 3px; border-radius: 3px; background: var(--active-accent-color, var(--win-accent));
+}
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), textarea {
+  border-radius: 4px; box-shadow: none;
+  border-bottom: 1px solid var(--win-muted);
+}
+input:focus-visible, textarea:focus-visible { border-bottom: 2px solid var(--win-accent); }
+.win-home-root { background: var(--win-shell) !important; color: var(--win-text); }
+.win-home {
+  display: grid; grid-template-columns: 220px minmax(0,1fr); height: 100%;
+  color: var(--win-text); background: var(--win-shell);
+  font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif;
+}
+.win-navigation { display: flex; flex-direction: column; gap: 4px; padding: 24px 12px 16px; }
+.win-nav-heading { padding: 0 12px 14px; font-size: 12px; color: var(--win-muted); }
+.win-navigation > button, .win-nav-bottom > button { justify-content: flex-start; padding: 10px 12px; gap: 12px; font-weight: 400; }
+.win-navigation .win-nav-selected { position: relative; background: var(--win-border); }
+.win-nav-selected::before { content: ""; position: absolute; left: 0; height: 18px; width: 3px; background: var(--win-accent); border-radius: 3px; }
+.win-nav-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 16px; }
+.win-nav-bottom > span { font-size: 11px; color: var(--win-muted); padding-left: 12px; }
+.win-home-content {
+  display: flex; flex-direction: column; overflow-y: auto; padding: 36px clamp(24px,4vw,64px) 20px;
+  margin: 0 6px 6px 0; border: 1px solid var(--win-border); border-radius: 8px;
+  background: var(--win-surface);
+}
+.win-home-heading h1 { font-size: 28px; line-height: 36px; font-weight: 600; margin: 0 0 8px; }
+.win-home-heading p, .win-start-panel p { color: var(--win-muted); font-size: 14px; margin: 0; }
+.win-start-panel { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; padding: 24px; margin-top: 28px; border: 1px solid var(--win-border); border-radius: 8px; background: var(--win-raised); }
+.win-start-panel h2 { font-size: 19px; font-weight: 600; margin-bottom: 6px; }
+.win-start-panel > button { margin-left: auto; white-space: nowrap; }
+.win-app-icon { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 12px; background: linear-gradient(145deg,#158bd8,#005a9e); color: white; flex-shrink: 0; }
+.win-section-heading { font-size: 16px; font-weight: 600; margin: 28px 0 12px; }
+.win-action-list { display: flex; flex-direction: column; gap: 4px; }
+.win-action-row { display: flex; align-items: center; text-align: left; gap: 18px; padding: 18px 20px; width: 100%; border: 1px solid var(--win-border); border-radius: 6px; background: var(--win-raised); color: var(--win-text); transition: background .12s; }
+.win-action-row:hover { background: var(--win-shell); }
+.win-action-row:active { opacity: .8; }
+.win-action-icon { color: var(--win-accent); display: flex; }
+.win-action-row strong { display: block; font-size: 14px; font-weight: 600; }
+.win-action-row small { display: block; font-size: 12px; color: var(--win-muted); margin-top: 4px; }
+.win-action-row > svg:last-child { margin-left: auto; color: var(--win-muted); }
+.win-action-row kbd { margin-left: auto; white-space: nowrap; font: 11px "Segoe UI", sans-serif; color: var(--win-muted); border: 1px solid var(--win-border); border-bottom-width: 2px; border-radius: 4px; padding: 3px 7px; }
+.win-action-row > kbd + svg:last-child { margin-left: 0; }
+.win-drop-area { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 16px; margin-top: 20px; border: 1px dashed var(--win-border); border-radius: 8px; color: var(--win-muted); font-size: 13px; }
+.win-drop-area small { font-size: 11px; }
+.win-home-footer { display: flex; justify-content: space-between; gap: 16px; font-size: 11px; color: var(--win-muted); padding-top: 24px; margin-top: auto; }
+.win-status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #6ccb5f; margin-right: 6px; }
+@media (max-width: 1000px) {
+  .win-home { grid-template-columns: 180px minmax(0,1fr); }
+  .win-home-content { padding: 24px; }
+  .win-start-panel { gap: 12px; padding: 18px; }
+  .win-start-panel > button { margin-left: 72px; }
+  .win-command-bar { gap: 4px; }
+  .win-command-bar button { padding-left: 8px; padding-right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+.win-playback { background: var(--win-raised) !important; border-color: var(--win-border) !important; box-shadow: none !important; border-radius: 6px; }
+.win-playback button { border-radius: 4px; box-shadow: none; }
+.editor-settings-rail > div, .editor-inspector-shell > div { background-color: var(--win-surface); }
+.win-command-bar { height: 92px; flex-wrap: wrap; align-content: space-between; padding-top: 8px; }
+.win-command-bar > div:first-child { width: 100%; height: 28px; }
+.win-command-bar > div:last-child { width: 100%; margin-right: 0; justify-content: flex-end; height: 36px; }
+.win-command-bar .win-export-button { background: #0067c0; color: #fff; }
+.win-command-bar .win-export-button:hover { background: #1975c5; }
+@media (max-width: 1000px) {
+  .win-command-bar > div:last-child { gap: 4px; }
+  .win-command-bar button { font-size: 11px; padding-left: 6px; padding-right: 6px; }
+}

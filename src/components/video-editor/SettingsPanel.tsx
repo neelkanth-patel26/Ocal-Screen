@@ -38,6 +38,7 @@ import {
 	X,
 } from "lucide-react";
 import { type ComponentType, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { toast } from "sonner";
 import defaultCursorPreviewUrl from "@/assets/cursors/Cursor=Default.svg";
 import {
@@ -202,7 +203,7 @@ function Zoom2DFocusPad({
 				onPointerUp={handlePointerUp}
 				onPointerCancel={handlePointerUp}
 				className={cn(
-					"relative w-full aspect-[16/9] rounded-2xl border cursor-crosshair select-none overflow-hidden transition-all shadow-inner",
+					"relative w-full aspect-[16/9] rounded-lg border cursor-crosshair select-none overflow-hidden transition-all shadow-inner",
 					isLight
 						? "bg-slate-100 border-slate-200 hover:border-slate-300"
 						: "bg-black/40 border-white/[0.08] hover:border-white/[0.14]",
@@ -645,7 +646,7 @@ function WallpaperSwatch({
 	return (
 		<div
 			className={cn(
-				"w-full aspect-square rounded-2xl border-2 p-0.5 overflow-hidden cursor-pointer transition-all duration-200 shadow-sm hover:scale-[1.03] relative group",
+				"w-full aspect-square rounded-lg border-2 p-0.5 overflow-hidden cursor-pointer transition-all duration-200 shadow-sm hover:scale-[1.03] relative group",
 				isSelected
 					? "ring-2 ring-offset-2 ring-offset-[#121214]"
 					: isLight
@@ -660,7 +661,7 @@ function WallpaperSwatch({
 			onClick={onClick}
 			role="button"
 		>
-			{!loaded && <div className="absolute inset-0 bg-white/[0.05] animate-pulse rounded-xl" />}
+			{!loaded && <div className="absolute inset-0 bg-white/[0.05] animate-pulse rounded-md" />}
 			<img
 				src={previewUrl}
 				alt="Wallpaper preview"
@@ -668,7 +669,7 @@ function WallpaperSwatch({
 				decoding="async"
 				onLoad={() => setLoaded(true)}
 				className={cn(
-					"w-full h-full object-cover rounded-xl select-none pointer-events-none transition-transform duration-300 group-hover:scale-105",
+					"w-full h-full object-cover rounded-md select-none pointer-events-none transition-transform duration-300 group-hover:scale-105",
 					loaded ? "opacity-100" : "opacity-0",
 				)}
 			/>
@@ -1213,7 +1214,8 @@ export function SettingsPanel({
 	return (
 		<div
 			style={{ "--active-accent-color": activeAccent.hex } as React.CSSProperties}
-			className={`editor-inspector-shell flex min-w-0 flex-col h-full overflow-hidden border-l ${
+			data-tool={activePanelMode}
+			className={`studio-toolbox editor-inspector-shell flex min-w-0 flex-col h-full overflow-hidden border-l ${
 				isLight
 					? "bg-white border-[#e4e4e7] text-[#18181b]"
 					: "bg-[#09090c] border-white/10 text-slate-200"
@@ -1222,13 +1224,13 @@ export function SettingsPanel({
 			{/* Top Horizontal Navigation Segmented Tabs */}
 			<div
 				className={cn(
-					"p-2 border-b flex items-center justify-between gap-1.5 shrink-0 backdrop-blur-md",
+					"studio-tool-navigation p-2 border-b flex items-center justify-between gap-1.5 shrink-0",
 					isLight ? "bg-white/80 border-[#e4e4e7]" : "bg-[#090a0f]/80 border-white/[0.08]",
 				)}
 			>
 				<div
 					className={cn(
-						"flex items-center gap-1 p-1 rounded-2xl border flex-1 overflow-hidden shadow-2xs",
+						"desktop-choicebar studio-tool-list flex items-center gap-1 p-1 rounded-lg border flex-1 overflow-hidden",
 						isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-white/[0.03] border-white/[0.06]",
 					)}
 				>
@@ -1240,24 +1242,16 @@ export function SettingsPanel({
 								key={mode.id}
 								type="button"
 								title={mode.label}
+								aria-label={mode.label}
+								aria-pressed={isActive}
 								disabled={mode.disabled}
 								onClick={() => {
 									if (mode.id === "layout" && mode.disabled) return;
 									setActivePanelMode(mode.id);
 									if (mode.id === "export") onExportPanelOpen?.();
 								}}
-								style={
-									isActive
-										? {
-												backgroundColor: activeAccent.hex,
-												borderColor: activeAccent.hex,
-												color: activeAccent.textHex,
-												boxShadow: `0 2px 10px ${activeAccent.hex}50`,
-											}
-										: undefined
-								}
 								className={cn(
-									"flex items-center justify-center transition-all duration-200 shrink-0 cursor-pointer select-none whitespace-nowrap rounded-xl border",
+									"flex items-center justify-center transition-all duration-200 shrink-0 cursor-pointer select-none whitespace-nowrap rounded-md border",
 									isActive
 										? "gap-1.5 px-3 py-1.5 text-xs font-bold border-transparent shadow-sm"
 										: "w-7 h-7 p-0 border-transparent text-slate-400 hover:text-white hover:bg-zinc-800",
@@ -1269,36 +1263,30 @@ export function SettingsPanel({
 								)}
 							>
 								<Icon className="w-3.5 h-3.5 shrink-0" />
-								{isActive && <span>{mode.shortLabel}</span>}
+								<span>{mode.shortLabel}</span>
 							</button>
 						);
 					})}
-				</div>
-
-				<div className="flex items-center gap-1 shrink-0">
 					<button
 						type="button"
 						title={t("crop.cropVideo")}
+						aria-label={t("crop.cropVideo")}
+						aria-pressed={showCropDropdown}
 						onClick={handleCropToggle}
-						className={cn(
-							"flex h-8 w-8 items-center justify-center rounded-xl border transition-all shrink-0 cursor-pointer shadow-2xs",
-							cropRegion
-								? "border-amber-400/50 bg-amber-500/10 text-amber-400"
-								: isLight
-									? "border-[#e4e4e7] bg-white text-slate-700 hover:bg-[#f4f4f5] hover:text-black"
-									: "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white hover:border-white/20",
-						)}
 					>
-						<Crop className="h-3.5 w-3.5" />
+						<Crop className="w-4 h-4" />
+						<span>Crop</span>
 					</button>
+				</div>
 
+				<div className="flex items-center gap-1 shrink-0">
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
 							<button
 								type="button"
 								title="Help & Support"
 								className={cn(
-									"flex h-8 w-8 items-center justify-center rounded-xl border transition-all shrink-0 cursor-pointer shadow-2xs",
+									"flex h-8 w-8 items-center justify-center rounded-md border transition-all shrink-0 cursor-pointer shadow-2xs",
 									isLight
 										? "border-[#e4e4e7] bg-white text-slate-700 hover:bg-[#f4f4f5] hover:text-black"
 										: "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white hover:border-white/20",
@@ -1357,7 +1345,7 @@ export function SettingsPanel({
 			{/* Inspector Section Header */}
 			<div
 				className={cn(
-					"px-3.5 py-2 border-b flex items-center justify-between shrink-0",
+					"studio-tool-heading px-3.5 py-2 border-b flex items-center justify-between shrink-0",
 					isLight ? "bg-slate-50/70 border-[#e4e4e7]" : "bg-white/[0.02] border-white/[0.05]",
 				)}
 			>
@@ -1366,7 +1354,7 @@ export function SettingsPanel({
 						className="w-2 h-2 rounded-full shrink-0"
 						style={{
 							backgroundColor: activeAccent.hex,
-							boxShadow: `0 0 8px ${activeAccent.hex}80`,
+							boxShadow: "none",
 						}}
 					/>
 					<span
@@ -1388,11 +1376,11 @@ export function SettingsPanel({
 				</div>
 			</div>
 
-			<div className="flex-1 overflow-y-auto custom-scrollbar p-3.5 pb-2">
+			<div className="desktop-properties studio-tool-content flex-1 overflow-y-auto custom-scrollbar p-3.5 pb-2">
 				{zoomEnabled && (
 					<div
 						className={cn(
-							"p-3.5 rounded-xl border space-y-3.5 shadow-xs mb-3 transition-colors",
+							"desktop-property-section p-3.5 rounded-md border space-y-3.5 shadow-xs mb-3 transition-colors",
 							isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-white/5 border-white/10",
 						)}
 					>
@@ -1444,7 +1432,7 @@ export function SettingsPanel({
 												: undefined
 										}
 										className={cn(
-											"h-8 w-full rounded-xl border px-1 text-center transition-all duration-150 cursor-pointer font-bold text-xs shadow-2xs",
+											"h-8 w-full rounded-md border px-1 text-center transition-all duration-150 cursor-pointer font-bold text-xs shadow-2xs",
 											isActive
 												? "shadow-sm scale-[1.03]"
 												: isLight
@@ -1516,7 +1504,7 @@ export function SettingsPanel({
 									</span>
 									<div
 										className={cn(
-											"grid w-32 grid-cols-2 gap-1 rounded-xl border p-1",
+											"desktop-choicebar grid w-32 grid-cols-2 gap-1 rounded-md border p-1",
 											isLight ? "bg-white border-[#e4e4e7]" : "bg-white/5 border-white/10",
 										)}
 									>
@@ -1534,7 +1522,7 @@ export function SettingsPanel({
 																	backgroundColor: activeAccent.hex,
 																	borderColor: activeAccent.hex,
 																	color: activeAccent.textHex,
-																	boxShadow: `0 2px 8px ${activeAccent.hex}40`,
+																	boxShadow: "none",
 																}
 															: undefined
 													}
@@ -1584,7 +1572,7 @@ export function SettingsPanel({
 								}}
 								onBlur={() => onZoomPreviewEnd()}
 								className={cn(
-									"h-8 w-full select-none rounded-xl border flex items-center justify-center gap-2 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-[0.98]",
+									"h-8 w-full select-none rounded-md border flex items-center justify-center gap-2 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-[0.98]",
 									isLight
 										? "border-[#e4e4e7] bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900"
 										: "border-white/10 bg-white/5 text-slate-200 hover:bg-white/10 hover:text-white",
@@ -1727,7 +1715,7 @@ export function SettingsPanel({
 													: undefined
 											}
 											className={cn(
-												"h-8 w-full rounded-xl border text-center transition-all cursor-pointer font-bold text-xs shadow-2xs capitalize",
+												"h-8 w-full rounded-md border text-center transition-all cursor-pointer font-bold text-xs shadow-2xs capitalize",
 												isActive
 													? "shadow-sm scale-[1.03]"
 													: isLight
@@ -1747,7 +1735,7 @@ export function SettingsPanel({
 							type="button"
 							onClick={handleDeleteClick}
 							className={cn(
-								"h-9 w-full rounded-xl border flex items-center justify-center gap-2 text-xs font-bold transition-all cursor-pointer mt-2 shadow-2xs active:scale-[0.98]",
+								"h-9 w-full rounded-md border flex items-center justify-center gap-2 text-xs font-bold transition-all cursor-pointer mt-2 shadow-2xs active:scale-[0.98]",
 								isLight
 									? "bg-red-50 text-red-600 border-red-200 hover:bg-red-100 hover:border-red-300"
 									: "bg-red-500/15 border-red-500/30 text-red-400 hover:bg-red-500/25 hover:border-red-500/40",
@@ -2014,7 +2002,7 @@ export function SettingsPanel({
 																		backgroundColor: activeAccent.hex,
 																		borderColor: activeAccent.hex,
 																		color: activeAccent.textHex,
-																		boxShadow: `0 2px 8px ${activeAccent.hex}40`,
+																		boxShadow: "none",
 																	}
 																: undefined
 														}
@@ -2128,7 +2116,7 @@ export function SettingsPanel({
 											{/* Background Blur Card */}
 											<div
 												className={cn(
-													"flex items-center justify-between p-3.5 rounded-2xl border transition-all duration-200 shadow-xs",
+													"desktop-property-section flex items-center justify-between p-3.5 rounded-lg border transition-all duration-200 shadow-xs",
 													isLight
 														? "bg-white/90 border-slate-200 hover:border-slate-300"
 														: "bg-white/[0.04] border-white/[0.08] hover:border-white/[0.14]",
@@ -2136,7 +2124,7 @@ export function SettingsPanel({
 											>
 												<div className="flex items-center gap-3">
 													<div
-														className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border"
+														className="w-8 h-8 rounded-md flex items-center justify-center shrink-0 border"
 														style={{
 															backgroundColor: `${activeAccent.hex}14`,
 															borderColor: `${activeAccent.hex}28`,
@@ -2169,7 +2157,7 @@ export function SettingsPanel({
 											{/* Grouped Controls Container */}
 											<div
 												className={cn(
-													"p-4 rounded-2xl border space-y-4 shadow-xs",
+													"desktop-property-section p-4 rounded-lg border space-y-4 shadow-xs",
 													isLight
 														? "bg-white/90 border-slate-200"
 														: "bg-white/[0.04] border-white/[0.08]",
@@ -2360,7 +2348,7 @@ export function SettingsPanel({
 											{/* Color Grading & Creative Looks */}
 											<div
 												className={cn(
-													"p-4 rounded-2xl border space-y-4 shadow-xs",
+													"desktop-property-section p-4 rounded-lg border space-y-4 shadow-xs",
 													isLight
 														? "bg-white/90 border-slate-200"
 														: "bg-white/[0.04] border-white/[0.08]",
@@ -2409,7 +2397,7 @@ export function SettingsPanel({
 																	color: isSelected ? activeAccent.hex : undefined,
 																}}
 																className={cn(
-																	"flex flex-col items-center justify-center p-2 rounded-xl border text-center transition-all cursor-pointer",
+																	"desktop-property-section flex flex-col items-center justify-center p-2 rounded-md border text-center transition-all cursor-pointer",
 																	isSelected
 																		? "shadow-xs font-bold scale-[1.02]"
 																		: isLight
@@ -2609,7 +2597,7 @@ export function SettingsPanel({
 											{/* Cursor FX Card */}
 											<div
 												className={cn(
-													"p-4 rounded-2xl border space-y-4 shadow-xs",
+													"desktop-property-section p-4 rounded-lg border space-y-4 shadow-xs",
 													isLight
 														? "bg-white/90 border-slate-200"
 														: "bg-white/[0.04] border-white/[0.08]",
@@ -2728,14 +2716,14 @@ export function SettingsPanel({
 											{!showCursorSettings && (
 												<div
 													className={cn(
-														"p-3.5 rounded-2xl border flex items-start gap-3 shadow-xs mb-3",
+														"desktop-property-section p-3.5 rounded-lg border flex items-start gap-3 shadow-xs mb-3",
 														isLight
 															? "bg-amber-50/90 border-amber-200/90 text-amber-900"
 															: "bg-amber-500/10 border-amber-500/20 text-amber-200",
 													)}
 												>
 													<div
-														className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border mt-0.5"
+														className="w-8 h-8 rounded-md flex items-center justify-center shrink-0 border mt-0.5"
 														style={{
 															backgroundColor: "rgba(245, 158, 11, 0.15)",
 															borderColor: "rgba(245, 158, 11, 0.3)",
@@ -2757,7 +2745,7 @@ export function SettingsPanel({
 											{/* Toggle Row */}
 											<div
 												className={cn(
-													"flex items-center justify-between p-3.5 rounded-2xl border transition-all duration-200 shadow-xs",
+													"desktop-property-section flex items-center justify-between p-3.5 rounded-lg border transition-all duration-200 shadow-xs",
 													isLight
 														? "bg-white/90 border-slate-200 hover:border-slate-300"
 														: "bg-white/[0.04] border-white/[0.08] hover:border-white/[0.14]",
@@ -2765,7 +2753,7 @@ export function SettingsPanel({
 											>
 												<div className="flex items-center gap-3">
 													<div
-														className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border"
+														className="w-8 h-8 rounded-md flex items-center justify-center shrink-0 border"
 														style={{
 															backgroundColor: `${activeAccent.hex}14`,
 															borderColor: `${activeAccent.hex}28`,
@@ -2801,7 +2789,7 @@ export function SettingsPanel({
 											{showCursor && (
 												<div
 													className={cn(
-														"p-4 rounded-2xl border space-y-4 shadow-xs",
+														"desktop-property-section p-4 rounded-lg border space-y-4 shadow-xs",
 														isLight
 															? "bg-white/90 border-slate-200"
 															: "bg-white/[0.04] border-white/[0.08]",
@@ -2822,7 +2810,7 @@ export function SettingsPanel({
 																{cursorTrackingMode}
 															</span>
 														</div>
-														<div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl border bg-black/20 border-white/[0.08]">
+														<div className="desktop-choicebar grid grid-cols-3 gap-1.5 p-1 rounded-md border bg-black/20 border-white/[0.08]">
 															{(
 																[
 																	{ id: "cinematic", label: "Cinematic" },
@@ -2981,7 +2969,7 @@ export function SettingsPanel({
 																						: undefined,
 																				}}
 																				className={cn(
-																					"flex items-center justify-center h-10 rounded-xl border transition-all duration-150 cursor-pointer group",
+																					"flex items-center justify-center h-10 rounded-md border transition-all duration-150 cursor-pointer group",
 																					isSelected
 																						? "scale-105"
 																						: isLight
@@ -3181,7 +3169,7 @@ export function SettingsPanel({
 								<AccordionContent className="pb-3">
 									<div
 										className={cn(
-											"flex items-center p-1 rounded-xl border mb-3 transition-all",
+											"desktop-choicebar flex items-center p-1 rounded-md border mb-3 transition-all",
 											isLight ? "bg-slate-100 border-slate-200" : "bg-[#18181b] border-zinc-700",
 										)}
 									>
@@ -3200,7 +3188,7 @@ export function SettingsPanel({
 																	backgroundColor: activeAccent.hex,
 																	borderColor: activeAccent.hex,
 																	color: activeAccent.textHex,
-																	boxShadow: `0 2px 8px ${activeAccent.hex}40`,
+																	boxShadow: "none",
 																}
 															: undefined
 													}
@@ -3235,7 +3223,7 @@ export function SettingsPanel({
 													type="button"
 													onClick={() => fileInputRef.current?.click()}
 													className={cn(
-														"w-full flex items-center justify-between px-3 py-2.5 rounded-2xl border transition-all cursor-pointer group shadow-xs",
+														"w-full flex items-center justify-between px-3 py-2.5 rounded-lg border transition-all cursor-pointer group shadow-xs",
 														isLight
 															? "bg-slate-50/90 border-slate-200 hover:border-slate-300 hover:bg-white text-slate-800"
 															: "bg-white/[0.02] border-white/[0.08] hover:border-white/20 hover:bg-white/[0.05] text-slate-200",
@@ -3274,7 +3262,7 @@ export function SettingsPanel({
 															<div
 																key={`custom-${idx}`}
 																className={cn(
-																	"w-full aspect-square rounded-2xl border-2 p-0.5 overflow-hidden cursor-pointer transition-all duration-200 relative group shadow-sm hover:scale-[1.03]",
+																	"w-full aspect-square rounded-lg border-2 p-0.5 overflow-hidden cursor-pointer transition-all duration-200 relative group shadow-sm hover:scale-[1.03]",
 																	isSelected
 																		? "ring-2 ring-offset-2 ring-offset-[#121214]"
 																		: isLight
@@ -3293,7 +3281,7 @@ export function SettingsPanel({
 																<img
 																	src={imageUrl}
 																	alt="Custom wallpaper"
-																	className="w-full h-full object-cover rounded-xl select-none pointer-events-none transition-transform duration-300 group-hover:scale-105"
+																	className="w-full h-full object-cover rounded-md select-none pointer-events-none transition-transform duration-300 group-hover:scale-105"
 																/>
 																<button
 																	onClick={(e) => handleRemoveCustomImage(imageUrl, e)}
@@ -3357,7 +3345,7 @@ export function SettingsPanel({
 														<div
 															key={g}
 															className={cn(
-																"w-full aspect-square rounded-2xl border-2 p-0.5 overflow-hidden cursor-pointer transition-all duration-200 shadow-sm hover:scale-[1.04] relative group",
+																"w-full aspect-square rounded-lg border-2 p-0.5 overflow-hidden cursor-pointer transition-all duration-200 shadow-sm hover:scale-[1.04] relative group",
 																isSelected
 																	? "ring-2 ring-offset-2 ring-offset-[#121214]"
 																	: isLight
@@ -3380,7 +3368,7 @@ export function SettingsPanel({
 															role="button"
 														>
 															<div
-																className="w-full h-full rounded-xl select-none pointer-events-none transition-transform duration-300 group-hover:scale-105"
+																className="w-full h-full rounded-md select-none pointer-events-none transition-transform duration-300 group-hover:scale-105"
 																style={{ background: g }}
 															/>
 															{isSelected && (
@@ -3409,7 +3397,7 @@ export function SettingsPanel({
 									{/* AI Auto-Zoom Engine Card */}
 									<div
 										className={cn(
-											"p-4 rounded-2xl border space-y-4 shadow-xs",
+											"desktop-property-section p-4 rounded-lg border space-y-4 shadow-xs",
 											isLight
 												? "bg-white/90 border-slate-200"
 												: "bg-white/[0.04] border-white/[0.08]",
@@ -3418,7 +3406,7 @@ export function SettingsPanel({
 										<div className="flex items-center justify-between">
 											<div className="flex items-center gap-2.5">
 												<div
-													className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border"
+													className="w-8 h-8 rounded-md flex items-center justify-center shrink-0 border"
 													style={{
 														backgroundColor: `${activeAccent.hex}14`,
 														borderColor: `${activeAccent.hex}28`,
@@ -3469,7 +3457,7 @@ export function SettingsPanel({
 											<Button
 												type="button"
 												onClick={() => onGenerateAIZooms?.()}
-												className="flex-1 h-9 rounded-xl font-bold text-xs gap-2 shadow-xs transition-transform active:scale-[0.98] cursor-pointer"
+												className="flex-1 h-9 rounded-md font-bold text-xs gap-2 shadow-xs transition-transform active:scale-[0.98] cursor-pointer"
 												style={{
 													backgroundColor: activeAccent.hex,
 													color: activeAccent.textHex,
@@ -3484,7 +3472,7 @@ export function SettingsPanel({
 													variant="outline"
 													onClick={onClearAutoZooms}
 													className={cn(
-														"h-9 px-3 rounded-xl font-bold text-xs gap-1.5 transition-all cursor-pointer",
+														"h-9 px-3 rounded-md font-bold text-xs gap-1.5 transition-all cursor-pointer",
 														isLight
 															? "border-slate-200 text-slate-600 hover:bg-slate-100"
 															: "border-white/10 text-zinc-300 hover:bg-white/10 hover:text-white",
@@ -3516,7 +3504,7 @@ export function SettingsPanel({
 													{autoZoomIntensity}
 												</span>
 											</div>
-											<div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl border bg-black/20 border-white/[0.08]">
+											<div className="desktop-choicebar grid grid-cols-3 gap-1.5 p-1 rounded-md border bg-black/20 border-white/[0.08]">
 												{(
 													[
 														{ id: "subtle", label: "Subtle", scale: "1.35×" },
@@ -3578,7 +3566,7 @@ export function SettingsPanel({
 															: "Centered"}
 												</span>
 											</div>
-											<div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl border bg-black/20 border-white/[0.08]">
+											<div className="desktop-choicebar grid grid-cols-3 gap-1.5 p-1 rounded-md border bg-black/20 border-white/[0.08]">
 												{(
 													[
 														{ id: "predictive", label: "Predictive" },
@@ -3647,7 +3635,7 @@ export function SettingsPanel({
 									{/* Waveform Card */}
 									<div
 										className={cn(
-											"p-4 rounded-2xl border space-y-2 shadow-xs",
+											"desktop-property-section p-4 rounded-lg border space-y-2 shadow-xs",
 											isLight
 												? "bg-white/90 border-slate-200"
 												: "bg-white/[0.04] border-white/[0.08]",
@@ -3687,18 +3675,18 @@ export function SettingsPanel({
 						{/* Hero Overview Card */}
 						<div
 							className={cn(
-								"p-4 rounded-2xl border space-y-3 shadow-xs relative overflow-hidden transition-all",
+								"desktop-property-section p-4 rounded-lg border space-y-3 shadow-xs relative overflow-hidden transition-all",
 								isLight ? "bg-white border-[#e4e4e7]" : "bg-white/[0.03] border-white/10",
 							)}
 						>
 							<div
-								className="absolute -right-8 -top-8 w-28 h-28 rounded-full blur-2xl pointer-events-none opacity-20"
+								className="desktop-decoration absolute -right-8 -top-8 w-28 h-28 rounded-full blur-2xl pointer-events-none opacity-20"
 								style={{ backgroundColor: activeAccent.hex }}
 							/>
 
 							<div className="flex items-center gap-3">
 								<div
-									className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm"
+									className="w-10 h-10 rounded-md flex items-center justify-center shrink-0 shadow-sm"
 									style={{
 										backgroundColor: `${activeAccent.hex}20`,
 										borderColor: `${activeAccent.hex}40`,
@@ -3740,7 +3728,7 @@ export function SettingsPanel({
 									>
 										{exportFormat === "gif"
 											? "Optimized looping GIF for instant sharing"
-											: "Lossless H.264 video with crystal-clear audio"}
+											: "H.264 video with audio"}
 									</p>
 								</div>
 							</div>
@@ -3748,7 +3736,7 @@ export function SettingsPanel({
 							{/* Spec details chip grid */}
 							<div
 								className={cn(
-									"grid grid-cols-3 gap-1.5 p-2 rounded-xl border text-center",
+									"desktop-property-section grid grid-cols-3 gap-1.5 p-2 rounded-md border text-center",
 									isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-black/30 border-white/5",
 								)}
 							>
@@ -3794,132 +3782,23 @@ export function SettingsPanel({
 							</div>
 						</div>
 
-						{/* Format Selector Cards */}
-						<div className="space-y-1.5">
-							<label
-								className={cn(
-									"text-[10px] font-bold uppercase tracking-wider block px-1",
-									isLight ? "text-slate-500" : "text-slate-400",
-								)}
-							>
-								Export Format
-							</label>
-							<div className="grid grid-cols-2 gap-2">
-								{/* MP4 Card */}
+						<div className="desktop-export-format">
+							<span>File format</span>
+							<div className="desktop-commandbar" aria-label="Export format">
 								<button
 									type="button"
+									aria-pressed={exportFormat === "mp4"}
 									onClick={() => onExportFormatChange?.("mp4")}
-									className={cn(
-										"p-3 rounded-2xl border text-left transition-all cursor-pointer relative shadow-xs",
-										exportFormat === "mp4"
-											? "shadow-sm scale-[1.01]"
-											: isLight
-												? "bg-white border-[#e4e4e7] hover:border-slate-300 text-slate-700"
-												: "bg-white/[0.02] border-white/10 hover:border-white/20 hover:bg-white/[0.04] text-slate-300",
-									)}
-									style={
-										exportFormat === "mp4"
-											? {
-													backgroundColor: `${activeAccent.hex}12`,
-													borderColor: activeAccent.hex,
-												}
-											: undefined
-									}
 								>
-									<div className="flex items-center justify-between mb-2">
-										<div
-											className="w-8 h-8 rounded-xl flex items-center justify-center"
-											style={{
-												backgroundColor:
-													exportFormat === "mp4"
-														? `${activeAccent.hex}25`
-														: isLight
-															? "#f4f4f5"
-															: "rgba(255,255,255,0.06)",
-												color: exportFormat === "mp4" ? activeAccent.hex : "inherit",
-											}}
-										>
-											<Film className="w-4 h-4" />
-										</div>
-										{exportFormat === "mp4" && (
-											<div
-												className="w-4 h-4 rounded-full flex items-center justify-center"
-												style={{ backgroundColor: activeAccent.hex, color: activeAccent.textHex }}
-											>
-												<Check className="w-2.5 h-2.5" />
-											</div>
-										)}
-									</div>
-									<div
-										className={cn(
-											"text-xs font-bold leading-tight",
-											exportFormat === "mp4" ? (isLight ? "text-slate-900" : "text-white") : "",
-										)}
-									>
-										MP4 Video
-									</div>
-									<div className="text-[10px] text-slate-400 font-medium mt-0.5">
-										Universal high quality
-									</div>
+									<Film size={14} /> MP4 video
 								</button>
-
-								{/* GIF Card */}
 								<button
 									type="button"
 									data-testid={getTestId("gif-format-button")}
+									aria-pressed={exportFormat === "gif"}
 									onClick={() => onExportFormatChange?.("gif")}
-									className={cn(
-										"p-3 rounded-2xl border text-left transition-all cursor-pointer relative shadow-xs",
-										exportFormat === "gif"
-											? "shadow-sm scale-[1.01]"
-											: isLight
-												? "bg-white border-[#e4e4e7] hover:border-slate-300 text-slate-700"
-												: "bg-white/[0.02] border-white/10 hover:border-white/20 hover:bg-white/[0.04] text-slate-300",
-									)}
-									style={
-										exportFormat === "gif"
-											? {
-													backgroundColor: `${activeAccent.hex}12`,
-													borderColor: activeAccent.hex,
-												}
-											: undefined
-									}
 								>
-									<div className="flex items-center justify-between mb-2">
-										<div
-											className="w-8 h-8 rounded-xl flex items-center justify-center"
-											style={{
-												backgroundColor:
-													exportFormat === "gif"
-														? `${activeAccent.hex}25`
-														: isLight
-															? "#f4f4f5"
-															: "rgba(255,255,255,0.06)",
-												color: exportFormat === "gif" ? activeAccent.hex : "inherit",
-											}}
-										>
-											<Image className="w-4 h-4" />
-										</div>
-										{exportFormat === "gif" && (
-											<div
-												className="w-4 h-4 rounded-full flex items-center justify-center"
-												style={{ backgroundColor: activeAccent.hex, color: activeAccent.textHex }}
-											>
-												<Check className="w-2.5 h-2.5" />
-											</div>
-										)}
-									</div>
-									<div
-										className={cn(
-											"text-xs font-bold leading-tight",
-											exportFormat === "gif" ? (isLight ? "text-slate-900" : "text-white") : "",
-										)}
-									>
-										GIF Image
-									</div>
-									<div className="text-[10px] text-slate-400 font-medium mt-0.5">
-										Lightweight loop
-									</div>
+									<Film size={14} /> GIF image
 								</button>
 							</div>
 						</div>
@@ -3928,7 +3807,7 @@ export function SettingsPanel({
 						{exportFormat === "mp4" && (
 							<div
 								className={cn(
-									"p-3.5 rounded-2xl border space-y-3 shadow-xs",
+									"desktop-property-section p-3.5 rounded-lg border space-y-3 shadow-xs",
 									isLight ? "bg-white border-[#e4e4e7]" : "bg-white/[0.03] border-white/10",
 								)}
 							>
@@ -3950,7 +3829,7 @@ export function SettingsPanel({
 
 								<div
 									className={cn(
-										"p-1 w-full grid grid-cols-3 h-11 rounded-xl border shadow-2xs",
+										"desktop-choicebar p-1 w-full grid grid-cols-3 h-11 rounded-md border shadow-2xs",
 										isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-black/30 border-white/5",
 									)}
 								>
@@ -4029,7 +3908,7 @@ export function SettingsPanel({
 						{exportFormat === "gif" && (
 							<div
 								className={cn(
-									"p-3.5 rounded-2xl border space-y-3.5 shadow-xs",
+									"desktop-property-section p-3.5 rounded-lg border space-y-3.5 shadow-xs",
 									isLight ? "bg-white border-[#e4e4e7]" : "bg-white/[0.03] border-white/10",
 								)}
 							>
@@ -4048,7 +3927,7 @@ export function SettingsPanel({
 									</div>
 									<div
 										className={cn(
-											"p-1 grid grid-cols-4 h-9 rounded-xl border shadow-2xs",
+											"desktop-choicebar p-1 grid grid-cols-4 h-9 rounded-md border shadow-2xs",
 											isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-black/30 border-white/5",
 										)}
 									>
@@ -4093,7 +3972,7 @@ export function SettingsPanel({
 									</div>
 									<div
 										className={cn(
-											"p-1 grid grid-cols-4 h-9 rounded-xl border shadow-2xs",
+											"desktop-choicebar p-1 grid grid-cols-4 h-9 rounded-md border shadow-2xs",
 											isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-black/30 border-white/5",
 										)}
 									>
@@ -4125,7 +4004,7 @@ export function SettingsPanel({
 								{/* Infinite Loop Switch */}
 								<div
 									className={cn(
-										"flex items-center justify-between p-2.5 rounded-xl border",
+										"desktop-property-section flex items-center justify-between p-2.5 rounded-md border",
 										isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-black/20 border-white/5",
 									)}
 								>
@@ -4155,145 +4034,241 @@ export function SettingsPanel({
 				)}
 			</div>
 
-			{showCropDropdown && cropRegion && onCropChange && (
-				<>
-					<div
-						className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 animate-in fade-in duration-200"
-						onClick={() => setShowCropDropdown(false)}
-					/>
-					<div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[60] bg-[#09090b] rounded-2xl shadow-2xl border border-white/10 p-8 w-[90vw] max-w-5xl max-h-[90vh] overflow-auto animate-in zoom-in-95 duration-200">
-						<div className="flex items-center justify-between mb-6">
-							<div>
-								<span className="text-xl font-bold text-slate-200">{t("crop.cropVideo")}</span>
-								<p className="text-sm text-slate-400 mt-2">{t("crop.dragInstruction")}</p>
-							</div>
-							<Button
-								variant="ghost"
-								size="icon"
-								onClick={() => setShowCropDropdown(false)}
-								className="hover:bg-white/10 text-slate-400 hover:text-white"
-							>
-								<X className="w-5 h-5" />
-							</Button>
-						</div>
-						<CropControl
-							videoElement={videoElement || null}
-							cropRegion={cropRegion}
-							onCropChange={onCropChange}
-							aspectRatio={aspectRatio}
+			{showCropDropdown &&
+				cropRegion &&
+				onCropChange &&
+				createPortal(
+					<>
+						<div
+							className={cn(
+								"fixed inset-0 backdrop-blur-sm z-[9998] animate-in fade-in duration-200",
+								isLight ? "bg-black/45" : "bg-black/80",
+							)}
+							onClick={() => setShowCropDropdown(false)}
 						/>
-						<div className="mt-6 space-y-4">
-							<div className="flex flex-wrap items-end gap-3">
-								{[
-									{ label: "X", field: "x" as const, max: videoWidth },
-									{ label: "Y", field: "y" as const, max: videoHeight },
-									{ label: "W", field: "width" as const, max: videoWidth },
-									{ label: "H", field: "height" as const, max: videoHeight },
-								].map(({ label, field, max }) => (
-									<div key={field} className="flex flex-col gap-1">
-										<label className="text-[10px] font-medium text-slate-400 uppercase tracking-wider">
-											{label}
-										</label>
-										<input
-											type="number"
-											min={0}
-											max={max}
-											value={getCropPixelValue(field)}
-											onChange={(e) => handleCropNumericChange(field, Number(e.target.value))}
-											className="w-[90px] h-8 rounded-md border border-white/10 bg-white/5 px-2 text-xs text-slate-200 outline-none focus:border-white/40 focus:ring-1 focus:ring-white/20 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-										/>
-									</div>
-								))}
-
-								<div className="flex flex-col gap-1">
-									<label className="text-[10px] font-medium text-slate-400 uppercase tracking-wider">
-										{t("crop.ratio")}
-									</label>
-									<div className="flex items-center gap-1.5">
-										<select
-											value={cropAspectRatio}
-											onChange={(e) => applyCropAspectPreset(e.target.value)}
-											className="h-8 rounded-md border border-white/10 bg-[#1a1a1f] px-2 text-xs text-slate-200 outline-none focus:border-white/40 cursor-pointer"
-										>
-											<option value="" className="bg-[#1a1a1f] text-slate-200">
-												{t("crop.free")}
-											</option>
-											<option value="16:9" className="bg-[#1a1a1f] text-slate-200">
-												16:9
-											</option>
-											<option value="9:16" className="bg-[#1a1a1f] text-slate-200">
-												9:16
-											</option>
-											<option value="4:3" className="bg-[#1a1a1f] text-slate-200">
-												4:3
-											</option>
-											<option value="3:4" className="bg-[#1a1a1f] text-slate-200">
-												3:4
-											</option>
-											<option value="1:1" className="bg-[#1a1a1f] text-slate-200">
-												1:1
-											</option>
-											<option value="21:9" className="bg-[#1a1a1f] text-slate-200">
-												21:9
-											</option>
-										</select>
-										<button
-											type="button"
-											onClick={() => setCropAspectLocked((prev) => !prev)}
-											style={
-												cropAspectLocked
-													? { borderColor: activeAccent.hex, color: activeAccent.hex }
-													: undefined
-											}
-											className={cn(
-												"h-8 w-8 flex items-center justify-center rounded-md border transition-all cursor-pointer",
-												cropAspectLocked
-													? "bg-white/10 shadow-xs"
-													: "border-white/10 bg-white/5 text-slate-400 hover:text-slate-200",
-											)}
-											title={
-												cropAspectLocked ? t("crop.unlockAspectRatio") : t("crop.lockAspectRatio")
-											}
-										>
-											{cropAspectLocked ? (
-												<Lock className="w-3.5 h-3.5" />
-											) : (
-												<Unlock className="w-3.5 h-3.5" />
-											)}
-										</button>
-									</div>
+						<div
+							role="dialog"
+							aria-modal="true"
+							aria-label={t("crop.cropVideo")}
+							className={cn(
+								"fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[9999] rounded-xl shadow-2xl border p-6 md:p-8 w-[90vw] max-w-5xl max-h-[90vh] overflow-auto animate-in zoom-in-95 duration-200",
+								isLight
+									? "bg-white border-slate-200 text-slate-900"
+									: "bg-[#09090b] border-white/10 text-slate-100",
+							)}
+						>
+							<div className="flex items-center justify-between mb-6">
+								<div>
+									<span
+										className={cn(
+											"text-xl font-bold",
+											isLight ? "text-slate-900" : "text-slate-100",
+										)}
+									>
+										{t("crop.cropVideo")}
+									</span>
+									<p
+										className={cn("text-sm mt-1.5", isLight ? "text-slate-500" : "text-slate-400")}
+									>
+										{t("crop.dragInstruction")}
+									</p>
 								</div>
-
-								<p className="text-[10px] text-slate-500 self-center ml-2">
-									{videoWidth} × {videoHeight}px
-								</p>
-							</div>
-
-							<div className="flex justify-end">
 								<Button
+									variant="ghost"
+									size="icon"
 									onClick={() => setShowCropDropdown(false)}
-									size="lg"
-									style={{ backgroundColor: activeAccent.hex, color: activeAccent.textHex }}
-									className="hover:opacity-90 font-bold transition-all shadow-md cursor-pointer"
+									className={cn(
+										isLight
+											? "hover:bg-slate-100 text-slate-500 hover:text-slate-900"
+											: "hover:bg-white/10 text-slate-400 hover:text-white",
+									)}
 								>
-									{t("crop.done")}
+									<X className="w-5 h-5" />
 								</Button>
 							</div>
+							<CropControl
+								videoElement={videoElement || null}
+								cropRegion={cropRegion}
+								onCropChange={onCropChange}
+								aspectRatio={aspectRatio}
+							/>
+							<div className="mt-6 flex flex-wrap items-end justify-between gap-4">
+								<div className="flex flex-wrap items-end gap-3">
+									{[
+										{ label: "X", field: "x" as const, max: videoWidth },
+										{ label: "Y", field: "y" as const, max: videoHeight },
+										{ label: "W", field: "width" as const, max: videoWidth },
+										{ label: "H", field: "height" as const, max: videoHeight },
+									].map(({ label, field, max }) => (
+										<div key={field} className="flex flex-col gap-1">
+											<label
+												className={cn(
+													"text-[10px] font-semibold uppercase tracking-wider",
+													isLight ? "text-slate-500" : "text-slate-400",
+												)}
+											>
+												{label}
+											</label>
+											<input
+												type="number"
+												min={0}
+												max={max}
+												value={getCropPixelValue(field)}
+												onChange={(e) => handleCropNumericChange(field, Number(e.target.value))}
+												className={cn(
+													"w-[90px] h-8 rounded-md border px-2.5 text-xs font-medium outline-none transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none",
+													isLight
+														? "border-slate-200 bg-slate-50 text-slate-900 focus:border-slate-400 focus:ring-1 focus:ring-slate-300"
+														: "border-white/10 bg-white/5 text-slate-200 focus:border-white/40 focus:ring-1 focus:ring-white/20",
+												)}
+											/>
+										</div>
+									))}
+
+									<div className="flex flex-col gap-1">
+										<label
+											className={cn(
+												"text-[10px] font-semibold uppercase tracking-wider",
+												isLight ? "text-slate-500" : "text-slate-400",
+											)}
+										>
+											{t("crop.ratio")}
+										</label>
+										<div className="flex items-center gap-1.5">
+											<select
+												value={cropAspectRatio}
+												onChange={(e) => applyCropAspectPreset(e.target.value)}
+												className={cn(
+													"h-8 rounded-md border px-2.5 text-xs font-medium outline-none cursor-pointer transition-colors",
+													isLight
+														? "border-slate-200 bg-slate-50 text-slate-900 focus:border-slate-400"
+														: "border-white/10 bg-[#1a1a1f] text-slate-200 focus:border-white/40",
+												)}
+											>
+												<option
+													value=""
+													className={
+														isLight ? "bg-white text-slate-900" : "bg-[#1a1a1f] text-slate-200"
+													}
+												>
+													{t("crop.free")}
+												</option>
+												<option
+													value="16:9"
+													className={
+														isLight ? "bg-white text-slate-900" : "bg-[#1a1a1f] text-slate-200"
+													}
+												>
+													16:9
+												</option>
+												<option
+													value="9:16"
+													className={
+														isLight ? "bg-white text-slate-900" : "bg-[#1a1a1f] text-slate-200"
+													}
+												>
+													9:16
+												</option>
+												<option
+													value="4:3"
+													className={
+														isLight ? "bg-white text-slate-900" : "bg-[#1a1a1f] text-slate-200"
+													}
+												>
+													4:3
+												</option>
+												<option
+													value="3:4"
+													className={
+														isLight ? "bg-white text-slate-900" : "bg-[#1a1a1f] text-slate-200"
+													}
+												>
+													3:4
+												</option>
+												<option
+													value="1:1"
+													className={
+														isLight ? "bg-white text-slate-900" : "bg-[#1a1a1f] text-slate-200"
+													}
+												>
+													1:1
+												</option>
+												<option
+													value="21:9"
+													className={
+														isLight ? "bg-white text-slate-900" : "bg-[#1a1a1f] text-slate-200"
+													}
+												>
+													21:9
+												</option>
+											</select>
+											<button
+												type="button"
+												onClick={() => setCropAspectLocked((prev) => !prev)}
+												style={
+													cropAspectLocked
+														? { borderColor: activeAccent.hex, color: activeAccent.hex }
+														: undefined
+												}
+												className={cn(
+													"h-8 w-8 flex items-center justify-center rounded-md border transition-all cursor-pointer",
+													cropAspectLocked
+														? isLight
+															? "bg-slate-100 shadow-xs"
+															: "bg-white/10 shadow-xs"
+														: isLight
+															? "border-slate-200 bg-slate-50 text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+															: "border-white/10 bg-white/5 text-slate-400 hover:text-slate-200",
+												)}
+												title={
+													cropAspectLocked ? t("crop.unlockAspectRatio") : t("crop.lockAspectRatio")
+												}
+											>
+												{cropAspectLocked ? (
+													<Lock className="w-3.5 h-3.5" />
+												) : (
+													<Unlock className="w-3.5 h-3.5" />
+												)}
+											</button>
+										</div>
+									</div>
+
+									<p
+										className={cn(
+											"text-xs font-medium self-center ml-2 tabular-nums",
+											isLight ? "text-slate-500" : "text-slate-400",
+										)}
+									>
+										{videoWidth} × {videoHeight}px
+									</p>
+								</div>
+
+								<div className="flex justify-end">
+									<Button
+										onClick={() => setShowCropDropdown(false)}
+										size="lg"
+										style={{ backgroundColor: activeAccent.hex, color: activeAccent.textHex }}
+										className="hover:opacity-90 font-bold transition-all shadow-md cursor-pointer"
+									>
+										{t("crop.done")}
+									</Button>
+								</div>
+							</div>
 						</div>
-					</div>
-				</>
-			)}
+					</>,
+					document.body,
+				)}
 
 			{activePanelMode === "export" && !hasTimelineSelection && (
 				<div
-					className={`flex-shrink-0 p-3.5 border-t ${isLight ? "border-[#e4e4e7] bg-white" : "border-white/[0.08] bg-[#090a0f]"}`}
+					className={`desktop-export-footer flex-shrink-0 p-3.5 border-t ${isLight ? "border-[#e4e4e7] bg-white" : "border-white/[0.08] bg-[#090a0f]"}`}
 				>
 					{unsavedExport && (
 						<Button
 							type="button"
 							size="lg"
 							onClick={onSaveUnsavedExport}
-							className="w-full mb-2.5 h-11 text-xs font-bold flex items-center justify-center gap-2 bg-indigo-600 text-white rounded-2xl shadow-lg shadow-indigo-600/20 hover:bg-indigo-500 active:scale-[0.98] transition-all duration-200 cursor-pointer"
+							className="w-full mb-2.5 h-11 text-xs font-bold flex items-center justify-center gap-2 bg-indigo-600 text-white rounded-lg shadow-lg shadow-indigo-600/20 hover:bg-indigo-500 active:scale-[0.98] transition-all duration-200 cursor-pointer"
 						>
 							<Download className="w-4 h-4" />
 							{t("export.chooseSaveLocation")}
@@ -4305,7 +4280,7 @@ export function SettingsPanel({
 						size="lg"
 						onClick={onExport}
 						style={{ backgroundColor: activeAccent.hex, color: activeAccent.textHex }}
-						className="w-full h-12 text-sm font-extrabold flex items-center justify-center gap-2 rounded-2xl shadow-lg hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 cursor-pointer hover:opacity-95"
+						className="w-full h-12 text-sm font-extrabold flex items-center justify-center gap-2 rounded-lg shadow-lg   transition-all duration-200 cursor-pointer hover:opacity-95"
 					>
 						<Download className="w-4 h-4" />
 						{exportFormat === "gif" ? t("export.gifButton") : t("export.videoButton")}

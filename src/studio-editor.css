@@ -1,0 +1,172 @@
+/* Editing workspace: navigation, library, monitor, and track deck. */
+.win-command-bar { height: 88px; padding: 6px 16px; border-bottom: 1px solid var(--win-border); }
+.win-command-bar > div:first-child { height: 30px; margin-left: 0; }
+.win-command-bar > div:last-child { justify-content: flex-start; height: 38px; gap: 12px; }
+.win-command-bar > div:last-child > div:nth-child(2) { margin-left: auto; }
+.win-command-bar button { height: 30px; font-size: 12px; }
+.win-command-bar span.uppercase { letter-spacing: .03em; font-weight: 500; }
+.editor-workspace { gap: 4px; padding: 8px; }
+.editor-preview-panel, .editor-timeline-panel, .editor-inspector-shell { border-radius: 6px; }
+.studio-toolbox.editor-inspector-shell {
+  display: grid; grid-template-columns: 68px minmax(0, 1fr); grid-template-rows: 48px minmax(0,1fr);
+  background: var(--win-raised); border: 1px solid var(--win-border);
+}
+.studio-tool-navigation {
+  grid-column: 1; grid-row: 1 / -1; display: flex; flex-direction: column;
+  align-items: stretch; padding: 6px 4px; gap: 12px; border: 0;
+  border-right: 1px solid var(--win-border); background: var(--win-shell) !important;
+  overflow-y: auto; scrollbar-width: thin;
+}
+.studio-tool-navigation .studio-tool-list {
+  flex: 0 0 auto; display: flex; flex-direction: column; border: 0; background: transparent;
+  padding: 0; gap: 3px; overflow: visible;
+}
+.studio-tool-list button {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; height: 42px;
+  padding: 6px 2px; background: transparent; color: var(--win-muted); border: 0;
+  font-size: 10px; line-height: 13px; font-weight: 400; border-radius: 4px;
+}
+.studio-tool-list button svg { width: 18px; height: 18px; }
+.studio-tool-list button:hover:not(:disabled) { background: var(--win-border); color: var(--win-text); }
+.studio-tool-list button[aria-pressed="true"] { background: var(--win-border); color: var(--win-text); }
+.studio-tool-list button[aria-pressed="true"]::before { content: ""; position: absolute; left: 0; top: 13px; bottom: 13px; width: 3px; border-radius: 3px; background: var(--active-accent-color); }
+.studio-tool-navigation > div:last-child { flex-direction: column; margin-top: auto; gap: 8px; }
+.studio-tool-heading { grid-column: 2; grid-row: 1; background: var(--win-raised) !important; border-color: var(--win-border); padding: 12px 16px; }
+.studio-tool-heading > div:first-child > div { display: none; }
+.studio-tool-heading span.uppercase { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; color: var(--win-text); }
+.studio-tool-content { grid-column: 2; grid-row: 2; min-height: 0; min-width: 0; padding: 16px 14px; background: var(--win-raised); }
+.studio-tool-content .font-extrabold, .studio-tool-content .font-black { font-weight: 600; }
+.studio-media { container-type: inline-size; }
+.studio-import-command {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 34px;
+  background: #0067c0; color: white; border: 1px solid #005cae; border-radius: 4px;
+  font-size: 12px; font-weight: 500;
+}
+.studio-import-command:hover { background: #1975c5; }
+.studio-media .studio-media-filters { background: transparent; border: 0; border-bottom: 1px solid var(--win-border); border-radius: 0; gap: 0; padding: 0; }
+.studio-media-filters button {
+  background: transparent !important; border: 0; color: var(--win-muted) !important;
+  font-weight: 400; font-size: 11px; padding: 8px 4px; border-radius: 0 !important; position: relative;
+}
+.studio-media-filters button[aria-pressed="true"] { color: var(--win-text) !important; }
+.studio-media-filters button[aria-pressed="true"]::after { content: ""; position: absolute; height: 2px; bottom: -1px; left: 8px; right: 8px; background: var(--active-accent-color); }
+.studio-media input { height: 32px; background: var(--win-surface); }
+.studio-media span.uppercase { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 12px; }
+.studio-media-grid > div { border-radius: 5px; box-shadow: none; min-height: 94px; }
+.studio-media-grid .font-mono { font-family: inherit; }
+.studio-panel-heading { height: 42px; flex-shrink: 0; width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; background: var(--win-raised); border-bottom: 1px solid var(--win-border); color: var(--win-text); font-size: 12px; font-weight: 600; }
+.studio-panel-heading > span:last-child { color: var(--win-muted); font-size: 11px; font-weight: 400; }
+.studio-preview-stage { background: var(--win-shell); padding: 24px !important; }
+.studio-preview-stage > div { border-radius: 4px; box-shadow: 0 4px 20px #0002; }
+.studio-preview-transport { border-top: 1px solid var(--win-border); background: var(--win-raised); padding: 8px 16px; }
+.studio-preview-transport .win-playback { border: 0; padding: 0; border-radius: 0; }
+.studio-preview-transport .win-playback > button { height: 32px; width: 36px; }
+.studio-timeline { background: var(--win-raised); }
+.studio-timeline-command { min-height: 48px; background: var(--win-raised) !important; padding: 8px 12px; }
+.studio-timeline-command > div:first-child > div { border: 0; border-right: 1px solid var(--win-border); border-radius: 0; background: transparent; padding-right: 8px; box-shadow: none; }
+.studio-timeline-command button { font-weight: 400; font-size: 11px; box-shadow: none; }
+
+.editor-timeline-panel { border-color: var(--win-border); }
+@media (max-width: 1050px) {
+  .studio-toolbox.editor-inspector-shell { grid-template-columns: 56px minmax(0,1fr); }
+  .studio-tool-list button { font-size: 9px; height: 45px; }
+  .studio-tool-content { padding: 12px 10px; }
+  .studio-tool-heading { padding: 10px; }
+  .studio-tool-heading span.uppercase { font-size: 12px; }
+  .win-command-bar { padding-left: 10px; padding-right: 10px; }
+  .win-command-bar > div:last-child { gap: 3px; }
+  .win-command-bar button { font-size: 11px; padding-left: 5px; padding-right: 5px; }
+}
+@media (max-width: 1050px) {
+  .win-command-bar button[title="Select Accent Color"] > span,
+  .win-command-bar button[title="Ocal Screen 3.2.0 Interactive Feature Guide"] > span:last-child,
+  .win-command-bar .studio-profile > span { display: none; }
+}
+/* Desktop libraries use command strips and continuous detail rows. */
+.desktop-library { display: flex; flex-direction: column; gap: 0; color: var(--win-text); font-size: 12px; }
+.desktop-commandbar { display: flex; gap: 4px; border-bottom: 1px solid var(--win-border); padding: 0 0 8px; margin-bottom: 10px; }
+.desktop-commandbar button, .desktop-import-command { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 30px; padding: 0 10px; background: transparent; color: var(--win-text); border: 1px solid transparent; border-radius: 3px; font-size: 12px; font-weight: 400; }
+.desktop-commandbar button:hover, .desktop-import-command:hover { background: var(--win-border); }
+.desktop-commandbar button[aria-pressed="true"] { background: var(--win-border); border-color: var(--win-border); }
+.desktop-library-search { position: relative; display: flex; align-items: center; margin-bottom: 8px; }
+.desktop-library-search > svg { position: absolute; left: 9px; color: var(--win-muted); }
+.desktop-library-search input { width: 100%; height: 30px; padding: 4px 8px 4px 30px; background: var(--win-raised); color: var(--win-text); border: 1px solid var(--win-border); border-bottom-color: var(--win-muted); font-size: 12px; }
+.desktop-list-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0 10px; color: var(--win-muted); font-size: 11px; }
+.desktop-list-tools label { display: inline-flex; align-items: center; gap: 6px; }
+.desktop-list-tools select { height: 28px; max-width: 150px; background: var(--win-raised); color: var(--win-text); border: 1px solid var(--win-border); border-radius: 3px; padding: 2px 6px; font-size: 11px; }
+.desktop-list-heading { display: flex; justify-content: space-between; border-block: 1px solid var(--win-border); background: var(--win-shell); padding: 6px 8px; color: var(--win-muted); font-size: 11px; }
+.desktop-sound-row { display: grid; grid-template-columns: 20px minmax(0,1fr) 26px 26px; align-items: center; gap: 6px; min-height: 48px; padding: 6px 8px; border-bottom: 1px solid var(--win-border); }
+.desktop-sound-row:hover { background: var(--win-border); }
+.desktop-sound-row[data-current="true"] { background: color-mix(in srgb, var(--active-accent-color) 10%, transparent); box-shadow: inset 2px 0 var(--active-accent-color); }
+.desktop-file-icon { color: var(--win-muted); }
+.desktop-file-name { min-width: 0; }
+.desktop-file-name strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 400; }
+.desktop-file-name small { display: block; color: var(--win-muted); font-size: 10px; margin-top: 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.desktop-icon-command { display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid transparent; background: transparent; color: var(--win-text); border-radius: 3px; }
+.desktop-icon-command:hover { background: var(--win-raised); border-color: var(--win-border); }
+.desktop-library-status { padding: 10px 8px; color: var(--win-muted); font-size: 11px; line-height: 1.5; border-bottom: 1px solid var(--win-border); }
+.desktop-list-empty { padding: 20px 8px; color: var(--win-muted); }
+.studio-media.desktop-media { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px 8px; }
+.desktop-media > * { grid-column: 1 / -1; }
+.desktop-media > .desktop-import-command { grid-column: 1; justify-self: start; border-color: var(--win-border); background: var(--win-raised); }
+.desktop-media > .desktop-list-tools { grid-column: 2; padding: 0; }
+.desktop-media > .space-y-2\.5 > div:first-child { padding: 6px 8px; background: var(--win-shell); border-block: 1px solid var(--win-border); }
+.desktop-media > .space-y-2\.5 > div:first-child svg { display: none; }
+.desktop-media-list { margin-top: 0 !important; }
+.desktop-media-row { display: grid; grid-template-columns: 24px minmax(0,1fr) auto; gap: 8px; align-items: center; min-height: 58px; padding: 8px; border: 0; border-bottom: 1px solid var(--win-border); border-radius: 0 !important; background: transparent !important; box-shadow: none; }
+.desktop-media-row:hover { background: var(--win-border) !important; }
+.desktop-media-row > div:first-child { display: contents; }
+.desktop-media-row > div:first-child > div:first-child { grid-column: 1; grid-row: 1; background: transparent !important; color: var(--win-muted) !important; border: 0; border-radius: 0; }
+.desktop-media-row > div:first-child > div:last-child { grid-column: 3; grid-row: 1; }
+.desktop-media-row > div:first-child > div:last-child > span { display: none; }
+.desktop-media-row > div:last-child { grid-column: 2; grid-row: 1; min-width: 0; }
+.desktop-media-row > div:last-child > div:first-child { font-weight: 400; }
+.desktop-media-row > div:last-child > div:last-child { color: var(--win-muted); }
+.desktop-media-row > div:last-child > div:last-child > span:last-child:not(:first-child) { display: none; }
+.desktop-media-row button { background: transparent; border-color: var(--win-border); color: var(--win-text); font-size: 10px; font-weight: 400; opacity: 1; height: 26px; }
+.desktop-media-row button:hover { background: var(--win-raised); color: var(--win-text); }
+
+.desktop-library-search input:focus-visible { outline: 2px solid var(--win-accent); outline-offset: -2px; border-color: var(--win-accent); }
+/* Shared desktop property inspector for every editing tool. */
+.desktop-properties { color: var(--win-text); font-size: 12px; }
+.desktop-properties div.desktop-property-section {
+  padding: 12px 0; border: 0; border-bottom: 1px solid var(--win-border);
+  border-radius: 0; background: transparent; box-shadow: none;
+}
+.desktop-properties .editor-panel-section { border: 0; padding: 0; background: transparent; border-radius: 0; box-shadow: none; }
+.desktop-properties .editor-panel-section > h3 { border-bottom: 1px solid var(--win-border); background: var(--win-shell); margin: 0 -4px 10px; padding: 0 8px; }
+.desktop-properties .editor-panel-section > h3 button { padding: 9px 0; font-weight: 500; font-size: 12px; }
+.desktop-properties .desktop-choicebar { padding: 3px 0 8px; border: 0; border-bottom: 1px solid var(--win-border); border-radius: 0; background: transparent; box-shadow: none; gap: 4px; }
+.desktop-properties .desktop-choicebar button { border-radius: 3px; font-size: 11px; font-weight: 400; box-shadow: none !important; }
+.desktop-properties button:not([role="switch"]):not(:where(.desktop-style-preview *)) { border-radius: 3px; box-shadow: none; }
+.desktop-properties :where(label, h3, h4, span.uppercase):not(:where(.desktop-style-preview *)) { text-transform: none; letter-spacing: normal; font-size: 12px; font-weight: 500; }
+.desktop-properties :where(.font-black, .font-extrabold):not(:where(.desktop-style-preview *)) { font-weight: 500; }
+.desktop-properties input:not([type="range"]):not([type="color"]):not([type="checkbox"]), .desktop-properties textarea { border-radius: 3px; background: var(--win-raised); color: var(--win-text); font-size: 12px; }
+.desktop-properties :where(input, textarea):focus-visible { outline: 2px solid var(--win-accent); outline-offset: -2px; }
+.desktop-properties [role="tablist"] { border-radius: 0; padding: 0 0 8px; border: 0; border-bottom: 1px solid var(--win-border); background: transparent; gap: 4px; }
+.desktop-properties [role="tab"] { font-weight: 400; border-radius: 3px; }
+.desktop-properties .desktop-decoration { display: none; }
+.desktop-audio-summary { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--win-border); font-size: 11px; color: var(--win-muted); }
+.desktop-audio-summary strong { font-weight: 400; color: var(--win-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.desktop-text-library > div:first-child > div:nth-child(2) { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--win-border); padding-bottom: 10px; }
+.desktop-text-library > div:first-child > div:nth-child(2) > button { padding: 0 8px; height: 30px; font-weight: 400; background: transparent; border: 1px solid var(--win-border); }
+.desktop-text-library > div:first-child > div:nth-child(2) > button > div { background: transparent; color: var(--win-muted); width: 16px; }
+.desktop-text-library div.desktop-property-section.group { padding: 8px 0; margin-top: 0; }
+.desktop-text-library .desktop-style-preview { border-radius: 3px; box-shadow: none; }
+.desktop-layers > div:first-child { padding-bottom: 10px; border-bottom: 1px solid var(--win-border); }
+.desktop-layers > div:first-child > div > div:first-child { display: none; }
+.desktop-layers div.desktop-property-section { min-height: 42px; }
+.desktop-layers div.desktop-property-section:hover { background: var(--win-border); }
+.studio-toolbox[data-tool="export"] { grid-template-rows: 48px minmax(0,1fr) auto; }
+.desktop-export-footer { grid-column: 2; grid-row: 3; background: var(--win-raised) !important; padding: 10px 14px; }
+.desktop-export-footer button { height: 34px; font-size: 12px; font-weight: 500; border-radius: 3px; box-shadow: none; }
+.studio-toolbox[data-tool="export"] .desktop-properties > div > .desktop-property-section:first-child > div > div:first-child { box-shadow: none; }
+.desktop-properties span.font-mono.rounded-full { background: transparent !important; border: 0; border-radius: 0; color: var(--win-muted) !important; padding-right: 0; }
+.desktop-text-library .desktop-preset-name { white-space: normal; font-weight: 400; line-height: 1.35; }
+.desktop-text-library .desktop-preset-category { display: none; }
+.desktop-text-library div.desktop-property-section.group { gap: 8px; }
+.desktop-text-library div.desktop-property-section.group > div:first-child { gap: 8px; }
+.desktop-export-format { padding: 12px 0; border-bottom: 1px solid var(--win-border); }
+.desktop-export-format > span { display: block; font-size: 12px; margin-bottom: 8px; }
+.desktop-export-format .desktop-commandbar { border: 0; margin: 0; padding: 0; }
+.desktop-export-format button { display: flex; gap: 6px; align-items: center; }

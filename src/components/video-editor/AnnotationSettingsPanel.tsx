@@ -137,7 +137,7 @@ export function AnnotationSettingsPanel({
 	return (
 		<div
 			className={cn(
-				"min-w-0 p-4 flex flex-col h-full overflow-y-auto custom-scrollbar transition-colors",
+				"desktop-properties min-w-0 p-4 flex flex-col h-full overflow-y-auto custom-scrollbar transition-colors",
 				isLight ? "bg-white text-slate-800" : "bg-[#09090c] text-slate-200",
 			)}
 		>
@@ -170,7 +170,7 @@ export function AnnotationSettingsPanel({
 				>
 					<TabsList
 						className={cn(
-							"mb-4 p-1 w-full grid grid-cols-3 h-10 rounded-xl border transition-colors",
+							"desktop-choicebar mb-4 p-1 w-full grid grid-cols-3 h-10 rounded-md border transition-colors",
 							isLight ? "bg-slate-100/90 border-slate-200" : "bg-white/[0.04] border-white/[0.08]",
 						)}
 					>
@@ -247,7 +247,7 @@ export function AnnotationSettingsPanel({
 								placeholder={t("annotation.textPlaceholder")}
 								rows={4}
 								className={cn(
-									"w-full px-3 py-2 text-xs rounded-xl outline-none transition-all resize-none border font-sans",
+									"w-full px-3 py-2 text-xs rounded-md outline-none transition-all resize-none border font-sans",
 									isLight
 										? "bg-white border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400/20 shadow-2xs"
 										: "bg-white/[0.04] border-white/10 text-white placeholder:text-slate-500 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400/20",
@@ -330,7 +330,7 @@ export function AnnotationSettingsPanel({
 									>
 										<SelectTrigger
 											className={cn(
-												"w-full h-9 text-xs rounded-xl border transition-all cursor-pointer font-medium",
+												"w-full h-9 text-xs rounded-md border transition-all cursor-pointer font-medium",
 												isLight
 													? "bg-white border-slate-200 text-slate-800 hover:border-slate-300 shadow-2xs"
 													: "bg-white/[0.04] border-white/10 text-slate-200 hover:bg-white/[0.08]",
@@ -340,7 +340,7 @@ export function AnnotationSettingsPanel({
 										</SelectTrigger>
 										<SelectContent
 											className={cn(
-												"border max-h-[220px] rounded-xl shadow-xl",
+												"border max-h-[220px] rounded-md shadow-xl",
 												isLight
 													? "bg-white border-slate-200 text-slate-800"
 													: "bg-[#141824] border-white/10 text-slate-200",
@@ -384,7 +384,7 @@ export function AnnotationSettingsPanel({
 								>
 									<SelectTrigger
 										className={cn(
-											"w-full h-9 text-xs rounded-xl border transition-all cursor-pointer font-medium",
+											"w-full h-9 text-xs rounded-md border transition-all cursor-pointer font-medium",
 											isLight
 												? "bg-white border-slate-200 text-slate-800 hover:border-slate-300 shadow-2xs"
 												: "bg-white/[0.04] border-white/10 text-slate-200 hover:bg-white/[0.08]",
@@ -394,7 +394,7 @@ export function AnnotationSettingsPanel({
 									</SelectTrigger>
 									<SelectContent
 										className={cn(
-											"border max-h-[240px] rounded-xl shadow-xl",
+											"border max-h-[240px] rounded-md shadow-xl",
 											isLight
 												? "bg-white border-slate-200 text-slate-800"
 												: "bg-[#141824] border-white/10 text-slate-200",
@@ -414,7 +414,7 @@ export function AnnotationSettingsPanel({
 								<ToggleGroup
 									type="multiple"
 									className={cn(
-										"justify-start p-1 rounded-xl border gap-1",
+										"justify-start p-1 rounded-md border gap-1",
 										isLight ? "bg-slate-100/90 border-slate-200" : "bg-white/5 border-white/5",
 									)}
 								>
@@ -497,7 +497,7 @@ export function AnnotationSettingsPanel({
 									type="single"
 									value={annotation.style.textAlign}
 									className={cn(
-										"justify-start p-1 rounded-xl border gap-1",
+										"justify-start p-1 rounded-md border gap-1",
 										isLight ? "bg-slate-100/90 border-slate-200" : "bg-white/5 border-white/5",
 									)}
 								>
@@ -577,7 +577,7 @@ export function AnnotationSettingsPanel({
 											<Button
 												variant="outline"
 												className={cn(
-													"w-full h-9 justify-start gap-2 px-2.5 rounded-xl border transition-all cursor-pointer font-medium",
+													"w-full h-9 justify-start gap-2 px-2.5 rounded-md border transition-all cursor-pointer font-medium",
 													isLight
 														? "bg-white border-slate-200 hover:bg-slate-50 text-slate-800 shadow-2xs"
 														: "bg-white/5 border-white/10 hover:bg-white/10 text-slate-200",
@@ -601,7 +601,7 @@ export function AnnotationSettingsPanel({
 										<PopoverContent
 											side="top"
 											className={cn(
-												"w-[260px] p-3 rounded-2xl shadow-xl border",
+												"desktop-property-section w-[260px] p-3 rounded-md shadow-xl border",
 												isLight
 													? "bg-white border-slate-200 text-slate-900"
 													: "bg-[#141824] border-white/10 text-slate-200",
@@ -650,7 +650,7 @@ export function AnnotationSettingsPanel({
 											type="button"
 											onClick={() => onStyleChange({ backgroundColor: "transparent" })}
 											className={cn(
-												"h-9 px-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer flex items-center justify-center shrink-0",
+												"h-9 px-2.5 rounded-md border text-xs font-bold transition-all cursor-pointer flex items-center justify-center shrink-0",
 												annotation.style.backgroundColor === "transparent" ||
 													!annotation.style.backgroundColor
 													? isLight
@@ -668,7 +668,7 @@ export function AnnotationSettingsPanel({
 												<Button
 													variant="outline"
 													className={cn(
-														"flex-1 h-9 justify-start gap-2 px-2.5 rounded-xl border transition-all cursor-pointer font-medium min-w-0",
+														"flex-1 h-9 justify-start gap-2 px-2.5 rounded-md border transition-all cursor-pointer font-medium min-w-0",
 														annotation.style.backgroundColor &&
 															annotation.style.backgroundColor !== "transparent"
 															? isLight
@@ -708,7 +708,7 @@ export function AnnotationSettingsPanel({
 											<PopoverContent
 												side="top"
 												className={cn(
-													"w-[260px] p-3 rounded-2xl shadow-xl border",
+													"desktop-property-section w-[260px] p-3 rounded-md shadow-xl border",
 													isLight
 														? "bg-white border-slate-200 text-slate-900"
 														: "bg-[#141824] border-white/10 text-slate-200",
@@ -750,7 +750,7 @@ export function AnnotationSettingsPanel({
 							onClick={() => fileInputRef.current?.click()}
 							variant="outline"
 							className={cn(
-								"w-full gap-2 rounded-xl border border-dashed transition-all py-8 cursor-pointer font-bold text-xs",
+								"w-full gap-2 rounded-md border border-dashed transition-all py-8 cursor-pointer font-bold text-xs",
 								isLight
 									? "bg-white border-slate-300 text-slate-700 hover:bg-slate-50 hover:border-indigo-400 hover:text-indigo-600 shadow-2xs"
 									: "bg-white/5 border-white/15 text-slate-200 hover:bg-white/10 hover:border-indigo-400",
@@ -763,7 +763,7 @@ export function AnnotationSettingsPanel({
 						{annotation.content && annotation.content.startsWith("data:image") && (
 							<div
 								className={cn(
-									"rounded-xl border overflow-hidden p-2",
+									"desktop-property-section rounded-md border overflow-hidden p-2",
 									isLight ? "bg-slate-50 border-slate-200" : "bg-white/5 border-white/10",
 								)}
 							>
@@ -822,7 +822,7 @@ export function AnnotationSettingsPanel({
 												onFigureDataChange?.(newFigureData);
 											}}
 											className={cn(
-												"h-14 rounded-xl border flex items-center justify-center transition-all p-2 cursor-pointer",
+												"desktop-property-section h-14 rounded-md border flex items-center justify-center transition-all p-2 cursor-pointer",
 												isSelected
 													? "border-emerald-500 bg-emerald-500 text-white shadow-sm"
 													: isLight
@@ -881,7 +881,7 @@ export function AnnotationSettingsPanel({
 									<Button
 										variant="outline"
 										className={cn(
-											"w-full h-9 justify-start gap-2 px-2.5 rounded-xl border transition-all cursor-pointer font-medium",
+											"w-full h-9 justify-start gap-2 px-2.5 rounded-md border transition-all cursor-pointer font-medium",
 											isLight
 												? "bg-white border-slate-200 hover:bg-slate-50 text-slate-800 shadow-2xs"
 												: "bg-white/5 border-white/10 hover:bg-white/10 text-slate-200",
@@ -904,7 +904,7 @@ export function AnnotationSettingsPanel({
 								</PopoverTrigger>
 								<PopoverContent
 									className={cn(
-										"w-[260px] p-3 rounded-2xl shadow-xl border",
+										"desktop-property-section w-[260px] p-3 rounded-md shadow-xl border",
 										isLight
 											? "bg-white border-slate-200 text-slate-900"
 											: "bg-[#141824] border-white/10 text-slate-200",
@@ -938,7 +938,7 @@ export function AnnotationSettingsPanel({
 						size="sm"
 						disabled={!onDuplicate}
 						className={cn(
-							"w-full gap-2 rounded-xl transition-all font-bold text-xs h-9 cursor-pointer border",
+							"w-full gap-2 rounded-md transition-all font-bold text-xs h-9 cursor-pointer border",
 							isLight
 								? "bg-white border-slate-200 text-slate-800 hover:bg-slate-50 hover:border-slate-300 shadow-2xs"
 								: "bg-white/5 text-slate-200 border-white/10 hover:bg-white/10 hover:border-white/20",
@@ -952,7 +952,7 @@ export function AnnotationSettingsPanel({
 						onClick={onDelete}
 						variant="destructive"
 						size="sm"
-						className="w-full gap-2 rounded-xl transition-all font-bold text-xs h-9 cursor-pointer border border-rose-500/20 bg-rose-500/10 text-rose-500 hover:bg-rose-500 hover:text-white"
+						className="w-full gap-2 rounded-md transition-all font-bold text-xs h-9 cursor-pointer border border-rose-500/20 bg-rose-500/10 text-rose-500 hover:bg-rose-500 hover:text-white"
 					>
 						<Trash2 className="w-4 h-4" />
 						{t("annotation.deleteAnnotation")}

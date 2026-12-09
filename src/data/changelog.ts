@@ -22,9 +22,57 @@ export interface VersionRelease {
 
 export const CHANGELOG_DATA: VersionRelease[] = [
 	{
+		version: "3.3.1",
+		date: "December 2026",
+		isCurrent: true,
+		title: "v3.3.1 — Theme-Adaptive Crop Studio & Clean Toast UI",
+		tagline:
+			"Fixes light-mode contrast and stacking-context overlap in the Crop Video dialog, plus cleaner, compact project save/load toast notifications.",
+		categories: [
+			{
+				name: "UI Polish & Visual Fixes",
+				icon: "palette",
+				badgeColor: "sky",
+				items: [
+					{
+						type: "ui",
+						title: "Theme-Adaptive Crop Video Popup",
+						description:
+							"Updated both Crop Video dialogs to follow light and dark theme preferences with crisp input, label, ratio selector, and backdrop contrast.",
+					},
+					{
+						type: "ui",
+						title: "Compact Project Save & Load Toasts",
+						description:
+							"Project save and load notifications now display the clean project filename instead of wrapping long directory paths, with tighter padding and typography.",
+					},
+				],
+			},
+			{
+				name: "Bug Fixes & Stability",
+				icon: "bug",
+				badgeColor: "rose",
+				items: [
+					{
+						type: "fix",
+						title: "Crop Modal Portal & Playhead Layering",
+						description:
+							"Portaled the Crop Video dialog to document.body at z-[9999] so the timeline playhead and inspector container no longer bleed over or clip the modal.",
+					},
+					{
+						type: "fix",
+						title: "Crop Canvas Animation Cleanup",
+						description:
+							"Properly cancels the CropControl requestAnimationFrame loop on unmount and isolates SVG mask IDs per instance.",
+					},
+				],
+			},
+		],
+	},
+	{
 		version: "3.3.0",
 		date: "November 2026",
-		isCurrent: true,
+		isCurrent: false,
 		title: "v3.3.0 — Advanced Font Studio, WYSIWYG Typography & Centered Titles",
 		tagline:
 			"Import custom font files (.ttf, .otf, .woff, .woff2), 1-click curated Google Fonts library, 100% WYSIWYG synchronized title styling, and mathematical center-anchored video annotations.",

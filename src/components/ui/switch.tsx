@@ -9,13 +9,13 @@ interface SwitchProps extends React.ComponentPropsWithoutRef<typeof SwitchPrimit
 
 const Switch = React.forwardRef<React.ElementRef<typeof SwitchPrimitives.Root>, SwitchProps>(
 	({ className, accentColor, style, ...props }, ref) => {
-		const activeColor = accentColor || "var(--active-accent-color, #f97316)";
+		const activeColor = accentColor || "var(--active-accent-color, #0078d4)";
 
 		return (
 			<SwitchPrimitives.Root
 				className={cn(
-					"peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
-					"data-[state=unchecked]:bg-zinc-600/70 dark:data-[state=unchecked]:bg-zinc-700/60",
+					"peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-zinc-400/50 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+					"data-[state=unchecked]:bg-transparent data-[state=checked]:bg-[var(--active-accent-color,#0078d4)]",
 					className,
 				)}
 				style={{

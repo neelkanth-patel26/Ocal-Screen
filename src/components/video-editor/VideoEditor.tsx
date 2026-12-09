@@ -18,6 +18,7 @@ import {
 	Video,
 } from "lucide-react";
 import { type CSSProperties, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -1085,7 +1086,8 @@ export default function VideoEditor() {
 			}
 			setLastSavedSnapshot(projectSnapshot);
 
-			toast.success(t("project.savedTo", { path: result.path ?? "" }));
+			const savedFileName = result.path ? result.path.split(/[\\/]/).pop() || result.path : "";
+			toast.success(t("project.savedTo", { path: savedFileName }));
 			return true;
 		},
 		[
@@ -1212,7 +1214,8 @@ export default function VideoEditor() {
 			}
 		}
 
-		toast.success(t("project.loadedFrom", { path: result.path ?? "" }));
+		const loadedFileName = result.path ? result.path.split(/[\\/]/).pop() || result.path : "";
+		toast.success(t("project.loadedFrom", { path: loadedFileName }));
 	}, [applyLoadedProject, t]);
 
 	const handleLoadProject = useCallback(async () => {
@@ -3420,7 +3423,7 @@ export default function VideoEditor() {
 			</Dialog>
 
 			<div
-				className={`h-15 pt-2.5 pb-1.5 flex-shrink-0 border-b flex items-center justify-between px-4.5 z-50 backdrop-blur-2xl transition-colors duration-200 select-none ${
+				className={`win-command-bar h-15 pt-2.5 pb-1.5 flex-shrink-0 border-b flex items-center justify-between px-4.5 z-50 backdrop-blur-2xl transition-colors duration-200 select-none ${
 					isLight
 						? "bg-white/85 border-black/[0.05] text-zinc-900 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)]"
 						: "bg-[#0e1017]/85 border-white/[0.06] text-zinc-100 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.5)]"
@@ -3859,7 +3862,7 @@ export default function VideoEditor() {
 						{/* User Profile Badge */}
 						<div
 							className={cn(
-								"flex h-7 items-center gap-1.5 pl-1 pr-2 rounded-full transition-all cursor-default select-none",
+								"studio-profile flex h-7 items-center gap-1.5 pl-1 pr-2 rounded-full transition-all cursor-default select-none",
 								isLight ? "text-zinc-800" : "text-zinc-200",
 							)}
 						>
@@ -3879,7 +3882,7 @@ export default function VideoEditor() {
 								type="button"
 								onClick={handleOpenExportDialog}
 								title="Export Video"
-								className="flex items-center gap-1.5 h-7 px-3.5 rounded-full font-bold text-xs bg-[#00e59b] hover:bg-[#00c988] text-black shadow-[0_0_12px_rgba(0,229,155,0.4)] transition-all cursor-pointer active:scale-95 ml-1"
+								className="win-export-button flex items-center gap-1.5 h-7 px-3.5 rounded-full font-bold text-xs bg-[#00e59b] hover:bg-[#00c988] text-black shadow-[0_0_12px_rgba(0,229,155,0.4)] transition-all cursor-pointer active:scale-95 ml-1"
 							>
 								<Upload size={12.5} className="stroke-[2.5]" />
 								<span>Export</span>
@@ -4453,141 +4456,8 @@ export default function VideoEditor() {
 							{/* Top section: 3-column Filmora NLE workspace (Media Library | Video Player | Inspector) */}
 							<Panel defaultSize={67} maxSize={78} minSize={44} className="min-h-[280px]">
 								<PanelGroup direction="horizontal" className="gap-2 min-h-0 h-full">
-									{/* Main Left/Center Column: Video Player / Monitor */}
-									<Panel defaultSize={68} minSize={45} className="min-w-[360px]">
-										<div className="editor-preview-zone min-w-0 h-full">
-											<div
-												id="tour-preview-deck"
-												ref={playerContainerRef}
-												className={
-													isFullscreen
-														? "fixed inset-0 z-[99999] w-full h-full flex flex-col items-center justify-center bg-[#09090b]"
-														: `editor-preview-panel w-full h-full flex flex-col items-center justify-center overflow-hidden relative transition-colors ${
-																isLight ? "bg-[#f4f4f5]" : "bg-[#08080a]"
-															}`
-												}
-											>
-												{/* Video preview */}
-												<div className="w-full min-h-0 flex justify-center items-center flex-auto p-4 md:p-6">
-													<div
-														className="relative flex justify-center items-center w-auto h-full max-w-full box-border rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 ring-1 ring-white/10"
-														style={{
-															aspectRatio:
-																aspectRatio === "native"
-																	? getNativeAspectRatioValue(
-																			videoPlaybackRef.current?.video?.videoWidth ||
-																				DEFAULT_SOURCE_DIMENSIONS.width,
-																			videoPlaybackRef.current?.video?.videoHeight ||
-																				DEFAULT_SOURCE_DIMENSIONS.height,
-																			cropRegion,
-																		)
-																	: getAspectRatioValue(aspectRatio),
-														}}
-													>
-														<VideoPlayback
-															key={`${videoPath || "no-video"}:${webcamVideoPath || "no-webcam"}`}
-															aspectRatio={aspectRatio}
-															ref={videoPlaybackRef}
-															videoPath={videoPath || ""}
-															webcamVideoPath={webcamVideoPath || undefined}
-															videoLayers={videoLayers}
-															webcamLayoutPreset={webcamLayoutPreset}
-															webcamMaskShape={webcamMaskShape}
-															webcamMirrored={webcamMirrored}
-															webcamReactiveZoom={webcamReactiveZoom}
-															webcamSizePreset={webcamSizePreset}
-															webcamPosition={webcamPosition}
-															onWebcamPositionChange={(pos) => updateState({ webcamPosition: pos })}
-															onWebcamPositionDragEnd={commitState}
-															onDurationChange={setDuration}
-															onTimeUpdate={setCurrentTime}
-															currentTime={currentTime}
-															audioSettings={audioSettings}
-															backgroundAudioUrl={backgroundAudioUrl}
-															trackMuted={trackMuted}
-															onPlayStateChange={setIsPlaying}
-															onError={setError}
-															wallpaper={wallpaper}
-															zoomRegions={zoomRegions}
-															selectedZoomId={selectedZoomId}
-															onSelectZoom={handleSelectZoom}
-															onZoomFocusChange={handleZoomFocusChange}
-															onZoomFocusDragEnd={commitState}
-															isPlaying={isPlaying}
-															showShadow={shadowIntensity > 0}
-															shadowIntensity={shadowIntensity}
-															showBlur={showBlur}
-															motionBlurAmount={motionBlurAmount}
-															borderRadius={borderRadius}
-															padding={padding}
-															cropRegion={cropRegion}
-															cursorRecordingData={cursorRecordingData}
-															trimRegions={trimRegions}
-															onTrimDelete={handleTrimDelete}
-															onKeepBlankScreen={handleKeepBlankScreen}
-															speedRegions={speedRegions}
-															annotationRegions={annotationOnlyRegions}
-															selectedAnnotationId={selectedAnnotationId}
-															onSelectAnnotation={handleSelectAnnotation}
-															onAnnotationPositionChange={handleAnnotationPositionChange}
-															onAnnotationSizeChange={handleAnnotationSizeChange}
-															blurRegions={blurRegions}
-															selectedBlurId={selectedBlurId}
-															onSelectBlur={handleSelectBlur}
-															onBlurPositionChange={handleAnnotationPositionChange}
-															onBlurSizeChange={handleAnnotationSizeChange}
-															onBlurDataChange={handleBlurDataPreviewChange}
-															onBlurDataCommit={commitState}
-															cursorTelemetry={cursorTelemetry}
-															cursorClickTimestamps={cursorClickTimestamps}
-															showCursor={effectiveShowCursor}
-															cursorSize={cursorSize}
-															cursorSmoothing={cursorSmoothing}
-															cursorMotionBlur={cursorMotionBlur}
-															cursorClickBounce={cursorClickBounce}
-															cursorClipToBounds={cursorClipToBounds}
-															cursorTheme={cursorTheme}
-															colorFilterPreset={colorFilterPreset}
-															brightness={brightness}
-															contrast={contrast}
-															saturation={saturation}
-															vignette={vignette}
-															cursorSpotlight={cursorSpotlight}
-															cursorSpotlightRadius={cursorSpotlightRadius}
-															cursorTrackingMode={cursorTrackingMode}
-															clickRipple={clickRipple}
-															isPreviewingZoom={isPreviewingZoom}
-														/>
-													</div>
-												</div>
-												{/* Playback controls */}
-												<div className="w-full flex justify-center items-center flex-shrink-0 px-4 pt-1 pb-5.5 md:pb-6">
-													<div className="w-full max-w-[760px]">
-														<PlaybackControls
-															isPlaying={isPlaying}
-															currentTime={currentTime}
-															duration={duration}
-															isFullscreen={isFullscreen}
-															onToggleFullscreen={toggleFullscreen}
-															onTogglePlayPause={togglePlayPause}
-															onSeek={handleSeek}
-														/>
-													</div>
-												</div>
-											</div>
-										</div>
-									</Panel>
-
-									{/* Draggable Horizontal Splitter Handle */}
-									<PanelResizeHandle className="editor-resize-handle-col group cursor-col-resize px-0.5 flex items-center justify-center">
-										<div
-											className="w-1 h-10 bg-white/20 rounded-full transition-all group-hover:h-14 group-hover:bg-white/40"
-											style={{ backgroundColor: isLight ? "rgba(0,0,0,0.15)" : undefined }}
-										/>
-									</PanelResizeHandle>
-
 									{/* Right: Resizable Settings / Inspector Panel */}
-									<Panel defaultSize={32} minSize={24} maxSize={45} className="min-w-[300px]">
+									<Panel defaultSize={28} minSize={24} maxSize={40} className="min-w-[340px]">
 										<div id="tour-inspector-deck" className="editor-settings-rail min-w-0 h-full">
 											<SettingsPanel
 												selected={wallpaper}
@@ -4850,6 +4720,142 @@ export default function VideoEditor() {
 											/>
 										</div>
 									</Panel>
+									{/* Draggable Horizontal Splitter Handle */}
+									<PanelResizeHandle className="editor-resize-handle-col group cursor-col-resize px-0.5 flex items-center justify-center">
+										<div
+											className="w-1 h-10 bg-white/20 rounded-full transition-all group-hover:h-14 group-hover:bg-white/40"
+											style={{ backgroundColor: isLight ? "rgba(0,0,0,0.15)" : undefined }}
+										/>
+									</PanelResizeHandle>
+
+									{/* Main Left/Center Column: Video Player / Monitor */}
+									<Panel defaultSize={72} minSize={45} className="min-w-[360px]">
+										<div className="editor-preview-zone min-w-0 h-full">
+											<div
+												id="tour-preview-deck"
+												ref={playerContainerRef}
+												className={
+													isFullscreen
+														? "fixed inset-0 z-[99999] w-full h-full flex flex-col items-center justify-center bg-[#09090b]"
+														: `editor-preview-panel w-full h-full flex flex-col items-center justify-center overflow-hidden relative transition-colors ${
+																isLight ? "bg-[#f4f4f5]" : "bg-[#08080a]"
+															}`
+												}
+											>
+												{/* Video preview */}
+												<div className="studio-panel-heading">
+													<span>Preview</span>
+													<span>Canvas</span>
+												</div>
+												<div className="studio-preview-stage w-full min-h-0 flex justify-center items-center flex-auto p-4 md:p-6">
+													<div
+														className="relative flex justify-center items-center w-auto h-full max-w-full box-border rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 ring-1 ring-white/10"
+														style={{
+															aspectRatio:
+																aspectRatio === "native"
+																	? getNativeAspectRatioValue(
+																			videoPlaybackRef.current?.video?.videoWidth ||
+																				DEFAULT_SOURCE_DIMENSIONS.width,
+																			videoPlaybackRef.current?.video?.videoHeight ||
+																				DEFAULT_SOURCE_DIMENSIONS.height,
+																			cropRegion,
+																		)
+																	: getAspectRatioValue(aspectRatio),
+														}}
+													>
+														<VideoPlayback
+															key={`${videoPath || "no-video"}:${webcamVideoPath || "no-webcam"}`}
+															aspectRatio={aspectRatio}
+															ref={videoPlaybackRef}
+															videoPath={videoPath || ""}
+															webcamVideoPath={webcamVideoPath || undefined}
+															videoLayers={videoLayers}
+															webcamLayoutPreset={webcamLayoutPreset}
+															webcamMaskShape={webcamMaskShape}
+															webcamMirrored={webcamMirrored}
+															webcamReactiveZoom={webcamReactiveZoom}
+															webcamSizePreset={webcamSizePreset}
+															webcamPosition={webcamPosition}
+															onWebcamPositionChange={(pos) => updateState({ webcamPosition: pos })}
+															onWebcamPositionDragEnd={commitState}
+															onDurationChange={setDuration}
+															onTimeUpdate={setCurrentTime}
+															currentTime={currentTime}
+															audioSettings={audioSettings}
+															backgroundAudioUrl={backgroundAudioUrl}
+															trackMuted={trackMuted}
+															onPlayStateChange={setIsPlaying}
+															onError={setError}
+															wallpaper={wallpaper}
+															zoomRegions={zoomRegions}
+															selectedZoomId={selectedZoomId}
+															onSelectZoom={handleSelectZoom}
+															onZoomFocusChange={handleZoomFocusChange}
+															onZoomFocusDragEnd={commitState}
+															isPlaying={isPlaying}
+															showShadow={shadowIntensity > 0}
+															shadowIntensity={shadowIntensity}
+															showBlur={showBlur}
+															motionBlurAmount={motionBlurAmount}
+															borderRadius={borderRadius}
+															padding={padding}
+															cropRegion={cropRegion}
+															cursorRecordingData={cursorRecordingData}
+															trimRegions={trimRegions}
+															onTrimDelete={handleTrimDelete}
+															onKeepBlankScreen={handleKeepBlankScreen}
+															speedRegions={speedRegions}
+															annotationRegions={annotationOnlyRegions}
+															selectedAnnotationId={selectedAnnotationId}
+															onSelectAnnotation={handleSelectAnnotation}
+															onAnnotationPositionChange={handleAnnotationPositionChange}
+															onAnnotationSizeChange={handleAnnotationSizeChange}
+															blurRegions={blurRegions}
+															selectedBlurId={selectedBlurId}
+															onSelectBlur={handleSelectBlur}
+															onBlurPositionChange={handleAnnotationPositionChange}
+															onBlurSizeChange={handleAnnotationSizeChange}
+															onBlurDataChange={handleBlurDataPreviewChange}
+															onBlurDataCommit={commitState}
+															cursorTelemetry={cursorTelemetry}
+															cursorClickTimestamps={cursorClickTimestamps}
+															showCursor={effectiveShowCursor}
+															cursorSize={cursorSize}
+															cursorSmoothing={cursorSmoothing}
+															cursorMotionBlur={cursorMotionBlur}
+															cursorClickBounce={cursorClickBounce}
+															cursorClipToBounds={cursorClipToBounds}
+															cursorTheme={cursorTheme}
+															colorFilterPreset={colorFilterPreset}
+															brightness={brightness}
+															contrast={contrast}
+															saturation={saturation}
+															vignette={vignette}
+															cursorSpotlight={cursorSpotlight}
+															cursorSpotlightRadius={cursorSpotlightRadius}
+															cursorTrackingMode={cursorTrackingMode}
+															clickRipple={clickRipple}
+															isPreviewingZoom={isPreviewingZoom}
+														/>
+													</div>
+												</div>
+												{/* Playback controls */}
+												<div className="studio-preview-transport w-full flex justify-center items-center flex-shrink-0">
+													<div className="w-full">
+														<PlaybackControls
+															isPlaying={isPlaying}
+															currentTime={currentTime}
+															duration={duration}
+															isFullscreen={isFullscreen}
+															onToggleFullscreen={toggleFullscreen}
+															onTogglePlayPause={togglePlayPause}
+															onSeek={handleSeek}
+														/>
+													</div>
+												</div>
+											</div>
+										</div>
+									</Panel>
 								</PanelGroup>
 							</Panel>
 
@@ -5082,61 +5088,97 @@ export default function VideoEditor() {
 				accentColor={accentColor}
 			/>
 
-			{showCropModal && (
-				<>
-					<div
-						className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 animate-in fade-in duration-200"
-						onClick={() => setShowCropModal(false)}
-					/>
-					<div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[60] bg-[#0c0d12] rounded-3xl shadow-2xl border border-white/10 p-6 md:p-8 w-[92vw] max-w-5xl max-h-[92vh] overflow-auto animate-in zoom-in-95 duration-200 text-white">
-						<div className="flex items-center justify-between mb-4">
-							<div className="flex items-center gap-2.5">
-								<div className="w-8 h-8 rounded-xl bg-[#d4f933]/15 flex items-center justify-center border border-[#d4f933]/30">
-									<Crop className="w-4 h-4 text-[#d4f933]" />
-								</div>
-								<div>
-									<h3 className="text-base font-extrabold text-white flex items-center gap-2">
-										<span>Crop & Reframe Video</span>
-										<span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#d4f933] text-[#0b0c10]">
-											Studio Pro
-										</span>
-									</h3>
-									<p className="text-xs text-zinc-400 mt-0.5">
-										Drag the neon handles or rule-of-thirds grid to crop your clip.
-									</p>
-								</div>
-							</div>
-							<div className="flex items-center gap-2">
-								{cropRegion && (
-									<Button
-										variant="ghost"
-										size="sm"
-										onClick={() => pushState({ cropRegion: undefined })}
-										className="h-8 text-xs text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 rounded-xl"
-									>
-										Reset Crop
-									</Button>
-								)}
-								<Button
-									size="sm"
-									onClick={() => setShowCropModal(false)}
-									style={{ backgroundColor: activeAccent.hex, color: activeAccent.textHex }}
-									className="h-8 px-4 text-xs font-black rounded-full cursor-pointer shadow-md"
-								>
-									Apply & Done
-								</Button>
-							</div>
-						</div>
-
-						<CropControl
-							videoElement={videoPlaybackRef.current?.video || null}
-							cropRegion={cropRegion}
-							onCropChange={(r) => pushState({ cropRegion: r })}
-							aspectRatio={aspectRatio}
+			{showCropModal &&
+				createPortal(
+					<>
+						<div
+							className={cn(
+								"fixed inset-0 backdrop-blur-sm z-[9998] animate-in fade-in duration-200",
+								isLight ? "bg-black/45" : "bg-black/80",
+							)}
+							onClick={() => setShowCropModal(false)}
 						/>
-					</div>
-				</>
-			)}
+						<div
+							role="dialog"
+							aria-modal="true"
+							aria-label="Crop & Reframe Video"
+							className={cn(
+								"fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[9999] rounded-3xl shadow-2xl border p-6 md:p-8 w-[92vw] max-w-5xl max-h-[92vh] overflow-auto animate-in zoom-in-95 duration-200",
+								isLight
+									? "bg-white border-slate-200 text-slate-900"
+									: "bg-[#0c0d12] border-white/10 text-white",
+							)}
+						>
+							<div className="flex items-center justify-between mb-4">
+								<div className="flex items-center gap-2.5">
+									<div
+										className="w-8 h-8 rounded-xl flex items-center justify-center border"
+										style={{
+											backgroundColor: `${activeAccent.hex}20`,
+											borderColor: `${activeAccent.hex}50`,
+										}}
+									>
+										<Crop className="w-4 h-4" style={{ color: activeAccent.hex }} />
+									</div>
+									<div>
+										<h3
+											className={cn(
+												"text-base font-extrabold flex items-center gap-2",
+												isLight ? "text-slate-900" : "text-white",
+											)}
+										>
+											<span>Crop & Reframe Video</span>
+											<span
+												className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full"
+												style={{ backgroundColor: activeAccent.hex, color: activeAccent.textHex }}
+											>
+												Studio Pro
+											</span>
+										</h3>
+										<p
+											className={cn("text-xs mt-0.5", isLight ? "text-slate-500" : "text-zinc-400")}
+										>
+											Drag the handles or rule-of-thirds grid to crop your clip.
+										</p>
+									</div>
+								</div>
+								<div className="flex items-center gap-2">
+									{cropRegion && (
+										<Button
+											variant="ghost"
+											size="sm"
+											onClick={() => pushState({ cropRegion: undefined })}
+											className={cn(
+												"h-8 text-xs rounded-xl",
+												isLight
+													? "text-rose-600 hover:text-rose-700 hover:bg-rose-50"
+													: "text-rose-400 hover:text-rose-300 hover:bg-rose-500/10",
+											)}
+										>
+											Reset Crop
+										</Button>
+									)}
+									<Button
+										size="sm"
+										onClick={() => setShowCropModal(false)}
+										style={{ backgroundColor: activeAccent.hex, color: activeAccent.textHex }}
+										className="h-8 px-4 text-xs font-black rounded-full cursor-pointer shadow-md"
+									>
+										Apply & Done
+									</Button>
+								</div>
+							</div>
+
+							<CropControl
+								videoElement={videoPlaybackRef.current?.video || null}
+								cropRegion={cropRegion}
+								onCropChange={(r) => pushState({ cropRegion: r })}
+								aspectRatio={aspectRatio}
+							/>
+						</div>
+					</>,
+					document.body,
+				)}
 		</div>
 	);
 }

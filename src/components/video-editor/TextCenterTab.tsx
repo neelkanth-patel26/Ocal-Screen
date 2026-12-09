@@ -526,8 +526,8 @@ function TextPreviewThumbnail({
 	return (
 		<div
 			className={cn(
-				"relative rounded-xl overflow-hidden flex items-center justify-center p-2 select-none transition-all shadow-inner shrink-0 border",
-				layout === "list" ? "w-36 h-14" : "w-full aspect-[16/10]",
+				"desktop-style-preview relative rounded-xl overflow-hidden flex items-center justify-center p-2 select-none transition-all shadow-inner shrink-0 border",
+				layout === "list" ? "w-20 h-12" : "w-full aspect-[16/10]",
 				isLight
 					? "bg-slate-100/90 border-slate-200/90 text-slate-800 group-hover:border-indigo-300 group-hover:bg-slate-100"
 					: "bg-[#101423] border-white/10 text-white group-hover:border-indigo-400/50 group-hover:bg-white/[0.05]",
@@ -554,7 +554,7 @@ export function TextCenterTab({
 	);
 	const [searchQuery, setSearchQuery] = useState("");
 	const [previewSampleText, setPreviewSampleText] = useState("Sample Title");
-	const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+	const [viewMode, setViewMode] = useState<"grid" | "list">("list");
 	const [justInsertedId, setJustInsertedId] = useState<string | null>(null);
 
 	const filteredPresets = useMemo(() => {
@@ -664,7 +664,7 @@ export function TextCenterTab({
 	const hasBackground = Boolean(currentBg && currentBg !== "transparent");
 
 	return (
-		<div className="space-y-4">
+		<div className="desktop-properties desktop-text-library space-y-4">
 			{/* Quick Text Action Buttons Row */}
 			<div className="space-y-1.5">
 				<div className="flex items-center justify-between">
@@ -675,7 +675,7 @@ export function TextCenterTab({
 						)}
 					>
 						<Sparkles className="w-3 h-3 text-indigo-400" />
-						Quick Text Creators
+						Insert text
 					</span>
 					<div className="flex items-center gap-2">
 						<AddCustomFontDialog
@@ -686,11 +686,11 @@ export function TextCenterTab({
 									className="text-[10px] font-extrabold text-indigo-400 hover:text-indigo-300 flex items-center gap-1 cursor-pointer transition-colors"
 								>
 									<Plus className="w-3 h-3" />
-									Font Studio
+									Add font
 								</button>
 							}
 						/>
-						<span className="text-[10px] text-slate-400 font-semibold">• 1-Click Insert</span>
+						<span className="text-[10px] text-slate-400 font-semibold"></span>
 					</div>
 				</div>
 
@@ -701,7 +701,7 @@ export function TextCenterTab({
 						size="sm"
 						onClick={() => handleQuickAdd("title")}
 						className={cn(
-							"h-9 rounded-xl font-bold text-xs gap-1.5 justify-start cursor-pointer border transition-all active:scale-95 shadow-2xs",
+							"h-9 rounded-md font-bold text-xs gap-1.5 justify-start cursor-pointer border transition-all active:opacity-80 shadow-2xs",
 							isLight
 								? "bg-white hover:bg-slate-50 border-slate-200 text-slate-800 hover:border-indigo-300"
 								: "bg-white/[0.04] hover:bg-white/[0.08] border-white/10 text-white hover:border-indigo-400/40",
@@ -710,7 +710,7 @@ export function TextCenterTab({
 						<div className="w-5 h-5 rounded-md bg-indigo-500/15 flex items-center justify-center text-indigo-400 shrink-0">
 							<Heading className="w-3.5 h-3.5" />
 						</div>
-						<span className="truncate">+ Title (Floating)</span>
+						<span className="truncate">Title</span>
 					</Button>
 					<Button
 						type="button"
@@ -718,7 +718,7 @@ export function TextCenterTab({
 						size="sm"
 						onClick={() => handleQuickAdd("subtitle")}
 						className={cn(
-							"h-9 rounded-xl font-bold text-xs gap-1.5 justify-start cursor-pointer border transition-all active:scale-95 shadow-2xs",
+							"h-9 rounded-md font-bold text-xs gap-1.5 justify-start cursor-pointer border transition-all active:opacity-80 shadow-2xs",
 							isLight
 								? "bg-white hover:bg-slate-50 border-slate-200 text-slate-800 hover:border-cyan-300"
 								: "bg-white/[0.04] hover:bg-white/[0.08] border-white/10 text-white hover:border-cyan-400/40",
@@ -727,7 +727,7 @@ export function TextCenterTab({
 						<div className="w-5 h-5 rounded-md bg-cyan-500/15 flex items-center justify-center text-cyan-400 shrink-0">
 							<MessageSquare className="w-3.5 h-3.5" />
 						</div>
-						<span className="truncate">+ Subtitle Text</span>
+						<span className="truncate">Subtitle</span>
 					</Button>
 					<Button
 						type="button"
@@ -735,7 +735,7 @@ export function TextCenterTab({
 						size="sm"
 						onClick={() => handleQuickAdd("lowerThird")}
 						className={cn(
-							"h-9 rounded-xl font-bold text-xs gap-1.5 justify-start cursor-pointer border transition-all active:scale-95 shadow-2xs",
+							"h-9 rounded-md font-bold text-xs gap-1.5 justify-start cursor-pointer border transition-all active:opacity-80 shadow-2xs",
 							isLight
 								? "bg-white hover:bg-slate-50 border-slate-200 text-slate-800 hover:border-emerald-300"
 								: "bg-white/[0.04] hover:bg-white/[0.08] border-white/10 text-white hover:border-emerald-400/40",
@@ -744,7 +744,7 @@ export function TextCenterTab({
 						<div className="w-5 h-5 rounded-md bg-emerald-500/15 flex items-center justify-center text-emerald-400 shrink-0">
 							<Tag className="w-3.5 h-3.5" />
 						</div>
-						<span className="truncate">+ Lower Third</span>
+						<span className="truncate">Lower third</span>
 					</Button>
 					<Button
 						type="button"
@@ -752,7 +752,7 @@ export function TextCenterTab({
 						size="sm"
 						onClick={() => handleQuickAdd("callout")}
 						className={cn(
-							"h-9 rounded-xl font-bold text-xs gap-1.5 justify-start cursor-pointer border transition-all active:scale-95 shadow-2xs",
+							"h-9 rounded-md font-bold text-xs gap-1.5 justify-start cursor-pointer border transition-all active:opacity-80 shadow-2xs",
 							isLight
 								? "bg-white hover:bg-slate-50 border-slate-200 text-slate-800 hover:border-rose-300"
 								: "bg-white/[0.04] hover:bg-white/[0.08] border-white/10 text-white hover:border-rose-400/40",
@@ -761,7 +761,7 @@ export function TextCenterTab({
 						<div className="w-5 h-5 rounded-md bg-rose-500/15 flex items-center justify-center text-rose-400 shrink-0">
 							<AlertCircle className="w-3.5 h-3.5" />
 						</div>
-						<span className="truncate">+ Callout Badge</span>
+						<span className="truncate">Callout</span>
 					</Button>
 				</div>
 			</div>
@@ -770,7 +770,7 @@ export function TextCenterTab({
 			{selectedAnnotation && (
 				<div
 					className={cn(
-						"p-3.5 rounded-2xl border space-y-3.5 shadow-xs transition-all",
+						"desktop-property-section p-3.5 rounded-md border space-y-3.5 shadow-xs transition-all",
 						isLight ? "bg-indigo-50/70 border-indigo-200" : "bg-indigo-500/10 border-indigo-500/30",
 					)}
 				>
@@ -827,7 +827,7 @@ export function TextCenterTab({
 							onChange={(e) => onAnnotationContentChange?.(selectedAnnotation.id, e.target.value)}
 							placeholder="Type your text content here..."
 							className={cn(
-								"w-full p-2.5 text-xs rounded-xl border outline-none resize-none transition-all font-sans",
+								"desktop-property-section w-full p-2.5 text-xs rounded-md border outline-none resize-none transition-all font-sans",
 								isLight
 									? "bg-white border-slate-200 text-slate-900 focus:border-indigo-400 shadow-2xs"
 									: "bg-black/40 border-white/10 text-white focus:border-indigo-400",
@@ -870,7 +870,7 @@ export function TextCenterTab({
 											})
 										}
 										className={cn(
-											"w-8 h-8 rounded-xl border font-black text-sm flex items-center justify-center cursor-pointer transition-all",
+											"w-8 h-8 rounded-md border font-black text-sm flex items-center justify-center cursor-pointer transition-all",
 											isLight
 												? "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
 												: "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10",
@@ -880,7 +880,7 @@ export function TextCenterTab({
 									</button>
 									<div
 										className={cn(
-											"flex-1 h-8 rounded-xl border flex items-center justify-center font-mono font-bold text-xs",
+											"flex-1 h-8 rounded-md border flex items-center justify-center font-mono font-bold text-xs",
 											isLight
 												? "bg-white border-slate-200 text-slate-800"
 												: "bg-white/5 border-white/10 text-white",
@@ -896,7 +896,7 @@ export function TextCenterTab({
 											})
 										}
 										className={cn(
-											"w-8 h-8 rounded-xl border font-black text-sm flex items-center justify-center cursor-pointer transition-all",
+											"w-8 h-8 rounded-md border font-black text-sm flex items-center justify-center cursor-pointer transition-all",
 											isLight
 												? "bg-white border-slate-200 text-slate-700 hover:bg-slate-100"
 												: "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10",
@@ -965,7 +965,7 @@ export function TextCenterTab({
 									})
 								}
 								className={cn(
-									"h-7 rounded-xl border text-[11px] font-extrabold flex items-center justify-center gap-1 cursor-pointer transition-all",
+									"desktop-choicebar h-7 rounded-md border text-[11px] font-extrabold flex items-center justify-center gap-1 cursor-pointer transition-all",
 									!hasBackground
 										? "border-emerald-500 bg-emerald-500 text-white shadow-2xs"
 										: isLight
@@ -986,7 +986,7 @@ export function TextCenterTab({
 									})
 								}
 								className={cn(
-									"h-7 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all",
+									"h-7 rounded-md border text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all",
 									currentBg === "rgba(0,0,0,0.8)" || currentBg === "#000000"
 										? "border-indigo-400 bg-indigo-500 text-white shadow-2xs"
 										: isLight
@@ -1007,7 +1007,7 @@ export function TextCenterTab({
 									})
 								}
 								className={cn(
-									"h-7 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all",
+									"h-7 rounded-md border text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all",
 									currentBg === `${activeAccent.hex}30`
 										? "border-indigo-400 bg-indigo-500 text-white shadow-2xs"
 										: isLight
@@ -1200,7 +1200,7 @@ export function TextCenterTab({
 									})
 								}
 								className={cn(
-									"w-full h-7 px-2 text-[11px] font-semibold rounded-xl border outline-none cursor-pointer",
+									"w-full h-7 px-2 text-[11px] font-semibold rounded-md border outline-none cursor-pointer",
 									isLight
 										? "bg-white border-slate-200 text-slate-800"
 										: "bg-white/5 border-white/10 text-slate-200",
@@ -1236,7 +1236,7 @@ export function TextCenterTab({
 			{/* Category Selector Pills */}
 			<div
 				className={cn(
-					"flex items-center gap-1 p-1 rounded-xl border",
+					"desktop-choicebar flex items-center gap-1 p-1 rounded-md border",
 					isLight ? "bg-slate-100/90 border-[#e4e4e7]" : "bg-white/[0.04] border-white/[0.06]",
 				)}
 			>
@@ -1277,7 +1277,7 @@ export function TextCenterTab({
 						onChange={(e) => setSearchQuery(e.target.value)}
 						placeholder="Search titles, neon, subtitles, badges..."
 						className={cn(
-							"w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border transition-all outline-none",
+							"w-full pl-8 pr-3 py-1.5 text-xs rounded-md border transition-all outline-none",
 							isLight
 								? "bg-white border-slate-200 text-slate-800 placeholder-slate-400 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400/20"
 								: "bg-white/[0.03] border-white/10 text-white placeholder-slate-500 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400/20",
@@ -1288,7 +1288,7 @@ export function TextCenterTab({
 				{/* Grid vs List View Mode Toggle */}
 				<div
 					className={cn(
-						"flex items-center p-0.5 rounded-xl border shrink-0",
+						"desktop-choicebar flex items-center p-0.5 rounded-md border shrink-0",
 						isLight ? "bg-slate-100 border-slate-200" : "bg-white/[0.04] border-white/10",
 					)}
 				>
@@ -1361,7 +1361,7 @@ export function TextCenterTab({
 				{/* Live Sample Text Preview Bar: Makes all styles display uniform preview text */}
 				<div
 					className={cn(
-						"px-3 py-2 rounded-xl border flex items-center gap-2.5 transition-all shadow-2xs",
+						"px-3 py-2 rounded-md border flex items-center gap-2.5 transition-all shadow-2xs",
 						isLight
 							? "bg-slate-50/90 border-slate-200/90 text-slate-800"
 							: "bg-white/[0.03] border-white/10 text-slate-200",
@@ -1413,12 +1413,12 @@ export function TextCenterTab({
 										isJustInserted
 											? {
 													borderColor: activeAccent.hex,
-													boxShadow: `0 0 14px ${activeAccent.hex}50`,
+													boxShadow: "none",
 												}
 											: undefined
 									}
 									className={cn(
-										"rounded-2xl border transition-all duration-200 cursor-pointer overflow-hidden group shadow-2xs flex flex-col justify-between",
+										"rounded-md border transition-all duration-200 cursor-pointer overflow-hidden group shadow-2xs flex flex-col justify-between",
 										isJustInserted
 											? "ring-2 scale-[0.98]"
 											: isLight
@@ -1458,7 +1458,7 @@ export function TextCenterTab({
 										<div className="flex items-center justify-between gap-1">
 											<span
 												className={cn(
-													"text-xs font-bold truncate group-hover:text-indigo-500 transition-colors",
+													"desktop-preset-name text-xs font-bold truncate group-hover:text-indigo-500 transition-colors",
 													isLight ? "text-slate-900" : "text-slate-100",
 												)}
 											>
@@ -1466,7 +1466,7 @@ export function TextCenterTab({
 											</span>
 											<span
 												className={cn(
-													"px-1.5 py-0.2 rounded-full text-[8.5px] font-extrabold uppercase tracking-wider border shrink-0",
+													"desktop-preset-category px-1.5 py-0.2 rounded-full text-[8.5px] font-extrabold uppercase tracking-wider border shrink-0",
 													getPresetCategoryBadgeClass(preset.category, isLight),
 												)}
 											>
@@ -1491,7 +1491,7 @@ export function TextCenterTab({
 									key={preset.id}
 									onClick={() => handleInsertPreset(preset)}
 									className={cn(
-										"p-2.5 rounded-2xl border flex items-center justify-between gap-3.5 transition-all duration-150 group shadow-2xs cursor-pointer",
+										"desktop-property-section p-2.5 rounded-md border flex items-center justify-between gap-3.5 transition-all duration-150 group shadow-2xs cursor-pointer",
 										isJustInserted
 											? "ring-2 ring-emerald-500 border-emerald-500"
 											: isLight
@@ -1512,7 +1512,7 @@ export function TextCenterTab({
 											<div className="flex items-center gap-2">
 												<span
 													className={cn(
-														"text-xs font-bold truncate group-hover:text-indigo-500 transition-colors",
+														"desktop-preset-name text-xs font-bold truncate group-hover:text-indigo-500 transition-colors",
 														isLight ? "text-slate-900" : "text-slate-100",
 													)}
 												>
@@ -1520,7 +1520,7 @@ export function TextCenterTab({
 												</span>
 												<span
 													className={cn(
-														"px-1.5 py-0.2 rounded-full text-[8.5px] font-extrabold uppercase tracking-wider border shrink-0",
+														"desktop-preset-category px-1.5 py-0.2 rounded-full text-[8.5px] font-extrabold uppercase tracking-wider border shrink-0",
 														getPresetCategoryBadgeClass(preset.category, isLight),
 													)}
 												>
@@ -1551,7 +1551,7 @@ export function TextCenterTab({
 											handleInsertPreset(preset);
 										}}
 										className={cn(
-											"h-8 px-3.5 text-xs font-bold rounded-xl shrink-0 transition-all cursor-pointer border shadow-2xs",
+											"h-8 px-3.5 text-xs font-bold rounded-md shrink-0 transition-all cursor-pointer border shadow-2xs",
 											isJustInserted
 												? "border-emerald-500 bg-emerald-500 text-white"
 												: isLight

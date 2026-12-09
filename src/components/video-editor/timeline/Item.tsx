@@ -311,7 +311,7 @@ export default function Item({
 			<div style={{ ...itemContentStyle, minWidth: 28 }} className="relative h-full">
 				<div
 					className={cn(
-						"w-full h-full overflow-hidden flex items-center justify-between cursor-grab active:cursor-grabbing relative rounded-xl transition-all",
+						"w-full h-full overflow-hidden flex items-center justify-between cursor-grab active:cursor-grabbing relative rounded-md transition-all",
 						solidStyles.containerClass,
 						isSelected
 							? "ring-2 ring-inset ring-cyan-400 border-cyan-300 shadow-[0_0_10px_rgba(6,182,212,0.35)] z-20"
@@ -383,7 +383,7 @@ export default function Item({
 					{/* Left Resizer Handle (Filmora Bracket Trim Grip) */}
 					<div
 						className={cn(
-							"absolute top-0 bottom-0 left-0 w-3.5 flex items-center justify-center cursor-ew-resize select-none pointer-events-auto z-30 transition-opacity bg-black/20 hover:bg-black/40 rounded-l-xl",
+							"absolute top-0 bottom-0 left-0 w-3.5 flex items-center justify-center cursor-ew-resize select-none pointer-events-auto z-30 transition-opacity bg-black/20 hover:bg-black/40 rounded-l-md",
 							isSelected ? "opacity-100" : "opacity-0 group-hover:opacity-100",
 						)}
 						title="Trim Start (Drag edge)"
@@ -397,7 +397,7 @@ export default function Item({
 					{/* Right Resizer Handle (Filmora Bracket Trim Grip) */}
 					<div
 						className={cn(
-							"absolute top-0 bottom-0 right-0 w-3.5 flex items-center justify-center cursor-ew-resize select-none pointer-events-auto z-30 transition-opacity bg-black/20 hover:bg-black/40 rounded-r-xl",
+							"absolute top-0 bottom-0 right-0 w-3.5 flex items-center justify-center cursor-ew-resize select-none pointer-events-auto z-30 transition-opacity bg-black/20 hover:bg-black/40 rounded-r-md",
 							isSelected ? "opacity-100" : "opacity-0 group-hover:opacity-100",
 						)}
 						title="Trim End (Drag edge)"

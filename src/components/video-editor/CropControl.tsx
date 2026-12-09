@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ACCENT_COLOR_MAP, loadUserPreferences } from "@/lib/userPreferences";
 import { type AspectRatio } from "@/utils/aspectRatioUtils";
 import { DEFAULT_SOURCE_DIMENSIONS } from "./editorDefaults";
@@ -32,6 +32,7 @@ type DragHandle =
 export function CropControl({ videoElement, cropRegion, onCropChange }: CropControlProps) {
 	const prefs = loadUserPreferences();
 	const activeAccent = ACCENT_COLOR_MAP[prefs.accentColor] || ACCENT_COLOR_MAP.lime;
+	const maskId = useId();
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const containerRef = useRef<HTMLDivElement>(null);
 	const [isDragging, setIsDragging] = useState<DragHandle>(null);
@@ -48,16 +49,22 @@ export function CropControl({ videoElement, cropRegion, onCropChange }: CropCont
 		canvas.width = videoElement.videoWidth || DEFAULT_SOURCE_DIMENSIONS.width;
 		canvas.height = videoElement.videoHeight || DEFAULT_SOURCE_DIMENSIONS.height;
 
+		let rafId = 0;
+		let cancelled = false;
 		const draw = () => {
+			if (cancelled) return;
 			if (videoElement.readyState >= 2) {
 				ctx.clearRect(0, 0, canvas.width, canvas.height);
 				ctx.drawImage(videoElement, 0, 0, canvas.width, canvas.height);
 			}
-			requestAnimationFrame(draw);
+			rafId = requestAnimationFrame(draw);
 		};
 
-		const rafId = requestAnimationFrame(draw);
-		return () => cancelAnimationFrame(rafId);
+		rafId = requestAnimationFrame(draw);
+		return () => {
+			cancelled = true;
+			cancelAnimationFrame(rafId);
+		};
 	}, [videoElement]);
 
 	const getContainerRect = () => {
@@ -187,7 +194,7 @@ export function CropControl({ videoElement, cropRegion, onCropChange }: CropCont
 				<div className="absolute inset-0 pointer-events-none">
 					<svg className="w-full h-full">
 						<defs>
-							<mask id="filmoraCropMask">
+							<mask id={maskId}>
 								<rect width="100%" height="100%" fill="white" />
 								<rect
 									x={`${cropPixelX}%`}
@@ -203,7 +210,7 @@ export function CropControl({ videoElement, cropRegion, onCropChange }: CropCont
 							height="100%"
 							fill="black"
 							fillOpacity="0.65"
-							mask="url(#filmoraCropMask)"
+							mask={`url(#${maskId})`}
 						/>
 					</svg>
 				</div>

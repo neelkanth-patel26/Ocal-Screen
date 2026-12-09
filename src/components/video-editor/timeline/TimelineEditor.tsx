@@ -3492,23 +3492,23 @@ export default function TimelineEditor({
 
 	return (
 		<div
-			className={`flex-1 min-h-0 flex flex-col overflow-hidden ${isLight ? "bg-[#f8f9fa] border-t border-[#e4e4e7]" : "bg-[#09090b]"}`}
+			className={`studio-timeline flex-1 min-h-0 flex flex-col overflow-hidden ${isLight ? "bg-[#f8f9fa] border-t border-[#e4e4e7]" : "bg-[#09090b]"}`}
 		>
 			<div
-				className={`flex items-center justify-between gap-3 px-3 py-1.5 border-b backdrop-blur-xl ${isLight ? "bg-white/95 border-[#e4e4e7]" : "bg-[#0b0c10]/95 border-white/[0.08]"}`}
+				className={`studio-timeline-command flex items-center justify-between gap-3 px-3 py-1.5 border-b ${isLight ? "bg-white/95 border-[#e4e4e7]" : "bg-[#0b0c10]/95 border-white/[0.08]"}`}
 			>
 				{/* Left Side: Filmora Action Suite & Effect Clusters */}
 				<div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
 					{/* Wondershare Filmora Core Actions: Undo, Redo, Delete, Split */}
 					<div
-						className={`flex items-center gap-0.5 rounded-2xl border p-0.5 shadow-2xs ${isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-white/[0.04] border-white/[0.08]"}`}
+						className={`flex items-center gap-0.5 rounded-md border p-0.5 shadow-2xs ${isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-white/[0.04] border-white/[0.08]"}`}
 					>
 						<Button
 							onClick={onUndo}
 							disabled={!canUndo}
 							variant="ghost"
 							size="sm"
-							className={`h-7 w-7 p-0 rounded-xl transition-all cursor-pointer active:scale-95 disabled:opacity-30 ${isLight ? "text-slate-700 hover:text-slate-950 hover:bg-white shadow-2xs" : "text-slate-300 hover:text-white hover:bg-white/10 shadow-2xs"}`}
+							className={`h-7 w-7 p-0 rounded-md transition-all cursor-pointer active:scale-95 disabled:opacity-30 ${isLight ? "text-slate-700 hover:text-slate-950 hover:bg-white shadow-2xs" : "text-slate-300 hover:text-white hover:bg-white/10 shadow-2xs"}`}
 							title="Undo (Ctrl+Z)"
 						>
 							<Undo2 className="w-3.5 h-3.5" />
@@ -3518,7 +3518,7 @@ export default function TimelineEditor({
 							disabled={!canRedo}
 							variant="ghost"
 							size="sm"
-							className={`h-7 w-7 p-0 rounded-xl transition-all cursor-pointer active:scale-95 disabled:opacity-30 ${isLight ? "text-slate-700 hover:text-slate-950 hover:bg-white shadow-2xs" : "text-slate-300 hover:text-white hover:bg-white/10 shadow-2xs"}`}
+							className={`h-7 w-7 p-0 rounded-md transition-all cursor-pointer active:scale-95 disabled:opacity-30 ${isLight ? "text-slate-700 hover:text-slate-950 hover:bg-white shadow-2xs" : "text-slate-300 hover:text-white hover:bg-white/10 shadow-2xs"}`}
 							title="Redo (Ctrl+Y)"
 						>
 							<Redo2 className="w-3.5 h-3.5" />
@@ -3529,7 +3529,7 @@ export default function TimelineEditor({
 							variant="ghost"
 							size="sm"
 							className={cn(
-								"h-7 w-7 p-0 rounded-xl transition-all cursor-pointer active:scale-95 disabled:opacity-25",
+								"h-7 w-7 p-0 rounded-md transition-all cursor-pointer active:scale-95 disabled:opacity-25",
 								hasAnySelection
 									? isLight
 										? "text-red-600 hover:bg-red-50 hover:text-red-700"
@@ -3568,7 +3568,7 @@ export default function TimelineEditor({
 								</DropdownMenuTrigger>
 								<DropdownMenuContent
 									align="start"
-									className={`w-48 z-[9999] rounded-xl border p-1 shadow-2xl ${isLight ? "bg-white border-slate-200 text-slate-800" : "bg-[#14151f] border-[#2d3042] text-zinc-100"}`}
+									className={`w-48 z-[9999] rounded-md border p-1 shadow-2xl ${isLight ? "bg-white border-slate-200 text-slate-800" : "bg-[#14151f] border-[#2d3042] text-zinc-100"}`}
 								>
 									<DropdownMenuItem
 										onClick={handleSplitAtPlayhead}
@@ -3599,13 +3599,13 @@ export default function TimelineEditor({
 
 					{/* Zoom & Camera cluster */}
 					<div
-						className={`flex items-center gap-0.5 rounded-2xl border p-0.5 shadow-2xs ${isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-white/[0.03] border-white/[0.08]"}`}
+						className={`flex items-center gap-0.5 rounded-md border p-0.5 shadow-2xs ${isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-white/[0.03] border-white/[0.08]"}`}
 					>
 						<Button
 							onClick={handleAddZoom}
 							variant="ghost"
 							size="sm"
-							className={`h-7 px-2.5 rounded-xl transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95 ${isLight ? "text-slate-700 hover:text-slate-950 hover:bg-white shadow-2xs" : "text-slate-200 hover:text-white hover:bg-white/10 shadow-2xs"}`}
+							className={`h-7 px-2.5 rounded-md transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95 ${isLight ? "text-slate-700 hover:text-slate-950 hover:bg-white shadow-2xs" : "text-slate-200 hover:text-white hover:bg-white/10 shadow-2xs"}`}
 							title={t("buttons.addZoom")}
 						>
 							<ZoomIn className="w-3.5 h-3.5" style={{ color: activeAccent.hex }} />
@@ -3617,7 +3617,7 @@ export default function TimelineEditor({
 							size="sm"
 							aria-pressed={autoZoomEnabled}
 							className={cn(
-								"h-7 px-2.5 rounded-xl transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95",
+								"h-7 px-2.5 rounded-md transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95",
 								autoZoomEnabled
 									? isLight
 										? "bg-white text-slate-900 shadow-xs border border-[#e4e4e7]"
@@ -3639,7 +3639,7 @@ export default function TimelineEditor({
 							variant="ghost"
 							size="sm"
 							className={cn(
-								"h-7 px-2.5 rounded-xl transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95",
+								"h-7 px-2.5 rounded-md transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95",
 								isLight
 									? "text-slate-600 hover:text-slate-900 hover:bg-white shadow-2xs"
 									: "text-slate-300 hover:text-white hover:bg-white/10 shadow-2xs",
@@ -3655,7 +3655,7 @@ export default function TimelineEditor({
 							size="sm"
 							aria-pressed={autoFocusAll}
 							className={cn(
-								"h-7 px-2.5 rounded-xl transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95",
+								"h-7 px-2.5 rounded-md transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95",
 								autoFocusAll
 									? isLight
 										? "bg-white text-slate-900 shadow-xs border border-[#e4e4e7]"
@@ -3675,13 +3675,13 @@ export default function TimelineEditor({
 
 					{/* Timeline clip tools cluster */}
 					<div
-						className={`flex items-center gap-0.5 rounded-2xl border p-0.5 shadow-2xs ${isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-white/[0.03] border-white/[0.08]"}`}
+						className={`flex items-center gap-0.5 rounded-md border p-0.5 shadow-2xs ${isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-white/[0.03] border-white/[0.08]"}`}
 					>
 						<Button
 							onClick={handleAddAnnotation}
 							variant="ghost"
 							size="sm"
-							className={`h-7 px-2.5 rounded-xl transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95 ${isLight ? "text-slate-600 hover:text-amber-700 hover:bg-amber-50" : "text-slate-300 hover:text-amber-300 hover:bg-amber-500/10"}`}
+							className={`h-7 px-2.5 rounded-md transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95 ${isLight ? "text-slate-600 hover:text-amber-700 hover:bg-amber-50" : "text-slate-300 hover:text-amber-300 hover:bg-amber-500/10"}`}
 							title={t("buttons.addAnnotation")}
 						>
 							<MessageSquare className="w-3.5 h-3.5 text-amber-300" />
@@ -3692,7 +3692,7 @@ export default function TimelineEditor({
 								onClick={handleAddBlur}
 								variant="ghost"
 								size="sm"
-								className={`h-7 px-2.5 rounded-xl transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95 ${isLight ? "text-slate-600 hover:text-sky-600 hover:bg-sky-50" : "text-slate-300 hover:text-sky-300 hover:bg-sky-500/10"}`}
+								className={`h-7 px-2.5 rounded-md transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95 ${isLight ? "text-slate-600 hover:text-sky-600 hover:bg-sky-50" : "text-slate-300 hover:text-sky-300 hover:bg-sky-500/10"}`}
 								title={t("buttons.addBlur")}
 							>
 								<svg
@@ -3713,7 +3713,7 @@ export default function TimelineEditor({
 							onClick={handleAddSpeed}
 							variant="ghost"
 							size="sm"
-							className={`h-7 px-2.5 rounded-xl transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95 ${isLight ? "text-slate-600 hover:text-purple-600 hover:bg-purple-50" : "text-slate-300 hover:text-purple-400 hover:bg-purple-500/10"}`}
+							className={`h-7 px-2.5 rounded-md transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95 ${isLight ? "text-slate-600 hover:text-purple-600 hover:bg-purple-50" : "text-slate-300 hover:text-purple-400 hover:bg-purple-500/10"}`}
 							title={t("buttons.addSpeed")}
 						>
 							<Gauge className="w-3.5 h-3.5 text-purple-400" />
@@ -3724,7 +3724,7 @@ export default function TimelineEditor({
 								onClick={() => onAddVideoLayer?.()}
 								variant="ghost"
 								size="sm"
-								className={`h-7 px-2.5 rounded-xl transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95 ${isLight ? "text-slate-600 hover:text-cyan-700 hover:bg-cyan-50" : "text-slate-300 hover:text-cyan-300 hover:bg-cyan-500/10"}`}
+								className={`h-7 px-2.5 rounded-md transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95 ${isLight ? "text-slate-600 hover:text-cyan-700 hover:bg-cyan-50" : "text-slate-300 hover:text-cyan-300 hover:bg-cyan-500/10"}`}
 								title="Add Video Track / Layer"
 							>
 								<Layers className="w-3.5 h-3.5 text-cyan-400" />
@@ -3737,7 +3737,7 @@ export default function TimelineEditor({
 								disabled={isGeneratingCaptions || !videoUrl}
 								variant="ghost"
 								size="sm"
-								className={`h-7 px-2.5 rounded-xl transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95 disabled:opacity-40 ${isLight ? "text-slate-600 hover:text-lime-700 hover:bg-lime-50" : "text-slate-300 hover:text-lime-300 hover:bg-lime-500/10"}`}
+								className={`h-7 px-2.5 rounded-md transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95 disabled:opacity-40 ${isLight ? "text-slate-600 hover:text-lime-700 hover:bg-lime-50" : "text-slate-300 hover:text-lime-300 hover:bg-lime-500/10"}`}
 								title={captionsLabel}
 							>
 								<Captions className="w-3.5 h-3.5 text-lime-500" />
@@ -3750,7 +3750,7 @@ export default function TimelineEditor({
 				{/* Center: Wondershare Filmora High-Precision Digital Timecode Display */}
 				<div
 					className={cn(
-						"hidden md:flex items-center gap-1.5 px-3 py-1 rounded-xl font-mono text-xs font-bold tabular-nums tracking-wider border shadow-inner select-none shrink-0",
+						"hidden md:flex items-center gap-1.5 px-3 py-1 rounded-md font-mono text-xs font-bold tabular-nums tracking-wider border shadow-inner select-none shrink-0",
 						isLight
 							? "bg-slate-100 text-slate-800 border-slate-200"
 							: "bg-[#050608] text-cyan-400 border-white/[0.08] shadow-[inset_0_1px_3px_rgba(0,0,0,0.6)]",
@@ -3779,13 +3779,13 @@ export default function TimelineEditor({
 						</DropdownMenuTrigger>
 						<DropdownMenuContent
 							align="end"
-							className={`rounded-2xl p-1.5 shadow-2xl border ${isLight ? "bg-white border-[#e4e4e7]" : "bg-[#101116] border-white/10"}`}
+							className={`rounded-md p-1.5 shadow-2xl border ${isLight ? "bg-white border-[#e4e4e7]" : "bg-[#101116] border-white/10"}`}
 						>
 							{ASPECT_RATIOS.map((ratio) => (
 								<DropdownMenuItem
 									key={ratio}
 									onClick={() => onAspectRatioChange(ratio)}
-									className={`text-xs font-bold rounded-xl cursor-pointer flex items-center justify-between gap-3 px-3 py-2 ${isLight ? "text-slate-700 hover:text-slate-950 hover:bg-[#f4f4f5]" : "text-slate-300 hover:text-white hover:bg-white/10"}`}
+									className={`text-xs font-bold rounded-md cursor-pointer flex items-center justify-between gap-3 px-3 py-2 ${isLight ? "text-slate-700 hover:text-slate-950 hover:bg-[#f4f4f5]" : "text-slate-300 hover:text-white hover:bg-white/10"}`}
 								>
 									<span>{getAspectRatioLabel(ratio)}</span>
 									{aspectRatio === ratio && (
@@ -3798,7 +3798,7 @@ export default function TimelineEditor({
 
 					{/* Filmora Timeline Zoom Suite (Out, Slider, In, Fit) */}
 					<div
-						className={`flex items-center gap-1.5 rounded-2xl border px-2 py-0.5 shadow-2xs ${isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-white/[0.03] border-white/[0.08]"}`}
+						className={`flex items-center gap-1.5 rounded-md border px-2 py-0.5 shadow-2xs ${isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-white/[0.03] border-white/[0.08]"}`}
 					>
 						<Button
 							onClick={handleZoomOut}
@@ -3943,7 +3943,7 @@ export default function TimelineEditor({
 					onClick={() => setSelectedGapId(null)}
 				>
 					<div
-						className="bg-zinc-900 border border-amber-500/50 rounded-2xl p-6 max-w-md w-full shadow-2xl flex flex-col items-center text-center"
+						className="bg-zinc-900 border border-amber-500/50 rounded-md p-6 max-w-md w-full shadow-2xl flex flex-col items-center text-center"
 						onClick={(e) => e.stopPropagation()}
 					>
 						<div className="w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center mb-1">
@@ -3964,7 +3964,7 @@ export default function TimelineEditor({
 									setSelectedGapId(null);
 									toast.success("Gap closed! Main video joined.");
 								}}
-								className="flex-1 py-2.5 px-4 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-zinc-950 font-semibold text-xs rounded-xl shadow-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+								className="flex-1 py-2.5 px-4 bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-zinc-950 font-semibold text-xs rounded-md shadow-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
 							>
 								<Scissors className="w-3.5 h-3.5" />
 								Close Gap (Fix Mistake)
@@ -3975,7 +3975,7 @@ export default function TimelineEditor({
 									onKeepBlankScreen?.(selectedGapTrim.id);
 									setSelectedGapId(null);
 								}}
-								className="flex-1 py-2.5 px-4 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium text-xs rounded-xl border border-zinc-700 transition-colors cursor-pointer"
+								className="flex-1 py-2.5 px-4 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium text-xs rounded-md border border-zinc-700 transition-colors cursor-pointer"
 							>
 								Keep Blank Screen
 							</button>

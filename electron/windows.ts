@@ -222,12 +222,12 @@ export function createSourceSelectorWindow(): BrowserWindow {
 
 	const win = new BrowserWindow({
 		title: "__ocal_source_selector__",
-		width: 620,
-		height: 420,
+		width: 680,
+		height: 520,
 		minHeight: 350,
-		maxHeight: 500,
-		x: Math.round((width - 620) / 2),
-		y: Math.round((height - 420) / 2),
+		maxHeight: 520,
+		x: Math.round((width - 680) / 2),
+		y: Math.round((height - 520) / 2),
 		frame: false,
 		resizable: false,
 		alwaysOnTop: true,

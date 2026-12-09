@@ -1,7 +1,7 @@
 {
 	"name": "ocal-screen",
 	"private": true,
-	"version": "3.3.0",
+	"version": "3.3.1",
 	"type": "module",
 	"packageManager": "npm@10.9.4",
 	"engines": {
@@ -47,6 +47,7 @@
 	},
 	"dependencies": {
 		"@fix-webm-duration/fix": "^1.0.1",
+		"@fluentui/react-components": "^9.75.2",
 		"@pixi/filter-drop-shadow": "^5.2.0",
 		"@radix-ui/react-accordion": "^1.2.12",
 		"@radix-ui/react-dialog": "^1.1.15",

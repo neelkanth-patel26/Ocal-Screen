@@ -94,7 +94,7 @@ function getIcon(name: IconName, className?: string) {
 }
 
 const hudAuxIconBtnClasses =
-	"flex h-7 w-7 items-center justify-center rounded-full transition-all duration-150 active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed";
+	"flex h-7 w-7 items-center justify-center rounded-md transition-all duration-150 active:opacity-80 disabled:opacity-30 disabled:cursor-not-allowed";
 
 /** Launches the floating recording HUD and its recorder controls. */
 export function LaunchWindow() {
@@ -235,8 +235,8 @@ export function LaunchWindow() {
 	}, [themeMode]);
 
 	const iconBtnClasses = isLight
-		? "flex h-8 w-8 items-center justify-center rounded-full transition-all duration-150 cursor-pointer text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200 active:scale-95"
-		: "flex h-8 w-8 items-center justify-center rounded-full transition-all duration-150 cursor-pointer text-zinc-400 hover:text-white hover:bg-[#202433] active:scale-95";
+		? "flex h-8 w-8 items-center justify-center rounded-md transition-all duration-150 cursor-pointer text-zinc-600 hover:text-zinc-950 hover:bg-zinc-200 active:opacity-80"
+		: "flex h-8 w-8 items-center justify-center rounded-md transition-all duration-150 cursor-pointer text-zinc-400 hover:text-white hover:bg-[#202433] active:opacity-80";
 
 	const [supportsCursorModeToggle, setSupportsCursorModeToggle] = useState(false);
 	const languageTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -810,7 +810,7 @@ export function LaunchWindow() {
 					{/* Mic selector */}
 					{showMicControls && (
 						<div
-							className={`flex h-9 items-center gap-2 overflow-hidden rounded-full border ${
+							className={`flex h-9 items-center gap-2 overflow-hidden rounded-md border ${
 								isLight
 									? "border-zinc-200/80 bg-white/95 text-zinc-900 backdrop-blur-xl"
 									: "border-white/12 bg-[#0e0f14]/95 text-white backdrop-blur-2xl"
@@ -887,7 +887,7 @@ export function LaunchWindow() {
 					{/* Webcam selector */}
 					{showWebcamControls && (
 						<div
-							className={`flex h-9 items-center gap-2 overflow-hidden rounded-full border ${
+							className={`flex h-9 items-center gap-2 overflow-hidden rounded-md border ${
 								isLight
 									? "border-zinc-200/80 bg-white/95 text-zinc-900 backdrop-blur-xl"
 									: "border-white/12 bg-[#0e0f14]/95 text-white backdrop-blur-2xl"
@@ -990,12 +990,12 @@ export function LaunchWindow() {
 				ref={setHudBarEl}
 				data-hud-interactive="true"
 				data-tray-layout={trayLayout}
-				className={`fixed bottom-5 left-1/2 flex rounded-full transition-colors duration-150 select-none ${styles.noScrollbar} ${
+				className={`fixed bottom-5 left-1/2 flex rounded-lg transition-colors duration-150 select-none ${styles.noScrollbar} ${
 					isLight ? styles.hudBarLight : styles.hudBarDark
 				} ${
 					trayLayout === "vertical"
 						? "max-h-[calc(100vh-2.5rem)] flex-col items-center gap-2 overflow-y-auto px-2 py-3 w-[54px]"
-						: "items-center gap-2.5 px-3 py-1.5"
+						: "items-center gap-2 px-2 py-2"
 				}`}
 				style={{
 					transform: `translate(calc(-50% + ${hudOffset.x}px), ${hudOffset.y}px)`,
@@ -1054,7 +1054,7 @@ export function LaunchWindow() {
 				<button
 					data-testid="launch-source-selector-button"
 					className={cn(
-						"flex items-center gap-2 rounded-full transition-all duration-150 active:scale-95 cursor-pointer border shadow-2xs",
+						"flex items-center gap-2 rounded-md transition-all duration-150 active:opacity-80 cursor-pointer border shadow-2xs",
 						isLight ? styles.sourcePillLight : styles.sourcePillDark,
 						trayLayout === "vertical" ? "w-8 h-8 justify-center p-0" : "h-8 px-3",
 						styles.electronNoDrag,
@@ -1092,7 +1092,7 @@ export function LaunchWindow() {
 				{/* Studio Media Hub (Audio, Mic, Webcam, Cursor) */}
 				<div
 					className={cn(
-						"flex items-center rounded-full border shadow-2xs p-1",
+						"flex items-center rounded-md border shadow-2xs p-1",
 						isLight ? styles.mediaCapsuleLight : styles.mediaCapsuleDark,
 						trayLayout === "vertical" ? "flex-col gap-1.5 p-1.5" : "gap-1",
 						styles.electronNoDrag,
@@ -1106,7 +1106,7 @@ export function LaunchWindow() {
 						<button
 							data-testid="launch-system-audio-button"
 							className={cn(
-								"relative flex h-8 w-8 items-center justify-center rounded-full transition-all duration-150 cursor-pointer active:scale-95",
+								"relative flex h-8 w-8 items-center justify-center rounded-md transition-all duration-150 cursor-pointer active:opacity-80",
 								systemAudioEnabled
 									? isLight
 										? "bg-white text-zinc-950 shadow-xs font-semibold"
@@ -1137,7 +1137,7 @@ export function LaunchWindow() {
 						<button
 							data-testid="launch-microphone-button"
 							className={cn(
-								"relative flex h-8 w-8 items-center justify-center rounded-full transition-all duration-150 cursor-pointer active:scale-95",
+								"relative flex h-8 w-8 items-center justify-center rounded-md transition-all duration-150 cursor-pointer active:opacity-80",
 								microphoneEnabled
 									? isLight
 										? "bg-white text-zinc-950 shadow-xs font-semibold"
@@ -1171,7 +1171,7 @@ export function LaunchWindow() {
 						<button
 							data-testid="launch-webcam-button"
 							className={cn(
-								"relative flex h-8 w-8 items-center justify-center rounded-full transition-all duration-150 cursor-pointer active:scale-95",
+								"relative flex h-8 w-8 items-center justify-center rounded-md transition-all duration-150 cursor-pointer active:opacity-80",
 								webcamEnabled
 									? isLight
 										? "bg-white text-zinc-950 shadow-xs font-semibold"
@@ -1209,7 +1209,7 @@ export function LaunchWindow() {
 							<button
 								data-testid="launch-cursor-mode-button"
 								className={cn(
-									"relative flex h-8 w-8 items-center justify-center rounded-full transition-all duration-150 cursor-pointer active:scale-95",
+									"relative flex h-8 w-8 items-center justify-center rounded-md transition-all duration-150 cursor-pointer active:opacity-80",
 									cursorCaptureMode === "editable-overlay"
 										? isLight
 											? "bg-white text-zinc-950 shadow-xs font-semibold"
@@ -1256,8 +1256,9 @@ export function LaunchWindow() {
 				<div className={cn("flex items-center gap-1.5", styles.electronNoDrag)}>
 					<button
 						data-testid="launch-record-button"
+						data-paused={paused}
 						className={cn(
-							"flex items-center justify-center rounded-full transition-all duration-200 active:scale-95 cursor-pointer select-none",
+							"flex items-center justify-center rounded-md transition-all duration-200 active:opacity-80 cursor-pointer select-none",
 							trayLayout === "vertical" ? "w-8 h-8 p-0" : "h-8 px-3.5",
 							styles.electronNoDrag,
 							recording
@@ -1315,7 +1316,7 @@ export function LaunchWindow() {
 									{trayLayout !== "vertical" && (
 										<span
 											className={cn(
-												"text-[11px] font-black tracking-wider uppercase",
+												"text-xs font-semibold",
 												hasSelectedSource
 													? "text-white"
 													: isLight
@@ -1323,7 +1324,7 @@ export function LaunchWindow() {
 														: "text-zinc-200",
 											)}
 										>
-											REC
+											Record
 										</span>
 									)}
 								</div>
@@ -1414,7 +1415,7 @@ export function LaunchWindow() {
 				{/* Studio, Layout & Theme Tools Dock (Red Box 2) */}
 				<div
 					className={cn(
-						"flex items-center rounded-full border shadow-2xs p-1",
+						"flex items-center rounded-md border shadow-2xs p-1",
 						isLight ? styles.mediaCapsuleLight : styles.mediaCapsuleDark,
 						trayLayout === "vertical" ? "flex-col gap-1.5 p-1.5" : "gap-1",
 						styles.electronNoDrag,
@@ -1490,7 +1491,7 @@ export function LaunchWindow() {
 							onClick={() => setIsLanguageMenuOpen((open) => !open)}
 							title={activeLanguageLabel}
 							className={cn(
-								"flex h-8 items-center rounded-full border transition-all duration-150 active:scale-95 cursor-pointer shadow-2xs",
+								"flex h-8 items-center rounded-md border transition-all duration-150 active:opacity-80 cursor-pointer shadow-2xs",
 								isLight ? styles.languagePillLight : styles.languagePillDark,
 								trayLayout === "vertical" ? "w-8 justify-center px-0" : "gap-1.5 px-3",
 								styles.electronNoDrag,

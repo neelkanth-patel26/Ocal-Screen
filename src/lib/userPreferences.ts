@@ -84,7 +84,7 @@ export const DEFAULT_PREFS: UserPreferences = {
 	projectFolder: null,
 	trayLayout: "horizontal",
 	theme: "dark",
-	accentColor: "lime",
+	accentColor: "blue",
 	userName: "Ocal User",
 	lastSeenTutorialVersion: null,
 };

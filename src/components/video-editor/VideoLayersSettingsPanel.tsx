@@ -43,11 +43,11 @@ export function VideoLayersSettingsPanel({
 	const selectedLayer = videoLayers.find((l) => l.id === selectedLayerId) || videoLayers[0];
 
 	return (
-		<div className="space-y-4 text-xs">
+		<div className="desktop-properties desktop-layers space-y-4 text-xs">
 			<div className="flex items-center justify-between">
 				<div className="flex items-center gap-2.5">
 					<div
-						className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border"
+						className="w-8 h-8 rounded-md flex items-center justify-center shrink-0 border"
 						style={{
 							backgroundColor: `${activeAccent.hex}14`,
 							borderColor: `${activeAccent.hex}28`,
@@ -72,7 +72,7 @@ export function VideoLayersSettingsPanel({
 				<Button
 					onClick={onAddLayer}
 					size="sm"
-					className="h-7 text-[11px] gap-1.5 rounded-full font-bold cursor-pointer active:scale-95 transition-all shadow-xs"
+					className="h-7 text-[11px] gap-1.5 rounded-full font-bold cursor-pointer active:opacity-80 transition-all shadow-xs"
 					style={{ backgroundColor: activeAccent.hex, color: activeAccent.textHex }}
 				>
 					<Plus className="w-3.5 h-3.5" />
@@ -96,7 +96,7 @@ export function VideoLayersSettingsPanel({
 					{videoLayers.length === 0 ? (
 						<div
 							className={cn(
-								"p-4 rounded-2xl border text-center space-y-2.5",
+								"desktop-property-section p-4 rounded-md border text-center space-y-2.5",
 								isLight ? "bg-slate-50 border-slate-200" : "bg-white/[0.02] border-white/[0.06]",
 							)}
 						>
@@ -106,7 +106,7 @@ export function VideoLayersSettingsPanel({
 								variant="outline"
 								size="sm"
 								onClick={onAddLayer}
-								className="rounded-xl text-xs font-bold gap-1.5 cursor-pointer"
+								className="rounded-md text-xs font-bold gap-1.5 cursor-pointer"
 							>
 								<Plus className="w-3.5 h-3.5" />
 								Add Camera / Layer
@@ -128,9 +128,9 @@ export function VideoLayersSettingsPanel({
 											: undefined,
 									}}
 									className={cn(
-										"flex items-center justify-between p-2.5 rounded-2xl border cursor-pointer transition-all duration-200",
+										"desktop-property-section flex items-center justify-between p-2.5 rounded-md border cursor-pointer transition-all duration-200",
 										isSelected
-											? "shadow-sm scale-[1.01]"
+											? "shadow-sm "
 											: isLight
 												? "bg-white/90 border-slate-200 hover:border-slate-300"
 												: "bg-white/[0.04] border-white/[0.08] hover:border-white/[0.14]",
@@ -209,7 +209,7 @@ export function VideoLayersSettingsPanel({
 			{selectedLayer && (
 				<div
 					className={cn(
-						"p-4 rounded-2xl border space-y-4 shadow-xs",
+						"desktop-property-section p-4 rounded-md border space-y-4 shadow-xs",
 						isLight ? "bg-white/90 border-slate-200" : "bg-white/[0.04] border-white/[0.08]",
 					)}
 				>
@@ -243,7 +243,7 @@ export function VideoLayersSettingsPanel({
 										type="button"
 										onClick={() => onUpdateLayer(selectedLayer.id, { maskShape: shape.id })}
 										className={cn(
-											"flex flex-col items-center justify-center p-2 rounded-xl border text-[10px] font-bold transition-all cursor-pointer",
+											"desktop-property-section flex flex-col items-center justify-center p-2 rounded-md border text-[10px] font-bold transition-all cursor-pointer",
 											isActive
 												? "scale-[1.02] shadow-sm"
 												: isLight
@@ -319,7 +319,7 @@ export function VideoLayersSettingsPanel({
 											color: isCurrent ? activeAccent.hex : undefined,
 										}}
 										className={cn(
-											"py-2 px-2 rounded-xl border text-[10px] font-bold transition-all cursor-pointer text-center",
+											"py-2 px-2 rounded-md border text-[10px] font-bold transition-all cursor-pointer text-center",
 											isCurrent
 												? "shadow-2xs font-extrabold"
 												: isLight
@@ -397,7 +397,7 @@ export function VideoLayersSettingsPanel({
 									type="color"
 									value={selectedLayer.borderColor || activeAccent.hex}
 									onChange={(e) => onUpdateLayer(selectedLayer.id, { borderColor: e.target.value })}
-									className="w-7 h-7 rounded-xl cursor-pointer border border-white/20 bg-transparent p-0.5 overflow-hidden transition-transform hover:scale-110"
+									className="w-7 h-7 rounded-md cursor-pointer border border-white/20 bg-transparent p-0.5 overflow-hidden transition-transform hover:scale-110"
 								/>
 							</div>
 						</div>

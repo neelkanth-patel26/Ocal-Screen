@@ -1,13 +1,13 @@
 ; ============================================================
 ;  Ocal Screen - Inno Setup 6 Installer Script
-;  Version  : 3.3.0 Stable
+;  Version  : 3.3.1 Stable
 ;  Publisher: Gaming Network Studio Media Group & Ocal Software
 ; ============================================================
 
 [Setup]
 AppName=Ocal Screen
-AppVersion=3.3.0
-AppVerName=Ocal Screen 3.3.0 Stable
+AppVersion=3.3.1
+AppVerName=Ocal Screen 3.3.1 Stable
 AppPublisher=Gaming Network Studio Media Group & Ocal Software
 AppPublisherURL=https://gamingnetworkstudio.vercel.app
 AppSupportURL=https://github.com/neelkanth-patel26/Ocal-Screen/issues
@@ -16,7 +16,7 @@ AppCopyright=Copyright (C) 2026 Gaming Network Studio Media Group
 DefaultDirName={autopf}\Ocal Screen
 DefaultGroupName=Ocal Screen
 OutputDir=dist-inno
-OutputBaseFilename=Ocal-Screen-3.3.0-Setup
+OutputBaseFilename=Ocal-Screen-3.3.1-Setup
 SetupIconFile=icons\icons\win\icon.ico
 Compression=lzma2/max
 SolidCompression=yes
@@ -26,12 +26,12 @@ LicenseFile=license.txt
 InfoBeforeFile=catalog.txt
 PrivilegesRequired=admin
 UninstallDisplayIcon={app}\Ocal Screen.exe
-UninstallDisplayName=Ocal Screen 3.3.0 Stable
-VersionInfoVersion=3.3.0.0
+UninstallDisplayName=Ocal Screen 3.3.1 Stable
+VersionInfoVersion=3.3.1.0
 VersionInfoCompany=Gaming Network Studio Media Group
 VersionInfoDescription=Ocal Screen Studio Installer
 VersionInfoProductName=Ocal Screen
-VersionInfoProductVersion=3.3.0.0
+VersionInfoProductVersion=3.3.1.0
 WizardStyle=modern
 WizardResizable=no
 ShowLanguageDialog=no
@@ -43,7 +43,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 
 [Files]
 ; Package all unpacked Electron application files cleanly
-Source: "release\3.3.0\win-unpacked\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "release\3.3.1\win-unpacked\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{autoprograms}\Ocal Screen";       Filename: "{app}\Ocal Screen.exe"; IconFilename: "{app}\Ocal Screen.exe"; AppUserModelID: "com.ocal.screen.v2"

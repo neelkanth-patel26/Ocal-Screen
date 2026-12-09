@@ -1,5 +1,5 @@
 ===============================================================================
-               OCAL SCREEN v3.3.0 STABLE - STUDIO FEATURE CATALOG
+               OCAL SCREEN v3.3.1 STABLE - STUDIO FEATURE CATALOG
 ===============================================================================
 Publisher: Gaming Network Studio Media Group & Ocal Software
 Website  : https://gamingnetworkstudio.vercel.app
@@ -7,7 +7,35 @@ Issues   : https://github.com/neelkanth-patel26/Ocal-Screen/issues
 Releases : https://github.com/neelkanth-patel26/Ocal-Screen/releases
 
 -------------------------------------------------------------------------------
-1. HIGHLIGHTS & WHAT'S NEW IN VERSION 3.3.0 STABLE
+1. HIGHLIGHTS & WHAT'S NEW IN VERSION 3.3.1 STABLE
+-------------------------------------------------------------------------------
+
+UI Polish & Visual Fixes
+2 ITEMS
+
+. Theme-Adaptive Crop Video Popup
+Updated both Crop Video dialogs to follow light and dark theme preferences
+with crisp input, label, ratio selector, and backdrop contrast.
+
+. Compact Project Save & Load Toasts
+Project save and load notifications now display only the clean project
+filename instead of wrapping long directory paths, with sleeker toast padding.
+
+
+Bug Fixes & Stability
+2 ITEMS
+
+. Crop Modal Portal & Playhead Layering
+Portaled the Crop Video dialog to document.body at z-[9999] so the timeline
+playhead and inspector container no longer bleed over or clip the modal.
+
+. Crop Canvas Animation Cleanup
+Properly cancels the CropControl requestAnimationFrame loop on unmount and
+isolates SVG mask IDs per instance.
+
+
+-------------------------------------------------------------------------------
+2. PREVIOUS RELEASE HIGHLIGHTS (VERSION 3.3.0 STABLE)
 -------------------------------------------------------------------------------
 
 New Features & Typography Studio

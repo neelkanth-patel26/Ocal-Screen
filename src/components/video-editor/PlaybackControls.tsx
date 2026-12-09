@@ -136,7 +136,7 @@ export default function PlaybackControls({
 	return (
 		<div
 			className={cn(
-				"flex items-center gap-3.5 px-4 py-2 rounded-2xl border shadow-2xl transition-all duration-300 select-none backdrop-blur-2xl",
+				"win-playback flex items-center gap-3.5 px-4 py-2 rounded-lg border shadow-2xl transition-all duration-300 select-none backdrop-blur-2xl",
 				isLight
 					? "bg-white/95 border-black/[0.08] text-zinc-900 shadow-[0_12px_36px_rgba(0,0,0,0.08)]"
 					: "bg-[#0f1118]/90 border-white/[0.09] text-white shadow-[0_16px_40px_rgba(0,0,0,0.7)] hover:border-white/[0.14]",

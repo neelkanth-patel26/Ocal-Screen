@@ -68,6 +68,15 @@ export function SourceSelector() {
 					appIcon: source.appIcon,
 				})),
 			);
+			setActiveTab((current) =>
+				rawSources.some((source) =>
+					source.id.startsWith(current === "screens" ? "screen:" : "window:"),
+				)
+					? current
+					: rawSources.some((source) => source.id.startsWith("screen:"))
+						? "screens"
+						: "windows",
+			);
 			setSelectedSource((current) =>
 				current && rawSources.some((source) => source.id === current.id) ? current : null,
 			);
@@ -148,7 +157,7 @@ export function SourceSelector() {
 					<Button
 						onClick={() => void fetchSources()}
 						style={{ backgroundColor: activeAccent.hex, color: activeAccent.textHex }}
-						className="mt-4 h-8 rounded-full px-5 text-[11px] font-extrabold transition-all duration-150 hover:opacity-90 active:scale-95 cursor-pointer shadow-md"
+						className="mt-4 h-8 rounded-md px-5 text-[11px] font-extrabold transition-all duration-150 hover:opacity-90 active:opacity-80 cursor-pointer shadow-md"
 					>
 						{tc("actions.reload")}
 					</Button>
@@ -166,16 +175,25 @@ export function SourceSelector() {
 				<div
 					key={source.id}
 					data-testid="source-selector-card"
+					role="button"
+					tabIndex={0}
+					aria-pressed={isSelected}
+					onKeyDown={(event) => {
+						if (event.key === "Enter" || event.key === " ") {
+							event.preventDefault();
+							handleSourceSelect(source);
+						}
+					}}
 					data-source-kind={sourceKind}
 					style={
 						isSelected
 							? {
 									borderColor: activeAccent.hex,
-									boxShadow: `0 0 16px ${activeAccent.hex}30`,
+									boxShadow: "none",
 								}
 							: undefined
 					}
-					className={`group flex items-center justify-between p-2 rounded-xl border transition-all duration-150 cursor-pointer ${
+					className={`group flex items-center justify-between p-2 rounded-md border transition-all duration-150 cursor-pointer ${
 						isSelected
 							? isLight
 								? "border-2 bg-zinc-100/90"
@@ -231,12 +249,21 @@ export function SourceSelector() {
 			<div
 				key={source.id}
 				data-testid="source-selector-card"
+				role="button"
+				tabIndex={0}
+				aria-pressed={isSelected}
+				onKeyDown={(event) => {
+					if (event.key === "Enter" || event.key === " ") {
+						event.preventDefault();
+						handleSourceSelect(source);
+					}
+				}}
 				data-source-kind={sourceKind}
 				style={
 					isSelected
 						? {
 								borderColor: activeAccent.hex,
-								boxShadow: `0 0 20px ${activeAccent.hex}35`,
+								boxShadow: "none",
 							}
 						: undefined
 				}
@@ -246,12 +273,12 @@ export function SourceSelector() {
 				onClick={() => handleSourceSelect(source)}
 				onDoubleClick={handleShare}
 			>
-				<div className="relative mb-2 overflow-hidden rounded-xl border border-white/[0.08] bg-black/90 aspect-video flex items-center justify-center">
+				<div className="relative mb-2 overflow-hidden rounded-md border border-white/[0.08] bg-black/90 aspect-video flex items-center justify-center">
 					{source.thumbnail ? (
 						<img
 							src={source.thumbnail}
 							alt={source.name}
-							className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+							className="w-full h-full object-cover transition-transform duration-300 "
 						/>
 					) : (
 						<Monitor size={32} className="text-zinc-600 animate-pulse" />
@@ -289,20 +316,30 @@ export function SourceSelector() {
 
 	return (
 		<div
-			className={`min-h-screen flex flex-col justify-between transition-colors duration-200 ${
+			data-theme={themeMode}
+			className={`${styles.picker} h-screen flex flex-col justify-between transition-colors duration-200 ${
 				isLight ? "bg-[#f8f9fa] text-zinc-900" : "bg-[#0b0c10] text-zinc-100"
 			}`}
 		>
-			<div className="flex-1 flex flex-col w-full px-4 pt-3.5 pb-2">
+			<header className={styles.heading}>
+				<div>
+					<h1>Choose what to record</h1>
+					<p>Select a display or a single app window.</p>
+				</div>
+				<button type="button" aria-label="Close source picker" onClick={() => window.close()}>
+					<X size={18} />
+				</button>
+			</header>
+			<div className="flex-1 min-h-0 flex flex-col w-full px-5 pt-4 pb-3">
 				<Tabs
-					defaultValue={screenSources.length === 0 ? "windows" : "screens"}
+					value={activeTab}
 					onValueChange={(val) => setActiveTab(val as "screens" | "windows")}
 					className="flex-1 flex flex-col"
 				>
 					{/* Header Controls: Segmented Tabs + Layout Switcher */}
 					<div className="flex items-center justify-between gap-3 mb-3">
 						<TabsList
-							className={`grid h-8 grid-cols-2 rounded-full border p-0.5 w-[220px] ${
+							className={`${styles.tabs} grid h-9 grid-cols-2 rounded-md border p-0.5 w-[240px] ${
 								isLight ? "bg-zinc-200/70 border-zinc-200" : "bg-white/[0.05] border-white/[0.08]"
 							}`}
 						>
@@ -311,13 +348,12 @@ export function SourceSelector() {
 								style={
 									activeTab === "screens"
 										? {
-												backgroundColor: activeAccent.hex,
-												color: activeAccent.textHex,
-												boxShadow: `0 0 10px ${activeAccent.hex}40`,
+												backgroundColor: isLight ? "#ffffff" : "#383838",
+												color: isLight ? "#1a1a1a" : "#ffffff",
 											}
 										: undefined
 								}
-								className="rounded-full py-1 text-xs font-bold transition-all duration-150 text-zinc-400 data-[state=active]:text-black"
+								className="rounded-md py-1 text-xs font-bold transition-all duration-150 text-zinc-400 data-[state=active]:text-black"
 							>
 								{t("sourceSelector.screens", { count: String(screenSources.length) })}
 							</TabsTrigger>
@@ -326,13 +362,12 @@ export function SourceSelector() {
 								style={
 									activeTab === "windows"
 										? {
-												backgroundColor: activeAccent.hex,
-												color: activeAccent.textHex,
-												boxShadow: `0 0 10px ${activeAccent.hex}40`,
+												backgroundColor: isLight ? "#ffffff" : "#383838",
+												color: isLight ? "#1a1a1a" : "#ffffff",
 											}
 										: undefined
 								}
-								className="rounded-full py-1 text-xs font-bold transition-all duration-150 text-zinc-400 data-[state=active]:text-black"
+								className="rounded-md py-1 text-xs font-bold transition-all duration-150 text-zinc-400 data-[state=active]:text-black"
 							>
 								{t("sourceSelector.windows", { count: String(windowSources.length) })}
 							</TabsTrigger>
@@ -340,14 +375,14 @@ export function SourceSelector() {
 
 						{/* Layout Toggle (Grid / List) */}
 						<div
-							className={`flex items-center gap-0.5 rounded-full border p-0.5 ${
+							className={`flex items-center gap-0.5 rounded-md border p-0.5 ${
 								isLight ? "bg-zinc-200/70 border-zinc-200" : "bg-white/[0.05] border-white/[0.08]"
 							}`}
 						>
 							<button
 								type="button"
 								onClick={() => setLayoutMode("grid")}
-								className={`flex h-7 w-7 items-center justify-center rounded-full transition-all duration-150 ${
+								className={`flex h-7 w-7 items-center justify-center rounded-md transition-all duration-150 ${
 									layoutMode === "grid"
 										? isLight
 											? "bg-white text-zinc-900 shadow-xs font-bold"
@@ -357,13 +392,14 @@ export function SourceSelector() {
 											: "text-zinc-400 hover:text-white"
 								}`}
 								title="Grid View"
+								aria-pressed={layoutMode === "grid"}
 							>
 								<LayoutGrid size={14} />
 							</button>
 							<button
 								type="button"
 								onClick={() => setLayoutMode("list")}
-								className={`flex h-7 w-7 items-center justify-center rounded-full transition-all duration-150 ${
+								className={`flex h-7 w-7 items-center justify-center rounded-md transition-all duration-150 ${
 									layoutMode === "list"
 										? isLight
 											? "bg-white text-zinc-900 shadow-xs font-bold"
@@ -373,6 +409,7 @@ export function SourceSelector() {
 											: "text-zinc-400 hover:text-white"
 								}`}
 								title="List View"
+								aria-pressed={layoutMode === "list"}
 							>
 								<List size={14} />
 							</button>
@@ -392,7 +429,8 @@ export function SourceSelector() {
 							value={searchQuery}
 							onChange={(e) => setSearchQuery(e.target.value)}
 							placeholder="Search screens or windows..."
-							className={`w-full h-8 pl-8 pr-7 text-xs rounded-full border outline-none transition-all duration-150 ${
+							aria-label="Search screens or windows"
+							className={`w-full h-8 pl-8 pr-7 text-xs rounded-md border outline-none transition-all duration-150 ${
 								isLight
 									? "bg-white border-zinc-200 text-zinc-900 placeholder-zinc-400 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-200"
 									: "bg-white/[0.04] border-white/[0.08] text-zinc-100 placeholder-zinc-500 focus:border-white/20 focus:bg-white/[0.07] focus:ring-2 focus:ring-white/5"
@@ -402,7 +440,7 @@ export function SourceSelector() {
 							<button
 								type="button"
 								onClick={() => setSearchQuery("")}
-								className={`absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded-full ${
+								className={`absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 rounded-md ${
 									isLight ? "text-zinc-400 hover:text-zinc-800" : "text-zinc-400 hover:text-white"
 								}`}
 							>
@@ -462,7 +500,7 @@ export function SourceSelector() {
 
 			{/* Floating Actions Footer */}
 			<div
-				className={`flex items-center justify-end gap-2.5 border-t px-4 py-3 ${
+				className={`${styles.footer} flex items-center justify-end gap-2.5 border-t px-5 py-4 ${
 					isLight
 						? "bg-white/80 border-zinc-200/80 backdrop-blur-md"
 						: "bg-[#0e0f14]/80 border-white/[0.08] backdrop-blur-md"
@@ -472,7 +510,7 @@ export function SourceSelector() {
 					data-testid="source-selector-cancel-button"
 					variant="ghost"
 					onClick={() => window.close()}
-					className={`h-8 rounded-full px-4 text-xs font-semibold transition-all active:scale-95 cursor-pointer ${
+					className={`h-8 min-w-[96px] rounded-md px-4 text-xs font-semibold transition-all active:opacity-80 cursor-pointer ${
 						isLight
 							? "border border-zinc-200 bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-900"
 							: "border border-white/[0.08] bg-white/[0.05] text-zinc-300 hover:bg-white/10 hover:text-white"
@@ -490,11 +528,11 @@ export function SourceSelector() {
 							? {
 									backgroundColor: activeAccent.hex,
 									color: activeAccent.textHex,
-									boxShadow: `0 0 14px ${activeAccent.hex}50`,
+									boxShadow: "none",
 								}
 							: undefined
 					}
-					className="h-8 rounded-full px-5 text-xs font-bold transition-all duration-150 active:scale-95 disabled:bg-white/[0.05] disabled:text-zinc-600 disabled:border disabled:border-white/5 disabled:opacity-40 hover:opacity-90 cursor-pointer"
+					className="h-8 min-w-[96px] rounded-md px-5 text-xs font-semibold transition-all duration-150 active:opacity-80 disabled:bg-white/[0.05] disabled:text-zinc-600 disabled:border disabled:border-white/5 disabled:opacity-40 hover:opacity-90 cursor-pointer"
 				>
 					{tc("actions.share")}
 				</Button>

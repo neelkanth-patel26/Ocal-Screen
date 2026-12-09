@@ -199,49 +199,24 @@ export function MediaCenterTab({
 	}, [effectiveAssets, activeSubFilter, searchQuery]);
 
 	return (
-		<div className="space-y-4">
-			{/* Sub-Filter Segmented Pills */}
-			<div
-				className={cn(
-					"flex items-center gap-1 p-1 rounded-2xl border shadow-2xs",
-					isLight ? "bg-slate-100/90 border-[#e4e4e7]" : "bg-white/[0.04] border-white/[0.06]",
-				)}
-			>
-				{[
-					{ id: "all", label: "All Clips" },
-					{ id: "video", label: "Videos" },
-					{ id: "audio", label: "Audio" },
-					{ id: "stock", label: "Themes" },
-				].map((tab) => {
-					const isActive = activeSubFilter === tab.id;
-					return (
-						<button
-							key={tab.id}
-							type="button"
-							onClick={() => setActiveSubFilter(tab.id as MediaSubFilter)}
-							style={
-								isActive
-									? {
-											backgroundColor: activeAccent.hex,
-											borderColor: activeAccent.hex,
-											color: activeAccent.textHex,
-											boxShadow: `0 2px 8px ${activeAccent.hex}40`,
-										}
-									: undefined
-							}
-							className={cn(
-								"flex-1 py-1 px-2 rounded-xl text-xs font-bold transition-all text-center border cursor-pointer",
-								isActive
-									? "shadow-sm border-transparent"
-									: isLight
-										? "border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-200"
-										: "border-transparent text-slate-400 hover:text-white hover:bg-zinc-800",
-							)}
-						>
-							{tab.label}
-						</button>
-					);
-				})}
+		<div className="studio-media desktop-media">
+			<button type="button" className="desktop-import-command" onClick={handleImportFile}>
+				<Plus size={16} /> Import media
+			</button>
+			<div className="desktop-list-tools">
+				<label>
+					Show{" "}
+					<select
+						aria-label="Media type"
+						value={activeSubFilter}
+						onChange={(e) => setActiveSubFilter(e.target.value as MediaSubFilter)}
+					>
+						<option value="all">All files</option>
+						<option value="video">Video</option>
+						<option value="audio">Audio</option>
+						<option value="stock">Backgrounds</option>
+					</select>
+				</label>
 			</div>
 
 			{/* Search Box */}
@@ -251,9 +226,10 @@ export function MediaCenterTab({
 					type="text"
 					value={searchQuery}
 					onChange={(e) => setSearchQuery(e.target.value)}
-					placeholder="Search project media clips..."
+					placeholder="Search media"
+					aria-label="Search media"
 					className={cn(
-						"w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border transition-all outline-none",
+						"w-full pl-8 pr-3 py-1.5 text-xs rounded-md border transition-all outline-none",
 						isLight
 							? "bg-white border-slate-200 text-slate-800 placeholder-slate-400 focus:border-indigo-400 focus:ring-1 focus:ring-indigo-400/20"
 							: "bg-white/[0.03] border-white/10 text-white placeholder-slate-500 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/20",
@@ -272,43 +248,14 @@ export function MediaCenterTab({
 							)}
 						>
 							<FolderOpen className="w-3.5 h-3.5 text-indigo-400" />
-							<span>Media Bin & Project Clips</span>
+							<span>Name</span>
 						</span>
 						<span className="text-[10px] text-slate-400 font-semibold font-mono">
-							{filteredAssets.length} Items
+							{filteredAssets.length} {filteredAssets.length === 1 ? "item" : "items"}
 						</span>
 					</div>
 
-					<div className="grid grid-cols-2 gap-2.5">
-						{/* Import Box */}
-						<div
-							onClick={handleImportFile}
-							className={cn(
-								"h-24 rounded-2xl border-2 border-dashed flex flex-col items-center justify-center cursor-pointer transition-all duration-200 group text-center p-2 relative overflow-hidden",
-								isLight
-									? "border-slate-300 bg-slate-50/50 hover:bg-indigo-50/40 hover:border-indigo-400"
-									: "border-white/15 bg-white/[0.02] hover:bg-white/[0.05] hover:border-cyan-400",
-							)}
-						>
-							<div
-								className="w-7 h-7 rounded-xl flex items-center justify-center mb-1.5 transition-transform group-hover:scale-110 shadow-sm"
-								style={{ backgroundColor: `${activeAccent.hex}20`, color: activeAccent.hex }}
-							>
-								<Plus className="w-4 h-4 stroke-[2.5]" />
-							</div>
-							<span
-								className={cn(
-									"text-xs font-bold transition-colors",
-									isLight
-										? "text-slate-700 group-hover:text-indigo-600"
-										: "text-slate-200 group-hover:text-white",
-								)}
-							>
-								Import Media
-							</span>
-							<span className="text-[9px] text-slate-400">Video, Audio, Images</span>
-						</div>
-
+					<div className="desktop-media-list">
 						{/* Assets List */}
 						{filteredAssets.length > 0 ? (
 							filteredAssets.map((asset) => {
@@ -340,7 +287,7 @@ export function MediaCenterTab({
 										}}
 										onClick={() => handleAddAssetToTimeline(asset)}
 										className={cn(
-											"h-24 rounded-2xl border p-2.5 flex flex-col justify-between relative group cursor-pointer transition-all shadow-xs hover:scale-[1.01] active:scale-[0.99]",
+											"desktop-media-row relative group",
 											isLight
 												? "bg-white border-slate-200 hover:border-emerald-400 hover:shadow-md"
 												: "bg-white/[0.04] border-white/10 hover:border-emerald-400 hover:bg-white/[0.07]",
@@ -533,7 +480,7 @@ export function MediaCenterTab({
 									e.dataTransfer.effectAllowed = "copy";
 								}}
 								className={cn(
-									"h-24 rounded-2xl border p-2.5 flex flex-col justify-between relative group cursor-pointer transition-all shadow-xs",
+									"h-24 rounded-lg border p-2.5 flex flex-col justify-between relative group cursor-pointer transition-all shadow-xs",
 									isLight
 										? "bg-white border-slate-200 hover:border-cyan-400 shadow-slate-100"
 										: "bg-white/[0.04] border-white/10 hover:border-cyan-400 hover:bg-white/[0.06]",
@@ -606,7 +553,7 @@ export function MediaCenterTab({
 			)}
 
 			{/* Stock Media Themes Section */}
-			{(activeSubFilter === "all" || activeSubFilter === "stock") && (
+			{activeSubFilter === "stock" && (
 				<div className="space-y-2.5 pt-1">
 					<div className="flex items-center justify-between">
 						<span
@@ -615,7 +562,7 @@ export function MediaCenterTab({
 								isLight ? "text-slate-600" : "text-slate-400",
 							)}
 						>
-							Stock Themes & Backdrops
+							Backgrounds
 						</span>
 						<span className="text-[10px] text-slate-400 font-semibold">1-Click Apply</span>
 					</div>
@@ -628,7 +575,7 @@ export function MediaCenterTab({
 									onApplyWallpaper?.({ name: `Theme ${idx + 1}`, path: wp });
 									toast.success(`Applied Theme ${idx + 1}`);
 								}}
-								className="h-16 rounded-2xl border overflow-hidden cursor-pointer relative group transition-all bg-cover bg-center shadow-xs hover:scale-[1.02]"
+								className="h-16 rounded-lg border overflow-hidden cursor-pointer relative group transition-all bg-cover bg-center shadow-xs hover:scale-[1.02]"
 								style={{ backgroundImage: `url(${wp})` }}
 							>
 								<div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors flex items-center justify-center">

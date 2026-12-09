@@ -51,7 +51,7 @@ export function BlurSettingsPanel({
 	return (
 		<div
 			className={cn(
-				"min-w-0 p-4 flex flex-col h-full overflow-y-auto custom-scrollbar transition-colors",
+				"desktop-properties min-w-0 p-4 flex flex-col h-full overflow-y-auto custom-scrollbar transition-colors",
 				isLight ? "bg-white text-slate-800" : "bg-[#09090c] text-slate-200",
 			)}
 		>
@@ -95,7 +95,7 @@ export function BlurSettingsPanel({
 											: undefined
 									}
 									className={cn(
-										"h-12 rounded-xl border flex items-center justify-center transition-all p-2 gap-2 cursor-pointer font-bold",
+										"desktop-property-section h-12 rounded-md border flex items-center justify-center transition-all p-2 gap-2 cursor-pointer font-bold",
 										isActive
 											? "shadow-md scale-[1.02]"
 											: isLight
@@ -175,7 +175,7 @@ export function BlurSettingsPanel({
 											: undefined
 									}
 									className={cn(
-										"h-10 rounded-xl border flex items-center gap-2 px-3 transition-all cursor-pointer font-bold",
+										"h-10 rounded-md border flex items-center gap-2 px-3 transition-all cursor-pointer font-bold",
 										isActive
 											? "shadow-md scale-[1.02]"
 											: isLight
@@ -203,7 +203,7 @@ export function BlurSettingsPanel({
 				{/* Block Size */}
 				<div
 					className={cn(
-						"mt-4 p-3 rounded-2xl border",
+						"desktop-property-section mt-4 p-3 rounded-md border",
 						isLight ? "bg-slate-50 border-slate-200" : "bg-white/[0.04] border-white/10",
 					)}
 				>
@@ -240,7 +240,7 @@ export function BlurSettingsPanel({
 					onClick={onDelete}
 					variant="destructive"
 					size="sm"
-					className="w-full gap-2 rounded-xl border border-rose-500/20 bg-rose-500/10 text-rose-500 hover:bg-rose-500 hover:text-white transition-all mt-4 font-bold text-xs h-9 cursor-pointer"
+					className="w-full gap-2 rounded-md border border-rose-500/20 bg-rose-500/10 text-rose-500 hover:bg-rose-500 hover:text-white transition-all mt-4 font-bold text-xs h-9 cursor-pointer"
 				>
 					<Trash2 className="w-4 h-4" />
 					{t("annotation.deleteAnnotation")}

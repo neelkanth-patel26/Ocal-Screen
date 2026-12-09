@@ -1,4 +1,4 @@
-import { Diamond, Music, RotateCcw, Sparkles } from "lucide-react";
+import { Diamond, RotateCcw, Sparkles } from "lucide-react";
 import { useCallback, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -48,11 +48,11 @@ export function AudioInspectorTab({
 	);
 
 	return (
-		<div className="space-y-4">
+		<div className="desktop-properties desktop-audio-properties space-y-4">
 			{/* Sub Tabs: Basic vs Voice Changer */}
 			<div
 				className={cn(
-					"flex items-center gap-1 p-1 rounded-2xl border shadow-2xs",
+					"desktop-choicebar flex items-center gap-1 p-1 rounded-md border shadow-2xs",
 					isLight ? "bg-slate-100 border-[#e4e4e7]" : "bg-[#18181b] border-zinc-700",
 				)}
 			>
@@ -65,12 +65,12 @@ export function AudioInspectorTab({
 									backgroundColor: activeAccent.hex,
 									borderColor: activeAccent.hex,
 									color: activeAccent.textHex,
-									boxShadow: `0 2px 8px ${activeAccent.hex}40`,
+									boxShadow: "none",
 								}
 							: undefined
 					}
 					className={cn(
-						"flex-1 py-1 px-2.5 rounded-xl text-xs font-bold transition-all text-center border",
+						"flex-1 py-1 px-2.5 rounded-md text-xs font-bold transition-all text-center border",
 						activeSubTab === "basic"
 							? "shadow-sm border-transparent"
 							: isLight
@@ -89,12 +89,12 @@ export function AudioInspectorTab({
 									backgroundColor: activeAccent.hex,
 									borderColor: activeAccent.hex,
 									color: activeAccent.textHex,
-									boxShadow: `0 2px 8px ${activeAccent.hex}40`,
+									boxShadow: "none",
 								}
 							: undefined
 					}
 					className={cn(
-						"flex-1 py-1 px-2.5 rounded-xl text-xs font-bold transition-all text-center border",
+						"flex-1 py-1 px-2.5 rounded-md text-xs font-bold transition-all text-center border",
 						activeSubTab === "voice"
 							? "shadow-sm border-transparent"
 							: isLight
@@ -106,39 +106,10 @@ export function AudioInspectorTab({
 				</button>
 			</div>
 
-			{/* Emerald Waveform Active Audio Header */}
-			<div className="relative rounded-2xl overflow-hidden p-3 bg-gradient-to-r from-emerald-600/90 via-teal-600/90 to-emerald-700/90 text-white shadow-md border border-emerald-400/30">
-				<div className="flex items-center justify-between gap-2 relative z-10">
-					<div className="flex items-center gap-2 min-w-0">
-						<div className="w-7 h-7 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center shrink-0">
-							<Music className="w-3.5 h-3.5 text-white" />
-						</div>
-						<div className="min-w-0">
-							<div className="text-xs font-extrabold truncate">
-								{audioTrackName || "Audio Track 1"}
-							</div>
-							<div className="text-[10px] text-white/80 font-mono mt-0.5">Track: Audio 1</div>
-						</div>
-					</div>
-					<div className="flex items-center gap-1.5 shrink-0">
-						<span className="text-[11px] font-mono font-bold bg-black/30 px-2 py-0.5 rounded-full border border-white/20">
-							{state.volumeDb > 0 ? `+${state.volumeDb.toFixed(1)}` : state.volumeDb.toFixed(1)} dB
-						</span>
-					</div>
-				</div>
-
-				{/* Stylized Waveform Bars */}
-				<div className="flex items-center gap-1 h-6 mt-2.5 opacity-80 px-1">
-					{[40, 75, 55, 90, 60, 30, 85, 95, 45, 70, 80, 50, 65, 85, 40, 95, 75, 55, 60, 45, 80].map(
-						(height, i) => (
-							<div
-								key={`bar-${i}`}
-								className="flex-1 bg-white/70 rounded-full transition-all duration-150"
-								style={{ height: `${height}%` }}
-							/>
-						),
-					)}
-				</div>
+			<div className="desktop-audio-summary">
+				<span>Audio 1</span>
+				<strong>{audioTrackName || "No soundtrack selected"}</strong>
+				<span>{state.volumeDb.toFixed(1)} dB</span>
 			</div>
 
 			{activeSubTab === "basic" && (
@@ -146,7 +117,7 @@ export function AudioInspectorTab({
 					{/* Card 1: Volume & Normalization */}
 					<div
 						className={cn(
-							"p-3.5 rounded-2xl border space-y-3 shadow-xs",
+							"desktop-property-section p-3.5 rounded-md border space-y-3 shadow-xs",
 							isLight ? "bg-white/90 border-slate-200" : "bg-white/[0.04] border-white/[0.08]",
 						)}
 					>
@@ -224,7 +195,7 @@ export function AudioInspectorTab({
 							>
 								<SelectTrigger
 									className={cn(
-										"h-8 text-xs rounded-xl",
+										"h-8 text-xs rounded-md",
 										isLight
 											? "bg-slate-50 border-slate-200 text-slate-800"
 											: "bg-white/[0.03] border-white/10 text-white",
@@ -269,7 +240,7 @@ export function AudioInspectorTab({
 					{/* Card 2: Fades, Pitch & Ducking */}
 					<div
 						className={cn(
-							"p-3.5 rounded-2xl border space-y-3 shadow-xs",
+							"desktop-property-section p-3.5 rounded-md border space-y-3 shadow-xs",
 							isLight ? "bg-white/90 border-slate-200" : "bg-white/[0.04] border-white/[0.08]",
 						)}
 					>
@@ -399,7 +370,7 @@ export function AudioInspectorTab({
 							>
 								<SelectTrigger
 									className={cn(
-										"h-8 text-xs rounded-xl",
+										"h-8 text-xs rounded-md",
 										isLight
 											? "bg-slate-50 border-slate-200 text-slate-800"
 											: "bg-white/[0.03] border-white/10 text-white",
@@ -425,7 +396,7 @@ export function AudioInspectorTab({
 					{/* AI Voice Enhancer */}
 					<div
 						className={cn(
-							"p-3.5 rounded-2xl border space-y-3 shadow-xs",
+							"desktop-property-section p-3.5 rounded-md border space-y-3 shadow-xs",
 							isLight ? "bg-white/90 border-slate-200" : "bg-white/[0.04] border-white/[0.08]",
 						)}
 					>
@@ -485,7 +456,7 @@ export function AudioInspectorTab({
 					{/* Voice Changer Presets */}
 					<div
 						className={cn(
-							"p-3.5 rounded-2xl border space-y-3 shadow-xs",
+							"desktop-property-section p-3.5 rounded-md border space-y-3 shadow-xs",
 							isLight ? "bg-white/90 border-slate-200" : "bg-white/[0.04] border-white/[0.08]",
 						)}
 					>
@@ -516,7 +487,7 @@ export function AudioInspectorTab({
 											toast.info(`Voice Changer: ${vc.name}`);
 										}}
 										className={cn(
-											"p-2.5 rounded-xl border text-xs font-bold text-left transition-all cursor-pointer shadow-2xs",
+											"desktop-property-section p-2.5 rounded-md border text-xs font-bold text-left transition-all cursor-pointer shadow-2xs",
 											isSelected
 												? "border-emerald-500 bg-emerald-500/10 text-emerald-600"
 												: isLight
@@ -543,7 +514,7 @@ export function AudioInspectorTab({
 						onReset?.();
 					}}
 					className={cn(
-						"w-full h-8 text-xs font-bold rounded-xl cursor-pointer border flex items-center justify-center gap-1.5",
+						"w-full h-8 text-xs font-bold rounded-md cursor-pointer border flex items-center justify-center gap-1.5",
 						isLight
 							? "border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-100"
 							: "border-white/10 text-slate-300 hover:text-white hover:bg-white/5",

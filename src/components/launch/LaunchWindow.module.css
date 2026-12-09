@@ -41,20 +41,20 @@
 .mediaCapsuleDark {
 	background: #181b26;
 	border: 1px solid #282d3e;
-	border-radius: 9999px;
+	border-radius: 4px;
 }
 
 .mediaCapsuleLight {
 	background: #f1f3f6;
 	border: 1px solid #dce0e6;
-	border-radius: 9999px;
+	border-radius: 4px;
 }
 
 /* Source Selector Pill - 100% SOLID OPAQUE */
 .sourcePillDark {
 	background: #181b26;
 	border: 1px solid #282d3e;
-	border-radius: 9999px;
+	border-radius: 4px;
 	transition: all 180ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -66,7 +66,7 @@
 .sourcePillLight {
 	background: #f1f3f6;
 	border: 1px solid #dce0e6;
-	border-radius: 9999px;
+	border-radius: 4px;
 	transition: all 180ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -126,7 +126,7 @@
 
 .languageMenuScroll::-webkit-scrollbar-thumb {
 	background: rgba(255, 255, 255, 0.15);
-	border-radius: 9999px;
+	border-radius: 4px;
 	transition: background-color 150ms ease;
 }
 
@@ -225,7 +225,7 @@
 .languagePillDark {
 	background: #181b26;
 	border: 1px solid #282d3e;
-	border-radius: 9999px;
+	border-radius: 4px;
 	color: #d4d4d8;
 	transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -239,7 +239,7 @@
 .languagePillLight {
 	background: #f1f3f6;
 	border: 1px solid #dce0e6;
-	border-radius: 9999px;
+	border-radius: 4px;
 	color: #27272a;
 	transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -253,7 +253,7 @@
 /* Window Control Buttons - 100% SOLID OPAQUE */
 .windowControlBtnDark {
 	color: #a1a1aa;
-	border-radius: 9999px;
+	border-radius: 4px;
 	transition: all 150ms ease;
 }
 
@@ -264,7 +264,7 @@
 
 .windowControlBtnLight {
 	color: #71717a;
-	border-radius: 9999px;
+	border-radius: 4px;
 	transition: all 150ms ease;
 }
 
@@ -291,3 +291,53 @@
 .dividerLight {
 	background: #e2e5eb;
 }
+
+/* Fluent recording toolbar surfaces */
+.hudBarDark { background: #202020; border-color: #454545; border-radius: 8px; box-shadow: 0 8px 24px #0004; }
+.hudBarLight { background: #f3f3f3; border-color: #d1d1d1; border-radius: 8px; box-shadow: 0 8px 24px #0002; }
+.mediaCapsuleDark, .sourcePillDark { background: #2d2d2d; border-color: #454545; }
+.mediaCapsuleLight, .sourcePillLight { background: #fff; border-color: #dedede; }
+/* Fluent command-bar controls, shared by horizontal and vertical layouts. */
+.hudBarDark, .hudBarLight {
+  border-radius: 8px;
+  font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif;
+}
+.hudBarDark { --toolbar-hover: #ffffff12; --toolbar-focus: #60cdff; }
+.hudBarLight { --toolbar-hover: #00000009; --toolbar-focus: #0067c0; }
+.hudBarDark button, .hudBarLight button {
+  border-radius: 4px;
+  box-shadow: none;
+  font-weight: 400;
+  transition: background-color 120ms, color 120ms;
+}
+.hudBarDark button:focus-visible, .hudBarLight button:focus-visible {
+  outline: 2px solid var(--toolbar-focus);
+  outline-offset: 2px;
+}
+.mediaCapsuleDark, .mediaCapsuleLight {
+  background: transparent;
+  border-color: transparent;
+  border-radius: 4px;
+  box-shadow: none;
+  padding: 0;
+}
+.mediaCapsuleDark button:hover, .mediaCapsuleLight button:hover { background: var(--toolbar-hover); }
+.sourcePillDark, .sourcePillLight, .languagePillDark, .languagePillLight { border-radius: 4px; }
+.languagePillDark { background: #2d2d2d; border-color: #454545; }
+.languagePillLight { background: #fff; border-color: #dedede; }
+.languageMenuPanel, .languageMenuPanelLight { border-radius: 8px; padding: 4px; }
+.languageMenuPanel { background: #292929; border-color: #454545; }
+.languageMenuItem, .languageMenuItemLight { border-radius: 4px; padding: 8px 10px; font-size: 12px; }
+.languageMenuItemActive { background: #60cdff18 !important; color: #60cdff !important; }
+.languageMenuItemActiveLight { background: #0067c010 !important; color: #0067c0 !important; }
+.languageMenuScroll::-webkit-scrollbar-thumb:hover { background: #888; }
+.windowControlCloseDark:hover, .windowControlCloseLight:hover { color: white !important; background: #c42b1c !important; }
+.recGlowActive { animation: none; }
+.hudBarDark [data-testid="launch-record-button"]:not(:disabled):not([data-paused="true"]),
+.hudBarLight [data-testid="launch-record-button"]:not(:disabled):not([data-paused="true"]) { background: #c42b1c; color: white; border-color: #b3261b; }
+.hudBarDark [data-testid="launch-record-button"]:not(:disabled):not([data-paused="true"]):hover,
+.hudBarLight [data-testid="launch-record-button"]:not(:disabled):not([data-paused="true"]):hover { background: #b42619; }
+.hudBarDark [data-testid="launch-record-button"] span,
+.hudBarLight [data-testid="launch-record-button"] span { color: inherit; }
+.hudBarDark [data-testid="launch-record-button"] .rounded-full,
+.hudBarLight [data-testid="launch-record-button"] .rounded-full { background: currentColor; box-shadow: none; animation: none; }
