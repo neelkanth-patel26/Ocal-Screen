@@ -1,6 +1,6 @@
 ===============================================================================
                        OCAL SCREEN END USER AGREEMENT
-      TERMS OF SERVICE, PRIVACY POLICY & MIT SOFTWARE LICENSE
+         TERMS OF SERVICE, PRIVACY POLICY & PROPRIETARY LICENSE
 ===============================================================================
 
 Publisher : Gaming Network Studio Media Group & Ocal Software
@@ -8,28 +8,27 @@ Website   : https://gamingnetworkstudio.vercel.app
 Source    : https://github.com/neelkanth-patel26/Ocal-Screen
 
 -------------------------------------------------------------------------------
-1. MIT SOFTWARE LICENSE
+1. PROPRIETARY SOFTWARE LICENSE — ALL RIGHTS RESERVED
 -------------------------------------------------------------------------------
 
-Copyright (c) 2026 Gaming Network Studio Media Group & Ocal Software
+Copyright (c) 2026 Gaming Network Studio Media Group & Ocal Software.
+All Rights Reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Ocal Screen is proprietary, source-available software (NOT open-source).
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+- You may view the source code in the official repository for inspection or
+  reference, and you may use official compiled releases of Ocal Screen for
+  personal, educational, or commercial video creation.
+- Without prior written permission from the Copyright Holders, you may NOT
+  modify, redistribute, sublicense, or sell the source code, derivative
+  works, or compiled Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 -------------------------------------------------------------------------------
 2. PRIVACY POLICY & DATA PROTECTION

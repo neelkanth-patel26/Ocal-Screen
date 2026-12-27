@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/neelkanth-patel26/Ocal-Screen/blob/main/LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" />
+    <img src="https://img.shields.io/badge/License-All%20Rights%20Reserved-red.svg" alt="All Rights Reserved" />
   </a>
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey" alt="Platform" />
   <img src="https://img.shields.io/badge/Privacy-100%25%20Local-success" alt="100% Local & Private" />
@@ -28,7 +28,7 @@
 
 ## 🌟 Welcome to Ocal Screen
 
-**Ocal Screen** is a powerful, free, and open-source screen recording and video editing app designed for creators, educators, software developers, and professionals. Whether you are recording product demos, video tutorials, bug reports, or gaming highlights, Ocal Screen turns raw screen captures into polished, studio-ready videos in minutes.
+**Ocal Screen** is a powerful, source-available, privacy-first screen recording and video editing app designed for creators, educators, software developers, and professionals. Whether you are recording product demos, video tutorials, bug reports, or gaming highlights, Ocal Screen turns raw screen captures into polished, studio-ready videos in minutes.
 
 Unlike cloud-based recorders, **Ocal Screen runs 100% locally on your computer**. Your videos, voice recordings, and screen telemetry never leave your device.
 
@@ -140,4 +140,10 @@ Ocal Screen speaks your language! Available in 13+ languages:
 
 ## 📄 License
 
-Ocal Screen is open-source software licensed under the [MIT License](./LICENSE). Free for personal, educational, and commercial use.
+**All Rights Reserved** — Copyright © 2026 **Gaming Network Studio Media Group & Ocal Software**.
+
+Ocal Screen is proprietary, source-available software (not open-source). You may view the source code in this repository and use official compiled releases, but you may not modify, redistribute, or sell the code or software without explicit written permission. See [`LICENSE`](./LICENSE) for full terms.
+
+| Can View Code? | Can Modify? | Can Sell? | True "Open Source"? |
+| :---: | :---: | :---: | :---: |
+| Yes | No | No | No |
