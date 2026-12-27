@@ -1,5 +1,5 @@
 ===============================================================================
-               OCAL SCREEN v3.3.1 STABLE - STUDIO FEATURE CATALOG
+               OCAL SCREEN v3.3.2 STABLE - STUDIO FEATURE CATALOG
 ===============================================================================
 Publisher: Gaming Network Studio Media Group & Ocal Software
 Website  : https://gamingnetworkstudio.vercel.app
@@ -7,7 +7,31 @@ Issues   : https://github.com/neelkanth-patel26/Ocal-Screen/issues
 Releases : https://github.com/neelkanth-patel26/Ocal-Screen/releases
 
 -------------------------------------------------------------------------------
-1. HIGHLIGHTS & WHAT'S NEW IN VERSION 3.3.1 STABLE
+1. HIGHLIGHTS & WHAT'S NEW IN VERSION 3.3.2 STABLE
+-------------------------------------------------------------------------------
+
+UI Polish & Visual Fixes
+2 ITEMS
+
+. Dedicated Inspector & Timeline Styles
+Refined inspector panels, media/music/text tabs, and timeline tracks with
+cleaner spacing, contrast, and responsive layout polish.
+
+. Updated End User License & Catalog
+Updated installer EULA and repository documentation to the All Rights
+Reserved proprietary source-available license.
+
+
+Bug Fixes & Stability
+1 ITEM
+
+. Editor Shell & Panel Alignment
+Improved visual consistency across light and dark studio modes in the editor
+workspace, timeline rows, and settings panels.
+
+
+-------------------------------------------------------------------------------
+2. PREVIOUS RELEASE HIGHLIGHTS (VERSION 3.3.1 STABLE)
 -------------------------------------------------------------------------------
 
 UI Polish & Visual Fixes

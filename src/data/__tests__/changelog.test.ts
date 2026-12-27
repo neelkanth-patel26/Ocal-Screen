@@ -27,9 +27,9 @@ describe("Changelog Data Integrity", () => {
 		}
 	});
 
-	it("contains current latest version 3.3.1 with UI polish and stability fixes", () => {
+	it("contains current latest version 3.3.2 with UI polish and stability fixes", () => {
 		const latest = CHANGELOG_DATA[0];
-		expect(latest.version.replace(/^v/i, "")).toBe("3.3.1");
+		expect(latest.version.replace(/^v/i, "")).toBe("3.3.2");
 		expect(latest.isCurrent).toBe(true);
 
 		const categoryNames = latest.categories.map((c) => c.name.toLowerCase());

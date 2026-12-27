@@ -22,9 +22,51 @@ export interface VersionRelease {
 
 export const CHANGELOG_DATA: VersionRelease[] = [
 	{
-		version: "3.3.1",
+		version: "3.3.2",
 		date: "December 2026",
 		isCurrent: true,
+		title: "v3.3.2 — Refined Inspector, Timeline & Studio UI",
+		tagline:
+			"Polished browser-style studio layout, dedicated inspector and timeline stylesheets, and updated All Rights Reserved licensing.",
+		categories: [
+			{
+				name: "UI Polish & Visual Fixes",
+				icon: "palette",
+				badgeColor: "sky",
+				items: [
+					{
+						type: "ui",
+						title: "Dedicated Inspector & Timeline Styles",
+						description:
+							"Refined inspector panels, media/music/text tabs, and timeline tracks with cleaner spacing, contrast, and responsive layout polish.",
+					},
+					{
+						type: "ui",
+						title: "Updated End User License & Catalog",
+						description:
+							"Updated installer EULA and repository documentation to the All Rights Reserved proprietary source-available license.",
+					},
+				],
+			},
+			{
+				name: "Bug Fixes & Stability",
+				icon: "bug",
+				badgeColor: "rose",
+				items: [
+					{
+						type: "fix",
+						title: "Editor Shell & Panel Alignment",
+						description:
+							"Improved visual consistency across light and dark studio modes in the editor workspace, timeline rows, and settings panels.",
+					},
+				],
+			},
+		],
+	},
+	{
+		version: "3.3.1",
+		date: "December 2026",
+		isCurrent: false,
 		title: "v3.3.1 — Theme-Adaptive Crop Studio & Clean Toast UI",
 		tagline:
 			"Fixes light-mode contrast and stacking-context overlap in the Crop Video dialog, plus cleaner, compact project save/load toast notifications.",
