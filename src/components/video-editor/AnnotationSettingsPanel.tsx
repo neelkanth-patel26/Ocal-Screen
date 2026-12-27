@@ -137,31 +137,11 @@ export function AnnotationSettingsPanel({
 	return (
 		<div
 			className={cn(
-				"desktop-properties min-w-0 p-4 flex flex-col h-full overflow-y-auto custom-scrollbar transition-colors",
+				"studio-tool-content detail-inspector desktop-properties min-w-0 p-4 flex flex-col h-full overflow-y-auto custom-scrollbar transition-colors",
 				isLight ? "bg-white text-slate-800" : "bg-[#09090c] text-slate-200",
 			)}
 		>
 			<div className="mb-3">
-				{/* Header */}
-				<div className="mb-4">
-					<span
-						className={cn(
-							"text-[10px] font-extrabold uppercase tracking-[0.18em]",
-							isLight ? "text-slate-500" : "text-slate-400",
-						)}
-					>
-						{t("annotation.active")}
-					</span>
-					<div
-						className={cn(
-							"mt-1 text-lg font-extrabold tracking-tight",
-							isLight ? "text-slate-900" : "text-white",
-						)}
-					>
-						{t("annotation.title")}
-					</div>
-				</div>
-
 				{/* Type Selector */}
 				<Tabs
 					value={annotation.type}
@@ -258,7 +238,7 @@ export function AnnotationSettingsPanel({
 						{/* Styling Controls */}
 						<div className="space-y-4">
 							{/* Font Family & Size */}
-							<div className="grid grid-cols-2 gap-2.5">
+							<div className="annotation-fields grid grid-cols-2 gap-2.5">
 								<div>
 									<label
 										className={cn(
@@ -346,11 +326,13 @@ export function AnnotationSettingsPanel({
 													: "bg-[#141824] border-white/10 text-slate-200",
 											)}
 										>
-											{FONT_SIZES.map((size) => (
-												<SelectItem key={size} value={size.toString()}>
-													{size}px
-												</SelectItem>
-											))}
+											{[...new Set([...FONT_SIZES, annotation.style.fontSize])]
+												.sort((a, b) => a - b)
+												.map((size) => (
+													<SelectItem key={size} value={size.toString()}>
+														{size}px
+													</SelectItem>
+												))}
 										</SelectContent>
 									</Select>
 								</div>
@@ -410,7 +392,7 @@ export function AnnotationSettingsPanel({
 							</div>
 
 							{/* Formatting Toggles */}
-							<div className="flex items-center justify-between gap-2">
+							<div className="flex flex-wrap items-center justify-between gap-2">
 								<ToggleGroup
 									type="multiple"
 									className={cn(
@@ -562,7 +544,7 @@ export function AnnotationSettingsPanel({
 							</div>
 
 							{/* Colors */}
-							<div className="grid grid-cols-2 gap-3">
+							<div className="annotation-fields grid grid-cols-2 gap-3">
 								<div>
 									<label
 										className={cn(
@@ -931,7 +913,7 @@ export function AnnotationSettingsPanel({
 				</Tabs>
 
 				{/* Action Buttons */}
-				<div className="mt-4 grid grid-cols-2 gap-2">
+				<div className="annotation-fields mt-4 grid grid-cols-2 gap-2">
 					<Button
 						onClick={() => onDuplicate?.()}
 						variant="outline"

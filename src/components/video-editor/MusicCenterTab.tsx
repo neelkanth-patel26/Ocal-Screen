@@ -1,4 +1,4 @@
-import { Check, Music, Play, Plus, Search, Square } from "lucide-react";
+import { Check, Play, Plus, Search, Square } from "lucide-react";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -13,6 +13,7 @@ import { type AudioSettingsState } from "./FilmoraAudioInspector";
 import type { AudioPreset } from "./FilmoraMediaLibrary";
 
 export interface MusicCenterTabProps {
+	showControls?: boolean;
 	audioTrackName?: string | null;
 
 	settings?: AudioSettingsState;
@@ -159,6 +160,7 @@ export const AUDIO_PRESETS: AudioPreset[] = [
 ];
 
 export function MusicCenterTab({
+	showControls,
 	audioTrackName,
 
 	settings,
@@ -173,7 +175,9 @@ export function MusicCenterTab({
 
 	activeAccent,
 }: MusicCenterTabProps) {
-	const [activeSubTab, setActiveSubTab] = useState<"library" | "controls">("library");
+	const [activeSubTab, setActiveSubTab] = useState<"library" | "controls">(
+		showControls ? "controls" : "library",
+	);
 
 	const [activeCategory, setActiveCategory] = useState<"all" | "music" | "sfx">("all");
 
@@ -282,24 +286,18 @@ export function MusicCenterTab({
 							onChange={(e) => setSearchQuery(e.target.value)}
 						/>
 					</div>
-					<div className="desktop-list-tools">
-						<label>
-							Show{" "}
-							<select
-								aria-label="Sound category"
-								value={activeCategory}
-								onChange={(e) => setActiveCategory(e.target.value as "all" | "music" | "sfx")}
+					<div className="sound-categories" aria-label="Sound category">
+						{(["all", "music", "sfx"] as const).map((category) => (
+							<button
+								type="button"
+								key={category}
+								aria-pressed={activeCategory === category}
+								onClick={() => setActiveCategory(category)}
 							>
-								<option value="all">All sounds</option>
-								<option value="music">Music</option>
-								<option value="sfx">Sound effects</option>
-							</select>
-						</label>
-						<span>{filteredAudio.length} items</span>
-					</div>
-					<div className="desktop-list-heading">
-						<span>Name</span>
-						<span>Preview / Insert</span>
+								{category === "all" ? "All" : category === "music" ? "Music" : "Sound effects"}
+							</button>
+						))}
+						<span>{filteredAudio.length}</span>
 					</div>
 					<div className="desktop-sound-list">
 						{filteredAudio.map((preset) => {
@@ -307,7 +305,6 @@ export function MusicCenterTab({
 
 							return (
 								<div key={preset.id} className="desktop-sound-row" data-current={isCurrent}>
-									<Music size={16} className="desktop-file-icon" />
 									<div className="desktop-file-name">
 										<strong title={preset.name}>{preset.name}</strong>
 										<small>
@@ -316,7 +313,8 @@ export function MusicCenterTab({
 									</div>
 									<button
 										type="button"
-										className="desktop-icon-command"
+										className="desktop-icon-command sound-play"
+										aria-pressed={previewingPresetId === preset.id}
 										aria-label={`${previewingPresetId === preset.id ? "Stop" : "Preview"} ${preset.name}`}
 										onClick={(e) => handleTogglePreviewAudio(preset, e)}
 									>

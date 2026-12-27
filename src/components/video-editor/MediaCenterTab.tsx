@@ -3,8 +3,13 @@ import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { parseMediaDate } from "@/lib/mediaDateFormatter";
 import { cn } from "@/lib/utils";
-import { WALLPAPER_PATHS } from "@/lib/wallpaper";
-import type { EffectPreset, WallpaperPreset } from "./FilmoraMediaLibrary";
+import { resolveImageWallpaperUrl, WALLPAPER_PATHS } from "@/lib/wallpaper";
+import type {
+	AudioPreset,
+	EffectPreset,
+	TitlePreset,
+	WallpaperPreset,
+} from "./FilmoraMediaLibrary";
 import {
 	getStoredMediaAssets,
 	type MediaAsset,
@@ -21,8 +26,8 @@ export interface MediaCenterTabProps {
 	onImportMedia?: () => void;
 	onImportAsset?: (asset: MediaAsset) => void;
 	onDeleteAsset?: (id: string) => void;
-	onSelectAudioPreset?: (preset: any) => void;
-	onSelectTitlePreset?: (preset: any) => void;
+	onSelectAudioPreset?: (preset: AudioPreset) => void;
+	onSelectTitlePreset?: (preset: TitlePreset) => void;
 	onSelectEffectPreset?: (preset: EffectPreset) => void;
 	onApplyWallpaper?: (wp: WallpaperPreset) => void;
 	onAddVideoLayer?: (customLayer?: Partial<import("./types").VideoLayerTrack>) => void;
@@ -113,7 +118,7 @@ export function MediaCenterTab({
 			const electron = window.electronAPI as
 				| {
 						openFileDialog?: () => Promise<string | null>;
-						openVideoFilePicker?: () => Promise<any>;
+						openVideoFilePicker?: typeof window.electronAPI.openVideoFilePicker;
 				  }
 				| undefined;
 			let filePath: string | null = null;
@@ -200,7 +205,11 @@ export function MediaCenterTab({
 
 	return (
 		<div className="studio-media desktop-media">
-			<button type="button" className="desktop-import-command" onClick={handleImportFile}>
+			<button
+				type="button"
+				className="desktop-import-command tool-primary"
+				onClick={handleImportFile}
+			>
 				<Plus size={16} /> Import media
 			</button>
 			<div className="desktop-list-tools">
@@ -220,7 +229,7 @@ export function MediaCenterTab({
 			</div>
 
 			{/* Search Box */}
-			<div className="relative">
+			<div hidden={activeSubFilter === "stock"} className="media-search relative">
 				<Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
 				<input
 					type="text"
@@ -240,17 +249,10 @@ export function MediaCenterTab({
 			{/* 1. Project Media Section */}
 			{activeSubFilter !== "stock" && (
 				<div className="space-y-2.5">
-					<div className="flex items-center justify-between">
-						<span
-							className={cn(
-								"text-[11px] font-extrabold uppercase tracking-wider flex items-center gap-1.5",
-								isLight ? "text-slate-600" : "text-slate-400",
-							)}
-						>
-							<FolderOpen className="w-3.5 h-3.5 text-indigo-400" />
-							<span>Name</span>
-						</span>
-						<span className="text-[10px] text-slate-400 font-semibold font-mono">
+					<div className="media-list-heading">
+						<FolderOpen size={15} />
+						<span>Project media</span>
+						<span>
 							{filteredAssets.length} {filteredAssets.length === 1 ? "item" : "items"}
 						</span>
 					</div>
@@ -453,7 +455,7 @@ export function MediaCenterTab({
 														className="font-mono text-[9px] text-slate-400 truncate max-w-[100px]"
 														title={assetDateInfo.fullDateTime}
 													>
-														{assetDateInfo.fullDateTime}
+														{assetDateInfo.formattedDate}
 													</span>
 												)}
 											</div>
@@ -461,6 +463,8 @@ export function MediaCenterTab({
 									</div>
 								);
 							})
+						) : searchQuery.trim() || activeSubFilter === "audio" ? (
+							<p className="library-empty">No matching media</p>
 						) : (
 							/* Fallback Primary Recording Video Card */
 							<div
@@ -480,7 +484,7 @@ export function MediaCenterTab({
 									e.dataTransfer.effectAllowed = "copy";
 								}}
 								className={cn(
-									"h-24 rounded-lg border p-2.5 flex flex-col justify-between relative group cursor-pointer transition-all shadow-xs",
+									"desktop-media-row relative group cursor-pointer",
 									isLight
 										? "bg-white border-slate-200 hover:border-cyan-400 shadow-slate-100"
 										: "bg-white/[0.04] border-white/10 hover:border-cyan-400 hover:bg-white/[0.06]",
@@ -541,7 +545,7 @@ export function MediaCenterTab({
 									</div>
 									<div className="flex items-center justify-between text-[10px] text-slate-400 mt-0.5 font-mono">
 										<span title={mainDateInfo.fullDateTime || undefined}>
-											{mainDateInfo.fullDateTime || formattedDuration}
+											{mainDateInfo.formattedDate || formattedDuration}
 										</span>
 										<span className="text-emerald-500 font-semibold">{formattedDuration}</span>
 									</div>
@@ -569,21 +573,22 @@ export function MediaCenterTab({
 
 					<div className="grid grid-cols-2 gap-2">
 						{WALLPAPER_PATHS.slice(0, 6).map((wp, idx) => (
-							<div
+							<button
+								type="button"
 								key={wp}
 								onClick={() => {
 									onApplyWallpaper?.({ name: `Theme ${idx + 1}`, path: wp });
 									toast.success(`Applied Theme ${idx + 1}`);
 								}}
 								className="h-16 rounded-lg border overflow-hidden cursor-pointer relative group transition-all bg-cover bg-center shadow-xs hover:scale-[1.02]"
-								style={{ backgroundImage: `url(${wp})` }}
+								style={{ backgroundImage: `url("${resolveImageWallpaperUrl(wp)}")` }}
 							>
 								<div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors flex items-center justify-center">
 									<span className="text-[10px] font-extrabold text-white bg-black/60 px-2 py-0.5 rounded-full backdrop-blur-md border border-white/20">
 										Theme {idx + 1}
 									</span>
 								</div>
-							</div>
+							</button>
 						))}
 					</div>
 				</div>

@@ -283,17 +283,7 @@ export function EditorEmptyState({
 				</DialogContent>
 			</Dialog>
 
-			<div
-				className="win-home"
-				style={
-					accentColor === "green"
-						? undefined
-						: ({
-								"--win-primary": activeAccent.hex,
-								"--win-ink": activeAccent.textHex,
-							} as React.CSSProperties)
-				}
-			>
+			<div className="win-home">
 				<nav className="win-navigation" aria-label="Workspace">
 					<button type="button" aria-current="page" onClick={() => setWhatsNewOpen(false)}>
 						<Home size={18} />

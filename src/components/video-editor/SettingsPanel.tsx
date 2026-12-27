@@ -12,6 +12,7 @@ import {
 	FileDown,
 	Film,
 	FolderOpen,
+	Gauge,
 	HelpCircle,
 	Image,
 	Info,
@@ -23,6 +24,7 @@ import {
 	Palette,
 	Pipette,
 	RotateCcw,
+	Scissors,
 	SlidersHorizontal,
 	Sparkles,
 	Square,
@@ -36,17 +38,13 @@ import {
 	WandSparkles,
 	Wind,
 	X,
+	ZoomIn,
 } from "lucide-react";
 import { type ComponentType, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "sonner";
 import defaultCursorPreviewUrl from "@/assets/cursors/Cursor=Default.svg";
-import {
-	Accordion,
-	AccordionContent,
-	AccordionItem,
-	AccordionTrigger,
-} from "@/components/ui/accordion";
+
 import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
@@ -181,7 +179,9 @@ function Zoom2DFocusPad({
 			isDraggingRef.current = false;
 			try {
 				(e.target as HTMLElement).releasePointerCapture?.(e.pointerId);
-			} catch {}
+			} catch {
+				// The pointer may already have lost capture.
+			}
 			onCommit?.();
 		}
 	};
@@ -327,7 +327,7 @@ function CustomSpeedInput({
 				onChange={handleChange}
 				onBlur={handleBlur}
 				onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
-				className="w-12 bg-white/5 border border-white/10 rounded-md px-1 py-0.5 text-[11px] font-semibold text-[#d97706] text-center focus:outline-none focus:border-[#d97706]/40"
+				className="w-12 bg-white/5 border border-white/10 rounded-md px-1 py-0.5 text-[11px] font-semibold text-[var(--win-accent)] text-center focus:outline-none focus:border-[#d97706]/40"
 			/>
 			<span className="text-[11px] font-semibold text-slate-500">×</span>
 		</div>
@@ -585,6 +585,7 @@ interface SettingsPanelProps {
 	onImportAsset?: (asset: import("./mediaAssetStore").MediaAsset) => void;
 	onDeleteAsset?: (id: string) => void;
 	initialPanelMode?: SettingsPanelMode;
+	onCloseInspector?: () => void;
 }
 
 export default SettingsPanel;
@@ -844,6 +845,7 @@ export function SettingsPanel({
 	onImportAsset,
 	onDeleteAsset,
 	initialPanelMode,
+	onCloseInspector,
 }: SettingsPanelProps) {
 	const t = useScopedT("settings");
 	const [activePanelMode, setActivePanelMode] = useState<SettingsPanelMode>(
@@ -1014,6 +1016,14 @@ export function SettingsPanel({
 	);
 	const [showCropDropdown, setShowCropDropdown] = useState(false);
 	const [bgSubTab, setBgSubTab] = useState<"image" | "color" | "gradient">("image");
+	useEffect(() => {
+		if (!showCropDropdown) return;
+		const closeOnEscape = (event: KeyboardEvent) => {
+			if (event.key === "Escape") setShowCropDropdown(false);
+		};
+		window.addEventListener("keydown", closeOnEscape);
+		return () => window.removeEventListener("keydown", closeOnEscape);
+	}, [showCropDropdown]);
 	const handleCropToggle = () => setShowCropDropdown((open) => !open);
 
 	const zoomEnabled = Boolean(selectedZoomDepth);
@@ -1027,7 +1037,7 @@ export function SettingsPanel({
 		icon: ComponentType<{ className?: string }>;
 		disabled?: boolean;
 	}> = [
-		{ id: "media", label: "Media Bin & Assets", shortLabel: "Media", icon: FolderOpen },
+		{ id: "media", label: "Media library", shortLabel: "Media", icon: FolderOpen },
 		{ id: "music", label: "Music & Sound Effects", shortLabel: "Music", icon: Music },
 		{ id: "text", label: "Titles & Text", shortLabel: "Text", icon: Type },
 		{ id: "background", label: t("background.title"), shortLabel: "Canvas", icon: Palette },
@@ -1065,11 +1075,11 @@ export function SettingsPanel({
 				? t("speed.playbackSpeed")
 				: t("trim.deleteRegion")
 		: activePanelMode === "media"
-			? "Media Bin & Assets"
+			? "Media library"
 			: activePanelMode === "music" || activePanelMode === "audio"
-				? "Music & Audio Controls"
+				? "Music & audio"
 				: activePanelMode === "text"
-					? "Titles & Text Styles"
+					? "Text styles"
 					: activePanelMode === "timeline"
 						? t("timeline.title")
 						: ([...panelModes, exportPanelMode].find((mode) => mode.id === activePanelMode)
@@ -1146,59 +1156,51 @@ export function SettingsPanel({
 	const [aboutInitialTab, setAboutInitialTab] = useState<"about" | "changelog">("about");
 	const [reportBugOpen, setReportBugOpen] = useState(false);
 
-	// Annotation selected: show its settings panel instead.
-	if (
+	const detailPanel =
 		selectedAnnotation &&
 		onAnnotationContentChange &&
 		onAnnotationTypeChange &&
 		onAnnotationStyleChange &&
-		onAnnotationDelete
-	) {
-		return (
-			<div className="editor-inspector-shell flex min-w-0 flex-col h-full overflow-hidden">
-				<div className="min-h-0 flex-1 overflow-hidden">
-					<AnnotationSettingsPanel
-						annotation={selectedAnnotation}
-						onContentChange={(content) => onAnnotationContentChange(selectedAnnotation.id, content)}
-						onTypeChange={(type) => onAnnotationTypeChange(selectedAnnotation.id, type)}
-						onStyleChange={(style) => onAnnotationStyleChange(selectedAnnotation.id, style)}
-						onFigureDataChange={
-							onAnnotationFigureDataChange
-								? (figureData) => onAnnotationFigureDataChange(selectedAnnotation.id, figureData)
-								: undefined
-						}
-						onDuplicate={
-							onAnnotationDuplicate ? () => onAnnotationDuplicate(selectedAnnotation.id) : undefined
-						}
-						onDelete={() => onAnnotationDelete(selectedAnnotation.id)}
-						isLight={isLight}
-						activeAccent={activeAccent}
-					/>
-				</div>
-				<AboutDialog open={aboutOpen} onOpenChange={setAboutOpen} initialTab={aboutInitialTab} />
-				<ReportBugDialog open={reportBugOpen} onOpenChange={setReportBugOpen} />
-			</div>
-		);
-	}
-
-	if (BLUR_REGIONS_ENABLED && selectedBlur && onBlurDataChange && onBlurDelete) {
-		return (
-			<div className="editor-inspector-shell flex min-w-0 flex-col h-full overflow-hidden">
-				<div className="min-h-0 flex-1 overflow-hidden">
-					<BlurSettingsPanel
-						blurRegion={selectedBlur}
-						onBlurDataChange={(blurData) => onBlurDataChange(selectedBlur.id, blurData)}
-						onBlurDataCommit={onBlurDataCommit}
-						onDelete={() => onBlurDelete(selectedBlur.id)}
-						isLight={isLight}
-						activeAccent={activeAccent}
-					/>
-				</div>
-				<AboutDialog open={aboutOpen} onOpenChange={setAboutOpen} initialTab={aboutInitialTab} />
-				<ReportBugDialog open={reportBugOpen} onOpenChange={setReportBugOpen} />
-			</div>
-		);
-	}
+		onAnnotationDelete ? (
+			<AnnotationSettingsPanel
+				annotation={selectedAnnotation}
+				onContentChange={(content) => onAnnotationContentChange(selectedAnnotation.id, content)}
+				onTypeChange={(type) => onAnnotationTypeChange(selectedAnnotation.id, type)}
+				onStyleChange={(style) => onAnnotationStyleChange(selectedAnnotation.id, style)}
+				onFigureDataChange={
+					onAnnotationFigureDataChange
+						? (figureData) => onAnnotationFigureDataChange(selectedAnnotation.id, figureData)
+						: undefined
+				}
+				onDuplicate={
+					onAnnotationDuplicate ? () => onAnnotationDuplicate(selectedAnnotation.id) : undefined
+				}
+				onDelete={() => onAnnotationDelete(selectedAnnotation.id)}
+				isLight={isLight}
+				activeAccent={activeAccent}
+			/>
+		) : BLUR_REGIONS_ENABLED && selectedBlur && onBlurDataChange && onBlurDelete ? (
+			<BlurSettingsPanel
+				blurRegion={selectedBlur}
+				onBlurDataChange={(blurData) => onBlurDataChange(selectedBlur.id, blurData)}
+				onBlurDataCommit={onBlurDataCommit}
+				onDelete={() => onBlurDelete(selectedBlur.id)}
+				isLight={isLight}
+				activeAccent={activeAccent}
+			/>
+		) : null;
+	const inspecting = Boolean(detailPanel || hasTimelineSelection);
+	const page = detailPanel
+		? selectedAnnotation
+			? "annotation"
+			: "blur"
+		: selectedZoomId
+			? "zoom"
+			: selectedSpeedId
+				? "speed"
+				: selectedTrimId
+					? "trim"
+					: activePanelMode;
 
 	const allModes = [
 		...panelModes,
@@ -1211,10 +1213,21 @@ export function SettingsPanel({
 		},
 	];
 
+	const PageIcon = detailPanel
+		? selectedAnnotation
+			? Type
+			: Disc
+		: selectedZoomId
+			? ZoomIn
+			: selectedSpeedId
+				? Gauge
+				: selectedTrimId
+					? Scissors
+					: (allModes.find((mode) => mode.id === activePanelMode)?.icon ?? Music);
 	return (
 		<div
 			style={{ "--active-accent-color": activeAccent.hex } as React.CSSProperties}
-			data-tool={activePanelMode}
+			data-tool={page}
 			className={`studio-toolbox editor-inspector-shell flex min-w-0 flex-col h-full overflow-hidden border-l ${
 				isLight
 					? "bg-white border-[#e4e4e7] text-[#18181b]"
@@ -1236,17 +1249,18 @@ export function SettingsPanel({
 				>
 					{allModes.map((mode) => {
 						const Icon = mode.icon;
-						const isActive = activePanelMode === mode.id && !hasTimelineSelection;
+						const isActive = activePanelMode === mode.id && !inspecting;
 						return (
 							<button
 								key={mode.id}
 								type="button"
-								title={mode.label}
+								title={mode.disabled ? "Record with a webcam to use this tool" : mode.label}
 								aria-label={mode.label}
 								aria-pressed={isActive}
 								disabled={mode.disabled}
 								onClick={() => {
 									if (mode.id === "layout" && mode.disabled) return;
+									if (inspecting || (selectedAudioId && mode.id !== "music")) onCloseInspector?.();
 									setActivePanelMode(mode.id);
 									if (mode.id === "export") onExportPanelOpen?.();
 								}}
@@ -1342,41 +1356,25 @@ export function SettingsPanel({
 				</div>
 			</div>
 
-			{/* Inspector Section Header */}
-			<div
-				className={cn(
-					"studio-tool-heading px-3.5 py-2 border-b flex items-center justify-between shrink-0",
-					isLight ? "bg-slate-50/70 border-[#e4e4e7]" : "bg-white/[0.02] border-white/[0.05]",
-				)}
-			>
-				<div className="flex items-center gap-2 min-w-0">
-					<div
-						className="w-2 h-2 rounded-full shrink-0"
-						style={{
-							backgroundColor: activeAccent.hex,
-							boxShadow: "none",
-						}}
-					/>
-					<span
-						className={cn(
-							"text-xs font-bold uppercase tracking-wider truncate",
-							isLight ? "text-slate-800" : "text-slate-200",
-						)}
-					>
-						{activeModeLabel}
-					</span>
-				</div>
-				<div className="flex items-center gap-1.5 shrink-0">
-					{hasTimelineSelection && (
-						<span className="text-[10px] font-medium text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded-full border border-amber-400/20">
-							Selected Clip
-						</span>
-					)}
+			<header className="studio-tool-heading">
+				<span className="tool-emblem">
+					<PageIcon className="w-4 h-4" />
+				</span>
+				<h2>{detailPanel ? (selectedAnnotation ? "Annotation" : "Blur") : activeModeLabel}</h2>
+				{inspecting && onCloseInspector ? (
+					<button type="button" className="tool-done" onClick={onCloseInspector}>
+						Done
+					</button>
+				) : (
 					<KeyboardShortcutsHelp />
-				</div>
-			</div>
-
-			<div className="desktop-properties studio-tool-content flex-1 overflow-y-auto custom-scrollbar p-3.5 pb-2">
+				)}
+			</header>
+			{detailPanel}
+			<div
+				key={page}
+				hidden={Boolean(detailPanel)}
+				className="desktop-properties studio-tool-content overflow-y-auto custom-scrollbar"
+			>
 				{zoomEnabled && (
 					<div
 						className={cn(
@@ -1762,13 +1760,13 @@ export function SettingsPanel({
 				)}
 
 				{selectedSpeedId && (
-					<div className="editor-panel-section mb-3 space-y-3 px-1">
+					<div className="desktop-property-section speed-properties space-y-3">
 						<div className="flex items-center justify-between">
 							<span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
 								{t("speed.playbackSpeed")}
 							</span>
 							{selectedSpeedId && selectedSpeedValue && (
-								<span className="rounded-full border border-[#d97706]/25 bg-[#d97706]/10 px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[#d97706]">
+								<span className="rounded-full border border-transparent bg-[var(--win-tint)] px-2 py-0.5 text-[11px] font-semibold tabular-nums text-[var(--win-accent)]">
 									{SPEED_OPTIONS.find((o) => o.speed === selectedSpeedValue)?.label ??
 										`${selectedSpeedValue}×`}
 								</span>
@@ -1782,6 +1780,7 @@ export function SettingsPanel({
 										key={option.speed}
 										type="button"
 										disabled={!selectedSpeedId}
+										aria-pressed={isActive}
 										onClick={() => onSpeedChange?.(option.speed)}
 										className={cn(
 											"h-8 w-full rounded-lg border px-1 text-center transition-all duration-150 ease-out",
@@ -1789,7 +1788,7 @@ export function SettingsPanel({
 												? "opacity-100 cursor-pointer"
 												: "opacity-40 cursor-not-allowed",
 											isActive
-												? "border-[#d97706]/70 bg-[#d97706] text-white shadow-[0_8px_20px_rgba(217,119,6,0.16)]"
+												? "border-transparent bg-[var(--win-primary)] text-[var(--win-ink)]"
 												: "border-white/[0.06] bg-white/[0.035] text-slate-400 hover:bg-white/[0.075] hover:border-white/15 hover:text-slate-200",
 										)}
 									>
@@ -1833,8 +1832,8 @@ export function SettingsPanel({
 					</div>
 				)}
 
-				{!hasTimelineSelection && (
-					<Accordion type="multiple" value={[activePanelMode]} className="space-y-2">
+				{!inspecting && (
+					<div className="tool-page">
 						{activePanelMode === "media" && (
 							<div className="space-y-3 pb-2">
 								<MediaCenterTab
@@ -1857,6 +1856,8 @@ export function SettingsPanel({
 						{(activePanelMode === "music" || activePanelMode === "audio") && (
 							<div className="space-y-3 pb-2">
 								<MusicCenterTab
+									key={selectedAudioId ?? "library"}
+									showControls={Boolean(selectedAudioId)}
 									audioTrackName={audioTrackName}
 									settings={audioSettings}
 									onSettingsChange={onAudioSettingsChange}
@@ -1883,7 +1884,7 @@ export function SettingsPanel({
 							</div>
 						)}
 						{activePanelMode === "video-layers" && (
-							<AccordionItem value="video-layers" className="editor-panel-section px-3 border-none">
+							<section className="tool-section">
 								<VideoLayersSettingsPanel
 									videoLayers={videoLayers || []}
 									isLight={isLight}
@@ -1892,17 +1893,11 @@ export function SettingsPanel({
 									onUpdateLayer={(id, updates) => onUpdateVideoLayer?.(id, updates)}
 									onDeleteLayer={(id) => onDeleteVideoLayer?.(id)}
 								/>
-							</AccordionItem>
+							</section>
 						)}
 						{hasWebcam && activePanelMode === "layout" && (
-							<AccordionItem value="layout" className="editor-panel-section px-3">
-								<AccordionTrigger className="py-2.5 hover:no-underline">
-									<div className="flex items-center gap-2">
-										<Sparkles className="w-4 h-4" style={{ color: activeAccent.hex }} />
-										<span className="text-xs font-medium">{t("layout.title")}</span>
-									</div>
-								</AccordionTrigger>
-								<AccordionContent className="pb-3">
+							<section className="tool-section">
+								<div className="pb-3">
 									<div className="p-2 rounded-lg editor-control-surface">
 										<div className="text-[10px] font-medium text-slate-300 mb-1.5">
 											{t("layout.preset")}
@@ -1983,7 +1978,7 @@ export function SettingsPanel({
 											<div className="text-[10px] font-medium text-slate-300 mb-1.5">
 												{t("layout.webcamShape")}
 											</div>
-											<div className="grid grid-cols-4 gap-1.5">
+											<div className="webcam-shapes grid grid-cols-4 gap-1.5">
 												{(
 													[
 														{ value: "rectangle", label: "Rect" },
@@ -1995,6 +1990,7 @@ export function SettingsPanel({
 													<button
 														key={shape.value}
 														type="button"
+														aria-pressed={webcamMaskShape === shape.value}
 														onClick={() => onWebcamMaskShapeChange?.(shape.value)}
 														style={
 															webcamMaskShape === shape.value
@@ -2090,27 +2086,13 @@ export function SettingsPanel({
 											/>
 										</div>
 									)}
-								</AccordionContent>
-							</AccordionItem>
+								</div>
+							</section>
 						)}
 
 						{(activePanelMode === "effects" || activePanelMode === "cursor") && (
-							<AccordionItem value={activePanelMode} className="editor-panel-section px-3">
-								<AccordionTrigger className="py-2.5 hover:no-underline">
-									<div className="flex items-center gap-2">
-										{activePanelMode === "cursor" ? (
-											<MousePointerClick className="w-4 h-4" style={{ color: activeAccent.hex }} />
-										) : (
-											<SlidersHorizontal className="w-4 h-4" style={{ color: activeAccent.hex }} />
-										)}
-										<span className="text-xs font-medium">
-											{activePanelMode === "cursor"
-												? t("cursor.title") || "Cursor"
-												: t("effects.title")}
-										</span>
-									</div>
-								</AccordionTrigger>
-								<AccordionContent className="pb-3">
+							<section className="tool-section">
+								<div className="pb-3">
 									{activePanelMode === "effects" && (
 										<div className="space-y-3 mb-2">
 											{/* Background Blur Card */}
@@ -2373,7 +2355,7 @@ export function SettingsPanel({
 												</div>
 
 												{/* Preset Cards */}
-												<div className="grid grid-cols-4 gap-1.5">
+												<div className="filter-gallery">
 													{COLOR_FILTER_PRESETS.map((preset) => {
 														const isSelected = colorFilterPreset === preset.id;
 														return (
@@ -2405,6 +2387,14 @@ export function SettingsPanel({
 																			: "border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:border-white/20",
 																)}
 															>
+																<span
+																	className="filter-preview"
+																	aria-hidden="true"
+																	style={{
+																		backgroundImage: `url("${wallpaperPreviewUrls[1]}")`,
+																		filter: `brightness(${1 + preset.brightness}) contrast(${1 + preset.contrast}) saturate(${preset.saturation})`,
+																	}}
+																/>
 																<span className="text-[10px] font-bold truncate w-full">
 																	{preset.label}
 																</span>
@@ -2732,12 +2722,10 @@ export function SettingsPanel({
 														<MousePointerClick className="w-4 h-4 text-amber-500" />
 													</div>
 													<div className="space-y-0.5 text-left">
-														<div className="text-xs font-bold tracking-tight">
-															Original Cursor Embedded
-														</div>
+														<div className="text-xs font-bold tracking-tight">Recorded cursor</div>
 														<div className="text-[11px] leading-relaxed opacity-90">
-															Original mouse cursor is embedded in video frames. You can toggle
-															overlay cursor below or customize click ripple, spotlight & tracking.
+															The original cursor is part of the video. Adjust overlays and tracking
+															below.
 														</div>
 													</div>
 												</div>
@@ -2948,7 +2936,7 @@ export function SettingsPanel({
 																			"Default"}
 																	</span>
 																</div>
-																<div className="grid grid-cols-6 gap-2">
+																<div className="cursor-gallery grid gap-2">
 																	{cursorThemeOptions.map((option) => {
 																		const isSelected = cursorTheme === option.id;
 																		return (
@@ -3154,19 +3142,13 @@ export function SettingsPanel({
 											)}
 										</div>
 									)}
-								</AccordionContent>
-							</AccordionItem>
+								</div>
+							</section>
 						)}
 
 						{activePanelMode === "background" && (
-							<AccordionItem value="background" className="editor-panel-section px-3">
-								<AccordionTrigger className="py-2.5 hover:no-underline">
-									<div className="flex items-center gap-2">
-										<Palette className="w-4 h-4" style={{ color: activeAccent.hex }} />
-										<span className="text-xs font-medium">{t("background.title")}</span>
-									</div>
-								</AccordionTrigger>
-								<AccordionContent className="pb-3">
+							<section className="tool-section">
+								<div className="pb-3">
 									<div
 										className={cn(
 											"desktop-choicebar flex items-center p-1 rounded-md border mb-3 transition-all",
@@ -3181,6 +3163,7 @@ export function SettingsPanel({
 												<button
 													key={tabKey}
 													type="button"
+													aria-pressed={isActive}
 													onClick={() => setBgSubTab(tabKey)}
 													style={
 														isActive
@@ -3221,6 +3204,7 @@ export function SettingsPanel({
 												/>
 												<button
 													type="button"
+													data-upload=""
 													onClick={() => fileInputRef.current?.click()}
 													className={cn(
 														"w-full flex items-center justify-between px-3 py-2.5 rounded-lg border transition-all cursor-pointer group shadow-xs",
@@ -3255,7 +3239,7 @@ export function SettingsPanel({
 													</div>
 												</button>
 
-												<div className="grid grid-cols-3 gap-2.5 pt-1">
+												<div className="canvas-gallery grid gap-2.5 pt-1">
 													{customImages.map((imageUrl, idx) => {
 														const isSelected = selected === imageUrl;
 														return (
@@ -3338,7 +3322,7 @@ export function SettingsPanel({
 										)}
 
 										{bgSubTab === "gradient" && (
-											<div className="grid grid-cols-3 gap-2.5 pt-1">
+											<div className="canvas-gallery grid gap-2.5 pt-1">
 												{GRADIENTS.map((g, idx) => {
 													const isSelected = gradient === g;
 													return (
@@ -3388,13 +3372,13 @@ export function SettingsPanel({
 											</div>
 										)}
 									</div>
-								</AccordionContent>
-							</AccordionItem>
+								</div>
+							</section>
 						)}
 						{activePanelMode === "timeline" && (
-							<AccordionItem value="timeline" className="editor-panel-section px-3 border-none">
-								<AccordionContent className="pb-3 space-y-3 pt-1">
-									{/* AI Auto-Zoom Engine Card */}
+							<section className="tool-section">
+								<div className="pb-3 space-y-3 pt-1">
+									{/* Automatic zoom Card */}
 									<div
 										className={cn(
 											"desktop-property-section p-4 rounded-lg border space-y-4 shadow-xs",
@@ -3421,16 +3405,16 @@ export function SettingsPanel({
 															isLight ? "text-slate-800" : "text-slate-100",
 														)}
 													>
-														AI Auto-Zoom Engine
+														Automatic zoom
 													</div>
 													<div className="text-[10px] text-zinc-400 font-medium">
-														Smart click clustering & dwell tracking
+														Follow clicks and pauses
 													</div>
 												</div>
 											</div>
 											<div className="flex items-center gap-2">
 												<span
-													className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full border"
+													className="zoom-status text-[10px] font-bold font-mono px-2 py-0.5 rounded-full border"
 													style={{
 														backgroundColor: autoZoomEnabled
 															? `${activeAccent.hex}18`
@@ -3452,8 +3436,8 @@ export function SettingsPanel({
 											</div>
 										</div>
 
-										{/* Action Button: Generate AI Zooms */}
-										<div className="flex gap-2">
+										{/* Action Button: Generate zooms */}
+										<div className="zoom-actions flex gap-2">
 											<Button
 												type="button"
 												onClick={() => onGenerateAIZooms?.()}
@@ -3464,7 +3448,7 @@ export function SettingsPanel({
 												}}
 											>
 												<WandSparkles className="w-4 h-4" />
-												<span>Generate AI Zooms</span>
+												<span>Generate zooms</span>
 											</Button>
 											{onClearAutoZooms && (
 												<Button
@@ -3663,24 +3647,24 @@ export function SettingsPanel({
 											/>
 										</div>
 									</div>
-								</AccordionContent>
-							</AccordionItem>
+								</div>
+							</section>
 						)}
-					</Accordion>
+					</div>
 				)}
 
 				{/* Fulfilling Export Studio Panel */}
-				{activePanelMode === "export" && !hasTimelineSelection && (
+				{activePanelMode === "export" && !inspecting && (
 					<div className="space-y-3.5 pb-2 animate-in fade-in duration-150">
 						{/* Hero Overview Card */}
 						<div
 							className={cn(
-								"desktop-property-section p-4 rounded-lg border space-y-3 shadow-xs relative overflow-hidden transition-all",
+								"export-summary desktop-property-section p-4 rounded-lg border space-y-3 shadow-xs relative overflow-hidden transition-all",
 								isLight ? "bg-white border-[#e4e4e7]" : "bg-white/[0.03] border-white/10",
 							)}
 						>
 							<div
-								className="desktop-decoration absolute -right-8 -top-8 w-28 h-28 rounded-full blur-2xl pointer-events-none opacity-20"
+								className="hidden desktop-decoration absolute -right-8 -top-8 w-28 h-28 rounded-full blur-2xl pointer-events-none opacity-20"
 								style={{ backgroundColor: activeAccent.hex }}
 							/>
 
@@ -3703,7 +3687,7 @@ export function SettingsPanel({
 												isLight ? "text-slate-900" : "text-white",
 											)}
 										>
-											{exportFormat === "gif" ? "Export as GIF Animation" : "Export as MP4 Video"}
+											{exportFormat === "gif" ? "Animated GIF" : "MP4 video"}
 										</span>
 										<span
 											className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full border shrink-0"
@@ -3726,9 +3710,7 @@ export function SettingsPanel({
 											isLight ? "text-slate-500" : "text-slate-400",
 										)}
 									>
-										{exportFormat === "gif"
-											? "Optimized looping GIF for instant sharing"
-											: "H.264 video with audio"}
+										{exportFormat === "gif" ? "Looping animation" : "H.264 video with audio"}
 									</p>
 								</div>
 							</div>
@@ -3972,7 +3954,7 @@ export function SettingsPanel({
 									</div>
 									<div
 										className={cn(
-											"desktop-choicebar p-1 grid grid-cols-4 h-9 rounded-md border shadow-2xs",
+											"desktop-choicebar p-1 grid grid-cols-3 h-9 rounded-md border shadow-2xs",
 											isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-black/30 border-white/5",
 										)}
 									>
@@ -4050,6 +4032,7 @@ export function SettingsPanel({
 							role="dialog"
 							aria-modal="true"
 							aria-label={t("crop.cropVideo")}
+							data-crop-dialog=""
 							className={cn(
 								"fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[9999] rounded-xl shadow-2xl border p-6 md:p-8 w-[90vw] max-w-5xl max-h-[90vh] overflow-auto animate-in zoom-in-95 duration-200",
 								isLight
@@ -4092,8 +4075,8 @@ export function SettingsPanel({
 								onCropChange={onCropChange}
 								aspectRatio={aspectRatio}
 							/>
-							<div className="mt-6 flex flex-wrap items-end justify-between gap-4">
-								<div className="flex flex-wrap items-end gap-3">
+							<div className="crop-actions">
+								<div className="crop-fields">
 									{[
 										{ label: "X", field: "x" as const, max: videoWidth },
 										{ label: "Y", field: "y" as const, max: videoHeight },
@@ -4259,7 +4242,7 @@ export function SettingsPanel({
 					document.body,
 				)}
 
-			{activePanelMode === "export" && !hasTimelineSelection && (
+			{activePanelMode === "export" && !inspecting && (
 				<div
 					className={`desktop-export-footer flex-shrink-0 p-3.5 border-t ${isLight ? "border-[#e4e4e7] bg-white" : "border-white/[0.08] bg-[#090a0f]"}`}
 				>

@@ -51,7 +51,7 @@ export function BlurSettingsPanel({
 	return (
 		<div
 			className={cn(
-				"desktop-properties min-w-0 p-4 flex flex-col h-full overflow-y-auto custom-scrollbar transition-colors",
+				"studio-tool-content detail-inspector desktop-properties min-w-0 p-4 flex flex-col h-full overflow-y-auto custom-scrollbar transition-colors",
 				isLight ? "bg-white text-slate-800" : "bg-[#09090c] text-slate-200",
 			)}
 		>

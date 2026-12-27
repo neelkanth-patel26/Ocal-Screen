@@ -57,6 +57,7 @@ import {
 	FilmoraClipContextMenu,
 } from "./FilmoraClipContextMenu";
 import Item from "./Item";
+import "./timeline.css";
 import KeyframeMarkers from "./KeyframeMarkers";
 import Row from "./Row";
 import TimelineWrapper from "./TimelineWrapper";
@@ -308,11 +309,13 @@ function formatTimeLabel(milliseconds: number, intervalMs: number) {
 	const minutes = Math.floor((totalSeconds % 3600) / 60);
 	const seconds = totalSeconds % 60;
 
-	const fractionalDigits = intervalMs < 250 ? 2 : intervalMs < 1000 ? 1 : 0;
+	const fractionalDigits = intervalMs % 100 !== 0 ? 2 : intervalMs % 1000 !== 0 ? 1 : 0;
 
 	if (hours > 0) {
 		const minutesString = minutes.toString().padStart(2, "0");
-		const secondsString = Math.floor(seconds).toString().padStart(2, "0");
+		const secondsString = seconds
+			.toFixed(fractionalDigits)
+			.padStart(fractionalDigits ? 3 + fractionalDigits : 2, "0");
 		return `${hours}:${minutesString}:${secondsString}`;
 	}
 
@@ -339,6 +342,7 @@ function shouldStartTimelineScrub(target: EventTarget | null, timelineElement: H
 	}
 
 	if (
+		target.closest?.("[data-track-header]") ||
 		target.closest?.("[data-context-menu]") ||
 		target.closest?.(".filmora-context-menu") ||
 		target.closest?.("[role='separator']") ||
@@ -522,7 +526,7 @@ function PlaybackCursor({
 				style={{
 					[sideProperty]: `${offset}px`,
 					backgroundColor: activeAccent.hex,
-					boxShadow: `0 0 14px ${activeAccent.hex}`,
+					boxShadow: "0 0 0 1px var(--win-surface)",
 				}}
 				onMouseDown={(e) => {
 					e.stopPropagation();
@@ -530,19 +534,7 @@ function PlaybackCursor({
 					setIsDragging(true);
 				}}
 			>
-				<div
-					className="absolute -top-2 left-1/2 -translate-x-1/2 hover:scale-110 transition-transform"
-					style={{ width: "20px", height: "20px" }}
-				>
-					<div
-						className="w-4 h-4 mx-auto mt-[2px] rotate-45 rounded-[5px] shadow-lg border border-white/30"
-						style={{
-							backgroundColor: activeAccent.hex,
-							boxShadow: `0 0 10px ${activeAccent.hex}80`,
-						}}
-					/>
-				</div>
-
+				<div className="playhead-cap" />
 				{/* Quick-Split Scissor Button Mounted on Playhead Needle */}
 				{onSplitAtPlayhead && (
 					<button
@@ -558,7 +550,7 @@ function PlaybackCursor({
 						}}
 						onMouseDown={(e) => e.stopPropagation()}
 						className={cn(
-							"absolute top-[37px] left-1/2 -translate-x-1/2 w-6 h-6 rounded-full",
+							"playhead-split absolute top-[37px] left-1/2 -translate-x-1/2 w-6 h-6 rounded-full",
 							"flex items-center justify-center transition-all duration-200 cursor-pointer z-50 group/scissor",
 							"shadow-[0_2px_10px_rgba(0,0,0,0.15)] backdrop-blur-md border",
 							"hover:scale-115 active:scale-95",
@@ -614,118 +606,40 @@ function TimelineAxis({
 }) {
 	const { sidebarWidth, direction, range, valueToPixels } = useTimelineContext();
 	const sideProperty = direction === "rtl" ? "right" : "left";
-	const axisPrefs = loadUserPreferences();
-	const axisIsLight = axisPrefs.theme === "light";
-	const activeAccent = ACCENT_COLOR_MAP[axisPrefs.accentColor] || ACCENT_COLOR_MAP.lime;
-
 	const { intervalMs } = useMemo(
 		() => calculateAxisScale(range.end - range.start),
 		[range.end, range.start],
 	);
 
-	const markers = useMemo(() => {
-		if (intervalMs <= 0) {
-			return { markers: [], minorTicks: [] };
-		}
-
-		const maxTime = videoDurationMs > 0 ? videoDurationMs : range.end;
-		const visibleStart = Math.max(0, Math.min(range.start, maxTime));
-		const visibleEnd = Math.min(range.end, maxTime);
-		const markerTimes = new Set<number>();
-
-		const firstMarker = Math.ceil(visibleStart / intervalMs) * intervalMs;
-
-		for (let time = firstMarker; time <= maxTime; time += intervalMs) {
-			if (time >= visibleStart && time <= visibleEnd) {
-				markerTimes.add(Math.round(time));
-			}
-		}
-
-		if (visibleStart <= maxTime) {
-			markerTimes.add(Math.round(visibleStart));
-		}
-
-		if (videoDurationMs > 0) {
-			markerTimes.add(Math.round(videoDurationMs));
-		}
-
-		const sorted = Array.from(markerTimes)
-			.filter((time) => time <= maxTime)
-			.sort((a, b) => a - b);
-
-		// 4 minor ticks between major intervals
-		const minorTicks = [];
-		const minorInterval = intervalMs / 5;
-
-		for (let time = firstMarker; time <= maxTime; time += minorInterval) {
-			if (time >= visibleStart && time <= visibleEnd) {
-				const isMajor = Math.abs(time % intervalMs) < 1;
-				if (!isMajor) {
-					minorTicks.push(time);
-				}
-			}
-		}
-
-		return {
-			markers: sorted.map((time) => ({
-				time,
-				label: formatTimeLabel(time, intervalMs),
-			})),
-			minorTicks,
-		};
-	}, [intervalMs, range.end, range.start, videoDurationMs]);
-
+	// Keep ticks aligned to absolute time during pan and zoom, even on narrow decks.
+	const width = valueToPixels(range.end - range.start);
+	const step = intervalMs * Math.max(1, Math.ceil(72 / Math.max(1, valueToPixels(intervalMs))));
+	const end = Math.min(range.end, videoDurationMs || range.end);
+	const ticks = [];
+	for (let index = Math.ceil((range.start * 5) / step); (index * step) / 5 <= end; index++) {
+		const time = (index * step) / 5;
+		const offset = valueToPixels(time - range.start);
+		const major = index % 5 === 0;
+		ticks.push(
+			<div
+				key={index}
+				className={major ? "ruler-major" : "ruler-minor"}
+				style={{ [sideProperty]: offset }}
+			>
+				{major && offset < width - (time >= 3600000 ? 68 : 46) && (
+					<span data-current={Math.abs(time - currentTimeMs) < 1}>
+						{formatTimeLabel(time, step)}
+					</span>
+				)}
+			</div>,
+		);
+	}
 	return (
 		<div
-			className={`h-9 border-b relative overflow-hidden select-none ${axisIsLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-[#0c0d10] border-white/[0.07]"}`}
-			style={{
-				[sideProperty === "right" ? "marginRight" : "marginLeft"]: `${sidebarWidth}px`,
-			}}
+			className="timeline-ruler"
+			style={{ [sideProperty === "right" ? "marginRight" : "marginLeft"]: sidebarWidth }}
 		>
-			{/* Minor Ticks */}
-			{markers.minorTicks.map((time) => {
-				const offset = valueToPixels(time - range.start);
-				return (
-					<div
-						key={`minor-${time}`}
-						className={`absolute bottom-0 h-1.5 w-[1px] ${axisIsLight ? "bg-slate-300/40" : "bg-white/[0.07]"}`}
-						style={{ [sideProperty]: `${offset}px` }}
-					/>
-				);
-			})}
-
-			{/* Major Markers */}
-			{markers.markers.map((marker) => {
-				const offset = valueToPixels(marker.time - range.start);
-				const markerStyle: React.CSSProperties = {
-					position: "absolute",
-					bottom: 0,
-					height: "100%",
-					display: "flex",
-					flexDirection: "row",
-					alignItems: "flex-end",
-					[sideProperty]: `${offset}px`,
-				};
-
-				return (
-					<div key={marker.time} style={markerStyle}>
-						<div className="flex flex-col items-center pb-1">
-							<div
-								className={`h-2.5 w-[1px] mb-1 ${axisIsLight ? "bg-slate-400/40" : "bg-white/20"}`}
-							/>
-							<span
-								className={cn(
-									"text-[10px] font-semibold tabular-nums tracking-tight",
-									marker.time === currentTimeMs ? "font-bold" : "text-slate-500",
-								)}
-								style={{ color: marker.time === currentTimeMs ? activeAccent.hex : undefined }}
-							>
-								{marker.label}
-							</span>
-						</div>
-					</div>
-				);
-			})}
+			{ticks}
 		</div>
 	);
 }
@@ -972,7 +886,7 @@ function Timeline({
 		(e: React.MouseEvent<HTMLDivElement>) => {
 			if (
 				(e.target as HTMLElement)?.closest?.(
-					"[data-context-menu], .filmora-context-menu, [role='separator'], [data-sidebar-resizer], .cursor-col-resize",
+					"[data-track-header], [data-context-menu], .filmora-context-menu, [role='separator'], [data-sidebar-resizer], .cursor-col-resize",
 				)
 			) {
 				return;
@@ -1374,10 +1288,7 @@ function Timeline({
 		<div
 			ref={setRefs}
 			style={{ ...style, touchAction: "none" }}
-			className={cn(
-				"select-none min-h-[190px] relative cursor-pointer group transition-colors",
-				isLight ? "bg-white" : "bg-[#0b0c0f]",
-			)}
+			className="timeline-board relative select-none cursor-pointer group"
 			onClick={handleTimelineClick}
 			onPointerDown={handleTimelinePointerDown}
 			onPointerMove={handleTimelinePointerMove}
@@ -1397,18 +1308,8 @@ function Timeline({
 					</span>
 				</div>
 			)}
-			<div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px)] bg-[length:24px_100%] pointer-events-none" />
-			{/* Top-Left Corner Header above Track Labels */}
-			<div
-				className={cn(
-					"absolute top-0 left-0 h-9 border-b border-r flex items-center px-3 text-[10px] font-bold uppercase tracking-wider select-none z-20 transition-colors",
-					isLight
-						? "bg-[#f4f4f5] border-[#e4e4e7] text-slate-500"
-						: "bg-[#0c0d10] border-white/[0.07] text-slate-400",
-				)}
-				style={{ width: `${sidebarWidth}px` }}
-			>
-				<span>Tracks</span>
+			<div className="track-corner" data-track-header style={{ width: sidebarWidth }}>
+				<Layers size={15} /> Tracks
 			</div>
 
 			{/* Resizable Divider Handle between Track Headers and Timeline Lanes */}
@@ -1458,9 +1359,8 @@ function Timeline({
 					isEmpty={mainVideoItems.length === 0}
 					hint="Main video track - Drag edges to trim, or split at playhead"
 					label="Main Video"
-					icon={<Film className="w-3.5 h-3.5 text-blue-400" />}
+					icon={<Film className="w-3.5 h-3.5" />}
 					shortcutKey="V1"
-					accentColorHex="#3b82f6"
 					isVisible={trackVisibility[MAIN_VIDEO_ROW_ID] !== false}
 					onToggleVisible={() => onToggleTrackVisibility?.(MAIN_VIDEO_ROW_ID)}
 					isLocked={trackLocked[MAIN_VIDEO_ROW_ID] === true}
@@ -1532,9 +1432,8 @@ function Timeline({
 					isEmpty={mainAudioItems.length === 0}
 					hint="Audio track 1 - Adjust volume, equalizer, balance, and vocal enhance"
 					label="Audio 1"
-					icon={<Music className="w-3.5 h-3.5 text-emerald-400" />}
+					icon={<Music className="w-3.5 h-3.5" />}
 					shortcutKey="A1"
-					accentColorHex="#10b981"
 					isVisible={trackVisibility[MAIN_AUDIO_ROW_ID] !== false}
 					onToggleVisible={() => onToggleTrackVisibility?.(MAIN_AUDIO_ROW_ID)}
 					isLocked={trackLocked[MAIN_AUDIO_ROW_ID] === true}
@@ -1543,8 +1442,8 @@ function Timeline({
 					onToggleMute={() => onToggleTrackMute?.(MAIN_AUDIO_ROW_ID)}
 				>
 					{mainAudioItems.length === 0 ? (
-						<div className="h-full flex items-center px-4 text-[11px] font-medium text-[var(--win-muted)] select-none">
-							Drop audio here or add it from the media bin
+						<div className="empty-audio-lane">
+							<Music size={14} /> Drop audio here or add it from the media bin
 						</div>
 					) : (
 						mainAudioItems.map((item) => (
@@ -1599,9 +1498,8 @@ function Timeline({
 								? layer.name
 								: `Video Track ${index + 2}`
 						}
-						icon={<Layers className="w-3.5 h-3.5 text-cyan-400" />}
+						icon={<Layers className="w-3.5 h-3.5" />}
 						shortcutKey={`V${index + 2}`}
-						accentColorHex="#06b6d4"
 						onAddClick={() => onAddVideoLayer?.()}
 						isVisible={trackVisibility[rowId] !== false}
 						onToggleVisible={() => onToggleTrackVisibility?.(rowId)}
@@ -1653,7 +1551,6 @@ function Timeline({
 					label="Zoom"
 					icon={<ZoomIn className="w-3.5 h-3.5" />}
 					shortcutKey="Z"
-					accentColorHex={activeAccent.hex}
 					onAddClick={onAddZoom}
 					isVisible={trackVisibility[ZOOM_ROW_ID] !== false}
 					onToggleVisible={() => onToggleTrackVisibility?.(ZOOM_ROW_ID)}
@@ -1695,7 +1592,6 @@ function Timeline({
 					label="Trim"
 					icon={<Scissors className="w-3.5 h-3.5" />}
 					shortcutKey="T"
-					accentColorHex="#ef4444"
 					onAddClick={onAddTrim}
 					isVisible={trackVisibility[TRIM_ROW_ID] !== false}
 					onToggleVisible={() => onToggleTrackVisibility?.(TRIM_ROW_ID)}
@@ -1707,6 +1603,7 @@ function Timeline({
 						showTrimWaveform ? (
 							<BackgroundWaveform
 								peaks={peaks}
+								color={activeAccent.hex}
 								videoDurationMs={videoDurationMs}
 								topInset={3}
 								bottomInset={3}
@@ -1740,7 +1637,6 @@ function Timeline({
 					label="Subtitles"
 					icon={<Captions className="w-3.5 h-3.5" />}
 					shortcutKey="C"
-					accentColorHex="#d4f933"
 					onAddClick={onAddSubtitle}
 					isVisible={trackVisibility[SUBTITLE_ROW_ID] !== false}
 					onToggleVisible={() => onToggleTrackVisibility?.(SUBTITLE_ROW_ID)}
@@ -1775,7 +1671,6 @@ function Timeline({
 					label="Text"
 					icon={<MessageSquare className="w-3.5 h-3.5" />}
 					shortcutKey="A"
-					accentColorHex="#f59e0b"
 					onAddClick={onAddAnnotation}
 					isVisible={trackVisibility[ANNOTATION_ROW_ID] !== false}
 					onToggleVisible={() => onToggleTrackVisibility?.(ANNOTATION_ROW_ID)}
@@ -1822,7 +1717,6 @@ function Timeline({
 						</svg>
 					}
 					shortcutKey="B"
-					accentColorHex="#38bdf8"
 					onAddClick={onAddBlur}
 					isVisible={trackVisibility[BLUR_ROW_ID] !== false}
 					onToggleVisible={() => onToggleTrackVisibility?.(BLUR_ROW_ID)}
@@ -1857,7 +1751,6 @@ function Timeline({
 					label="Speed"
 					icon={<Gauge className="w-3.5 h-3.5" />}
 					shortcutKey="S"
-					accentColorHex="#a855f7"
 					onAddClick={onAddSpeed}
 					isVisible={trackVisibility[SPEED_ROW_ID] !== false}
 					onToggleVisible={() => onToggleTrackVisibility?.(SPEED_ROW_ID)}
@@ -2546,7 +2439,7 @@ export default function TimelineEditor({
 					label:
 						activeRanges.length === 1 && validSplitPoints.length === 0
 							? "Main Video"
-							: `Main Video (Part ${clipIndex})`,
+							: `Video ${clipIndex}`,
 					variant: "video-layer",
 					colorMark: clipColorMarks?.[id],
 				});
@@ -2559,7 +2452,7 @@ export default function TimelineEditor({
 						id,
 						rowId: MAIN_VIDEO_ROW_ID,
 						span: { start: segStart, end: split },
-						label: `Main Video (Part ${clipIndex})`,
+						label: `Video ${clipIndex}`,
 						variant: "video-layer",
 						colorMark: clipColorMarks?.[id],
 					});
@@ -2571,7 +2464,7 @@ export default function TimelineEditor({
 					id,
 					rowId: MAIN_VIDEO_ROW_ID,
 					span: { start: segStart, end: seg.end },
-					label: `Main Video (Part ${clipIndex})`,
+					label: `Video ${clipIndex}`,
 					variant: "video-layer",
 					colorMark: clipColorMarks?.[id],
 				});
@@ -2587,9 +2480,7 @@ export default function TimelineEditor({
 				id: `gap-${trim.id}`,
 				rowId: MAIN_VIDEO_ROW_ID,
 				span: { start: trim.startMs, end: trim.endMs },
-				label: isKept
-					? `⬛ Blank Screen (${durSec}s) — Deliberate Pause`
-					: `⚠️ Blank Screen (${durSec}s) — Editing Mistake`,
+				label: isKept ? `Pause · ${durSec}s` : `Gap · ${durSec}s`,
 				variant: "gap",
 				trimId: trim.id,
 			});
@@ -3491,18 +3382,10 @@ export default function TimelineEditor({
 	}
 
 	return (
-		<div
-			className={`studio-timeline flex-1 min-h-0 flex flex-col overflow-hidden ${isLight ? "bg-[#f8f9fa] border-t border-[#e4e4e7]" : "bg-[#09090b]"}`}
-		>
-			<div
-				className={`studio-timeline-command flex items-center justify-between gap-3 px-3 py-1.5 border-b ${isLight ? "bg-white/95 border-[#e4e4e7]" : "bg-[#0b0c10]/95 border-white/[0.08]"}`}
-			>
-				{/* Left Side: Filmora Action Suite & Effect Clusters */}
-				<div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:thin]">
-					{/* Wondershare Filmora Core Actions: Undo, Redo, Delete, Split */}
-					<div
-						className={`flex items-center gap-0.5 rounded-md border p-0.5 shadow-2xs ${isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-white/[0.04] border-white/[0.08]"}`}
-					>
+		<div className="studio-timeline flex-1 min-h-0 flex flex-col overflow-hidden">
+			<div className="studio-timeline-command">
+				<div className="timeline-tools flex items-center overflow-x-auto [scrollbar-width:thin]">
+					<div className="timeline-group">
 						<Button
 							onClick={onUndo}
 							disabled={!canUndo}
@@ -3595,12 +3478,8 @@ export default function TimelineEditor({
 						</div>
 					</div>
 
-					<div className={`h-5 w-[1px] ${isLight ? "bg-slate-200" : "bg-white/10"}`} />
-
 					{/* Zoom & Camera cluster */}
-					<div
-						className={`flex items-center gap-0.5 rounded-md border p-0.5 shadow-2xs ${isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-white/[0.03] border-white/[0.08]"}`}
-					>
+					<div className="timeline-group">
 						<Button
 							onClick={handleAddZoom}
 							variant="ghost"
@@ -3608,7 +3487,7 @@ export default function TimelineEditor({
 							className={`h-7 px-2.5 rounded-md transition-all text-xs font-bold gap-1.5 cursor-pointer active:scale-95 ${isLight ? "text-slate-700 hover:text-slate-950 hover:bg-white shadow-2xs" : "text-slate-200 hover:text-white hover:bg-white/10 shadow-2xs"}`}
 							title={t("buttons.addZoom")}
 						>
-							<ZoomIn className="w-3.5 h-3.5" style={{ color: activeAccent.hex }} />
+							<ZoomIn className="w-3.5 h-3.5" />
 							<span>Zoom</span>
 						</Button>
 						<Button
@@ -3628,7 +3507,7 @@ export default function TimelineEditor({
 							)}
 							title={autoZoomEnabled ? t("buttons.autoZoomOn") : t("buttons.autoZoomOff")}
 						>
-							<WandSparkles className="w-3.5 h-3.5" style={{ color: activeAccent.hex }} />
+							<WandSparkles className="w-3.5 h-3.5" />
 							<span>Auto</span>
 						</Button>
 						<Button
@@ -3646,7 +3525,7 @@ export default function TimelineEditor({
 							)}
 							title="Auto-generate AI zoom regions from click events and telemetry"
 						>
-							<Sparkles className="w-3.5 h-3.5" style={{ color: activeAccent.hex }} />
+							<Sparkles className="w-3.5 h-3.5" />
 							<span>AI Zoom</span>
 						</Button>
 						<Button
@@ -3666,17 +3545,13 @@ export default function TimelineEditor({
 							)}
 							title={autoFocusAll ? t("buttons.autoFocusAllOn") : t("buttons.autoFocusAllOff")}
 						>
-							<ScanEye className="w-3.5 h-3.5" style={{ color: activeAccent.hex }} />
+							<ScanEye className="w-3.5 h-3.5" />
 							<span>Focus</span>
 						</Button>
 					</div>
 
-					<div className={`h-5 w-[1px] ${isLight ? "bg-slate-200" : "bg-white/10"}`} />
-
 					{/* Timeline clip tools cluster */}
-					<div
-						className={`flex items-center gap-0.5 rounded-md border p-0.5 shadow-2xs ${isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-white/[0.03] border-white/[0.08]"}`}
-					>
+					<div className="timeline-group">
 						<Button
 							onClick={handleAddAnnotation}
 							variant="ghost"
@@ -3747,16 +3622,7 @@ export default function TimelineEditor({
 					</div>
 				</div>
 
-				{/* Center: Wondershare Filmora High-Precision Digital Timecode Display */}
-				<div
-					className={cn(
-						"hidden md:flex items-center gap-1.5 px-3 py-1 rounded-md font-mono text-xs font-bold tabular-nums tracking-wider border shadow-inner select-none shrink-0",
-						isLight
-							? "bg-slate-100 text-slate-800 border-slate-200"
-							: "bg-[#050608] text-cyan-400 border-white/[0.08] shadow-[inset_0_1px_3px_rgba(0,0,0,0.6)]",
-					)}
-					title="Current Playhead / Total Duration (HH:MM:SS:FF)"
-				>
+				<div className="timeline-clock" title="Current Playhead / Total Duration (HH:MM:SS:FF)">
 					<span>{formatTimecode(currentTimeMs)}</span>
 					<span className={isLight ? "text-slate-400" : "text-white/30"}>/</span>
 					<span className={isLight ? "text-slate-500" : "text-slate-400"}>
@@ -3764,8 +3630,7 @@ export default function TimelineEditor({
 					</span>
 				</div>
 
-				{/* Right Side: Aspect Ratio & Filmora Zoom Controls */}
-				<div className="flex items-center gap-2 shrink-0">
+				<div className="timeline-view flex items-center gap-2 shrink-0">
 					<DropdownMenu>
 						<DropdownMenuTrigger asChild>
 							<Button
@@ -3842,7 +3707,7 @@ export default function TimelineEditor({
 			</div>
 			<div
 				ref={timelineContainerRef}
-				className={`flex-1 min-h-0 overflow-auto custom-scrollbar relative ${isLight ? "bg-[#ffffff]" : "bg-[#09090b]"}`}
+				className="timeline-scroll flex-1 min-h-0 overflow-auto custom-scrollbar relative"
 				onClick={() => {
 					setSelectedKeyframeId(null);
 					handleSelectMainClip(null);

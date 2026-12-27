@@ -8,6 +8,7 @@ const WAVEFORM_GAMMA = 0.6;
 export interface BackgroundWaveformProps {
 	/** Pre-computed peaks: pairs of [min, max] per block (length = 2 * N). */
 	peaks: Float32Array | null;
+	color: string;
 	videoDurationMs: number;
 	/** Inset from canvas top so the waveform aligns with item content top. Defaults to 0. */
 	topInset?: number;
@@ -26,6 +27,7 @@ export interface BackgroundWaveformProps {
  */
 export default function BackgroundWaveform({
 	peaks,
+	color,
 	videoDurationMs,
 	topInset = 0,
 	bottomInset = 0,
@@ -120,7 +122,7 @@ export default function BackgroundWaveform({
 		}
 		ctx.lineTo(W, bottomY);
 		ctx.closePath();
-		ctx.fillStyle = "rgba(74, 222, 128, 0.55)";
+		ctx.fillStyle = color + "80";
 		ctx.fill();
 
 		// Crisp top-edge stroke.
@@ -129,10 +131,10 @@ export default function BackgroundWaveform({
 		for (let x = 1; x < W; x++) {
 			ctx.lineTo(x, colY[x]);
 		}
-		ctx.strokeStyle = "rgba(74, 222, 128, 0.85)";
+		ctx.strokeStyle = color + "dd";
 		ctx.lineWidth = 1;
 		ctx.stroke();
-	}, [peaks, normFactor, range, canvasSize, videoDurationMs, topInset, bottomInset]);
+	}, [color, peaks, normFactor, range, canvasSize, videoDurationMs, topInset, bottomInset]);
 
 	return <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none w-full h-full" />;
 }

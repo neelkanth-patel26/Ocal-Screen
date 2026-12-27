@@ -50,6 +50,13 @@
 	--win-primary: #127b3c;
 	--win-ink: white;
 }
+.studio-root {
+	--win-primary: var(--active-accent-color);
+	--win-ink: var(--accent-ink);
+	--win-accent: color-mix(in srgb, var(--win-primary) 72%, var(--win-text));
+	--win-tint: color-mix(in srgb, var(--win-primary) 13%, var(--win-surface));
+	--win-hero: color-mix(in srgb, var(--win-primary) 17%, var(--win-surface));
+}
 body {
 	font-family: "Plus Jakarta Sans", Geist, sans-serif;
 	-webkit-font-smoothing: antialiased;

@@ -1367,6 +1367,15 @@ export default function VideoEditor() {
 		video.currentTime = time;
 	}
 
+	const closeInspector = useCallback(() => {
+		setSelectedZoomId(null);
+		setSelectedSpeedId(null);
+		setSelectedTrimId(null);
+		setSelectedAnnotationId(null);
+		setSelectedBlurId(null);
+		setSelectedAudioId(null);
+	}, []);
+
 	const handleSelectZoom = useCallback((id: string | null) => {
 		setSelectedZoomId(id);
 		if (id) {
@@ -3208,6 +3217,12 @@ export default function VideoEditor() {
 
 	return (
 		<div
+			style={
+				{
+					"--active-accent-color": activeAccent.hex,
+					"--accent-ink": activeAccent.textHex,
+				} as CSSProperties
+			}
 			className={`studio-root flex flex-col h-screen overflow-hidden selection:bg-white/20 transition-colors duration-200 ${
 				isLight ? "bg-[#edf0f2] text-zinc-900" : "bg-[#0b0c10] text-zinc-200"
 			}`}
@@ -3429,13 +3444,7 @@ export default function VideoEditor() {
 						? "bg-white/85 border-black/[0.05] text-zinc-900 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)]"
 						: "bg-[#0e1017]/85 border-white/[0.06] text-zinc-100 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.5)]"
 				}`}
-				style={
-					{
-						WebkitAppRegion: "drag",
-						"--active-accent-color": activeAccent.hex,
-						"--accent-ink": activeAccent.textHex,
-					} as CSSProperties
-				}
+				style={{ WebkitAppRegion: "drag" } as CSSProperties}
 			>
 				{/* App and current project */}
 				<div
@@ -4104,6 +4113,7 @@ export default function VideoEditor() {
 													toast.info("Audio settings reset to default");
 												}}
 												selectedAudioId={selectedAudioId}
+												onCloseInspector={closeInspector}
 												initialPanelMode={inspectorPanelMode}
 												selectedZoomDepth={
 													selectedZoomId
@@ -4493,6 +4503,7 @@ export default function VideoEditor() {
 													toast.info("Audio settings reset to default");
 												}}
 												selectedAudioId={selectedAudioId}
+												onCloseInspector={closeInspector}
 												initialPanelMode={inspectorPanelMode}
 												selectedZoomDepth={
 													selectedZoomId
@@ -5095,6 +5106,7 @@ export default function VideoEditor() {
 						<div
 							role="dialog"
 							aria-modal="true"
+							data-crop-dialog=""
 							aria-label="Crop & Reframe Video"
 							className={cn(
 								"fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-[9999] rounded-3xl shadow-2xl border p-6 md:p-8 w-[92vw] max-w-5xl max-h-[92vh] overflow-auto animate-in zoom-in-95 duration-200",
@@ -5121,13 +5133,7 @@ export default function VideoEditor() {
 												isLight ? "text-slate-900" : "text-white",
 											)}
 										>
-											<span>Crop & Reframe Video</span>
-											<span
-												className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full"
-												style={{ backgroundColor: activeAccent.hex, color: activeAccent.textHex }}
-											>
-												Studio Pro
-											</span>
+											<span>Crop video</span>
 										</h3>
 										<p
 											className={cn("text-xs mt-0.5", isLight ? "text-slate-500" : "text-zinc-400")}
@@ -5158,7 +5164,7 @@ export default function VideoEditor() {
 										style={{ backgroundColor: activeAccent.hex, color: activeAccent.textHex }}
 										className="h-8 px-4 text-xs font-black rounded-full cursor-pointer shadow-md"
 									>
-										Apply & Done
+										Done
 									</Button>
 								</div>
 							</div>

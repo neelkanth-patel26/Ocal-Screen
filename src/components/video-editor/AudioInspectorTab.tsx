@@ -58,6 +58,7 @@ export function AudioInspectorTab({
 			>
 				<button
 					type="button"
+					aria-pressed={activeSubTab === "basic"}
 					onClick={() => setActiveSubTab("basic")}
 					style={
 						activeSubTab === "basic"
@@ -82,6 +83,7 @@ export function AudioInspectorTab({
 				</button>
 				<button
 					type="button"
+					aria-pressed={activeSubTab === "voice"}
 					onClick={() => setActiveSubTab("voice")}
 					style={
 						activeSubTab === "voice"
@@ -130,7 +132,7 @@ export function AudioInspectorTab({
 							>
 								Volume & Gain
 							</span>
-							<Diamond className="w-3 h-3 text-slate-400 hover:text-emerald-500 cursor-pointer" />
+							<Diamond className="w-3 h-3 text-slate-400 " />
 						</div>
 
 						{/* Auto Normalization Toggle */}
@@ -151,7 +153,7 @@ export function AudioInspectorTab({
 							<Switch
 								checked={state.autoNormalization}
 								onCheckedChange={(val) => update({ autoNormalization: val })}
-								accentColor="#10b981"
+								accentColor={activeAccent.hex}
 							/>
 						</div>
 
@@ -163,7 +165,7 @@ export function AudioInspectorTab({
 								<span className={cn("font-medium", isLight ? "text-slate-700" : "text-slate-300")}>
 									Volume Gain
 								</span>
-								<span className="font-mono font-bold text-emerald-600 text-[11px]">
+								<span className="font-mono font-bold text-[var(--win-accent)] text-[11px]">
 									{state.volumeDb > 0 ? `+${state.volumeDb.toFixed(1)}` : state.volumeDb.toFixed(1)}{" "}
 									dB
 								</span>
@@ -174,7 +176,7 @@ export function AudioInspectorTab({
 								max={12}
 								step={0.5}
 								onValueChange={([val]) => update({ volumeDb: val })}
-								accentColor="#10b981"
+								accentColor={activeAccent.hex}
 								className="w-full"
 							/>
 						</div>
@@ -231,7 +233,7 @@ export function AudioInspectorTab({
 								max={50}
 								step={1}
 								onValueChange={([val]) => update({ soundBalance: val })}
-								accentColor="#10b981"
+								accentColor={activeAccent.hex}
 								className="w-full"
 							/>
 						</div>
@@ -272,7 +274,7 @@ export function AudioInspectorTab({
 									max={5}
 									step={0.1}
 									onValueChange={([val]) => update({ fadeInSec: val })}
-									accentColor="#10b981"
+									accentColor={activeAccent.hex}
 								/>
 							</div>
 
@@ -293,7 +295,7 @@ export function AudioInspectorTab({
 									max={5}
 									step={0.1}
 									onValueChange={([val]) => update({ fadeOutSec: val })}
-									accentColor="#10b981"
+									accentColor={activeAccent.hex}
 								/>
 							</div>
 						</div>
@@ -306,7 +308,7 @@ export function AudioInspectorTab({
 								<span className={cn("font-medium", isLight ? "text-slate-700" : "text-slate-300")}>
 									Pitch Shift
 								</span>
-								<span className="font-mono text-[11px] text-emerald-600 font-bold">
+								<span className="font-mono text-[11px] text-[var(--win-accent)] font-bold">
 									{state.pitch > 0 ? `+${state.pitch}` : state.pitch} st
 								</span>
 							</div>
@@ -316,7 +318,7 @@ export function AudioInspectorTab({
 								max={12}
 								step={1}
 								onValueChange={([val]) => update({ pitch: val })}
-								accentColor="#10b981"
+								accentColor={activeAccent.hex}
 							/>
 						</div>
 
@@ -339,7 +341,7 @@ export function AudioInspectorTab({
 								<Switch
 									checked={state.audioDucking}
 									onCheckedChange={(val) => update({ audioDucking: val })}
-									accentColor="#10b981"
+									accentColor={activeAccent.hex}
 								/>
 							</div>
 							{state.audioDucking && (
@@ -349,7 +351,7 @@ export function AudioInspectorTab({
 									max={90}
 									step={5}
 									onValueChange={([val]) => update({ duckingAmount: val })}
-									accentColor="#10b981"
+									accentColor={activeAccent.hex}
 								/>
 							)}
 						</div>
@@ -402,7 +404,7 @@ export function AudioInspectorTab({
 					>
 						<div className="flex items-center justify-between">
 							<div className="flex items-center gap-2">
-								<div className="w-6 h-6 rounded-lg bg-pink-500/15 border border-pink-500/30 flex items-center justify-center text-pink-500">
+								<div className="w-6 h-6 rounded-lg bg-[var(--win-tint)] flex items-center justify-center text-[var(--win-accent)]">
 									<Sparkles className="w-3.5 h-3.5" />
 								</div>
 								<div>
@@ -413,9 +415,6 @@ export function AudioInspectorTab({
 										)}
 									>
 										AI Voice Enhancer
-										<span className="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-pink-500 text-white">
-											NEW
-										</span>
 									</div>
 									<div className="text-[10px] text-slate-400">
 										Noise reduction & studio mic simulation
@@ -425,7 +424,7 @@ export function AudioInspectorTab({
 							<Switch
 								checked={state.aiVoiceEnhance}
 								onCheckedChange={(val) => update({ aiVoiceEnhance: val })}
-								accentColor="#ec4899"
+								accentColor={activeAccent.hex}
 							/>
 						</div>
 
@@ -437,7 +436,7 @@ export function AudioInspectorTab({
 									>
 										Voice Clarity
 									</span>
-									<span className="font-mono text-[11px] text-pink-500 font-bold">
+									<span className="font-mono text-[11px] text-[var(--win-accent)] font-bold">
 										{state.voiceClarity}%
 									</span>
 								</div>
@@ -447,7 +446,7 @@ export function AudioInspectorTab({
 									max={100}
 									step={5}
 									onValueChange={([val]) => update({ voiceClarity: val })}
-									accentColor="#ec4899"
+									accentColor={activeAccent.hex}
 								/>
 							</div>
 						)}
@@ -489,7 +488,7 @@ export function AudioInspectorTab({
 										className={cn(
 											"desktop-property-section p-2.5 rounded-md border text-xs font-bold text-left transition-all cursor-pointer shadow-2xs",
 											isSelected
-												? "border-emerald-500 bg-emerald-500/10 text-emerald-600"
+												? "border-[var(--win-primary)] bg-[var(--win-tint)] text-[var(--win-accent)]"
 												: isLight
 													? "border-slate-200 bg-slate-50/70 text-slate-700 hover:bg-white hover:border-slate-300"
 													: "border-white/10 bg-white/[0.02] text-slate-300 hover:bg-white/5 hover:border-white/20",

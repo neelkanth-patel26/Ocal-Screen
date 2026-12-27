@@ -5,6 +5,7 @@ import { I18nProvider } from "./contexts/I18nContext";
 import "./index.css";
 import "./browser-ui.css";
 import "./studio-editor.css";
+import "./inspector.css";
 
 import { loadUserPreferences } from "./lib/userPreferences";
 

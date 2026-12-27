@@ -23,7 +23,7 @@ const POSITION_PRESETS = [
 	{ label: "Center", x: 37, y: 37 },
 ];
 
-const MASK_SHAPES: Array<{ id: VideoLayerMask; label: string; icon: any }> = [
+const MASK_SHAPES: Array<{ id: VideoLayerMask; label: string; icon: typeof Circle }> = [
 	{ id: "circle", label: "Circle", icon: Circle },
 	{ id: "rounded", label: "Rounded", icon: Square },
 	{ id: "rectangle", label: "Rect", icon: Square },
@@ -44,72 +44,25 @@ export function VideoLayersSettingsPanel({
 
 	return (
 		<div className="desktop-properties desktop-layers space-y-4 text-xs">
-			<div className="flex items-center justify-between">
-				<div className="flex items-center gap-2.5">
-					<div
-						className="w-8 h-8 rounded-md flex items-center justify-center shrink-0 border"
-						style={{
-							backgroundColor: `${activeAccent.hex}14`,
-							borderColor: `${activeAccent.hex}28`,
-						}}
-					>
-						<Layers className="w-4 h-4" style={{ color: activeAccent.hex }} />
-					</div>
-					<div>
-						<span
-							className={cn(
-								"font-extrabold text-xs tracking-tight",
-								isLight ? "text-slate-800" : "text-slate-100",
-							)}
-						>
-							Video Layers & Cam
-						</span>
-						<div className="text-[10px] text-zinc-400 font-medium">
-							Multi-track camera & overlays
-						</div>
-					</div>
-				</div>
-				<Button
-					onClick={onAddLayer}
-					size="sm"
-					className="h-7 text-[11px] gap-1.5 rounded-full font-bold cursor-pointer active:opacity-80 transition-all shadow-xs"
-					style={{ backgroundColor: activeAccent.hex, color: activeAccent.textHex }}
-				>
-					<Plus className="w-3.5 h-3.5" />
-					Add Layer
-				</Button>
+			<div className="layer-summary">
+				<span>
+					{videoLayers.length} {videoLayers.length === 1 ? "layer" : "layers"}
+				</span>
+				{videoLayers.length > 0 && (
+					<Button onClick={onAddLayer} size="sm" className="tool-primary">
+						<Plus size={15} /> Add layer
+					</Button>
+				)}
 			</div>
-
-			{/* Layers list */}
 			<div className="space-y-2">
-				<div className="flex items-center justify-between">
-					<span
-						className={cn(
-							"text-[10px] font-bold uppercase tracking-wider",
-							isLight ? "text-slate-500" : "text-slate-400",
-						)}
-					>
-						Active Layers ({videoLayers.length})
-					</span>
-				</div>
 				<div className="space-y-1.5">
 					{videoLayers.length === 0 ? (
-						<div
-							className={cn(
-								"desktop-property-section p-4 rounded-md border text-center space-y-2.5",
-								isLight ? "bg-slate-50 border-slate-200" : "bg-white/[0.02] border-white/[0.06]",
-							)}
-						>
-							<p className="text-slate-400 text-xs font-medium">No video or camera layers added</p>
-							<Button
-								type="button"
-								variant="outline"
-								size="sm"
-								onClick={onAddLayer}
-								className="rounded-md text-xs font-bold gap-1.5 cursor-pointer"
-							>
-								<Plus className="w-3.5 h-3.5" />
-								Add Camera / Layer
+						<div className="layers-empty">
+							<Layers size={28} />
+							<strong>Add a video overlay</strong>
+							<p>Place another video or camera recording over your main clip.</p>
+							<Button type="button" size="sm" onClick={onAddLayer} className="tool-primary">
+								<Plus size={15} /> Add layer
 							</Button>
 						</div>
 					) : (

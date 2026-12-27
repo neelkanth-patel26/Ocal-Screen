@@ -554,7 +554,7 @@ export function TextCenterTab({
 	);
 	const [searchQuery, setSearchQuery] = useState("");
 	const [previewSampleText, setPreviewSampleText] = useState("Sample Title");
-	const [viewMode, setViewMode] = useState<"grid" | "list">("list");
+	const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 	const [justInsertedId, setJustInsertedId] = useState<string | null>(null);
 
 	const filteredPresets = useMemo(() => {
@@ -694,7 +694,7 @@ export function TextCenterTab({
 					</div>
 				</div>
 
-				<div className="grid grid-cols-2 gap-2">
+				<div className="text-insert-grid">
 					<Button
 						type="button"
 						variant="outline"
@@ -1251,6 +1251,7 @@ export function TextCenterTab({
 						<button
 							key={tab.id}
 							type="button"
+							aria-pressed={isActive}
 							onClick={() => setActiveCategory(tab.id as "all" | "titles" | "subtitles" | "badges")}
 							className={cn(
 								"flex-1 py-1 px-2 rounded-lg text-[11px] font-bold transition-all text-center cursor-pointer",
@@ -1275,7 +1276,8 @@ export function TextCenterTab({
 						type="text"
 						value={searchQuery}
 						onChange={(e) => setSearchQuery(e.target.value)}
-						placeholder="Search titles, neon, subtitles, badges..."
+						placeholder="Search text styles"
+						aria-label="Search text styles"
 						className={cn(
 							"w-full pl-8 pr-3 py-1.5 text-xs rounded-md border transition-all outline-none",
 							isLight
@@ -1295,6 +1297,7 @@ export function TextCenterTab({
 					<button
 						type="button"
 						onClick={() => setViewMode("grid")}
+						aria-pressed={viewMode === "grid"}
 						title="Visual Grid View"
 						className={cn(
 							"p-1.5 rounded-lg transition-all cursor-pointer",
@@ -1310,6 +1313,7 @@ export function TextCenterTab({
 					<button
 						type="button"
 						onClick={() => setViewMode("list")}
+						aria-pressed={viewMode === "list"}
 						title="Detailed List View"
 						className={cn(
 							"p-1.5 rounded-lg transition-all cursor-pointer",
@@ -1334,21 +1338,9 @@ export function TextCenterTab({
 							isLight ? "text-slate-600" : "text-slate-400",
 						)}
 					>
-						Titles & Text Styles Gallery
+						Style gallery
 					</span>
-					<div className="flex items-center gap-2">
-						<AddCustomFontDialog
-							isLight={isLight}
-							trigger={
-								<button
-									type="button"
-									className="text-[10px] font-extrabold text-indigo-500 hover:text-indigo-400 flex items-center gap-1 cursor-pointer transition-colors"
-								>
-									<Plus className="w-3 h-3" />
-									Install Fonts
-								</button>
-							}
-						/>
+					<div>
 						<span
 							className="text-[10px] font-semibold font-mono"
 							style={{ color: activeAccent.hex }}
@@ -1369,7 +1361,7 @@ export function TextCenterTab({
 				>
 					<div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider shrink-0">
 						<Type className="w-3.5 h-3.5 text-indigo-500" />
-						<span>Preview Text:</span>
+						<span>Preview</span>
 					</div>
 					<input
 						type="text"
@@ -1377,7 +1369,7 @@ export function TextCenterTab({
 						onChange={(e) => setPreviewSampleText(e.target.value)}
 						placeholder="Type custom text to preview in all styles..."
 						className={cn(
-							"flex-1 h-7 px-2.5 text-xs rounded-lg border outline-none font-medium transition-all",
+							"min-w-0 flex-1 h-7 px-2.5 text-xs rounded-lg border outline-none font-medium transition-all",
 							isLight
 								? "bg-white border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 shadow-2xs"
 								: "bg-black/30 border-white/10 text-white placeholder:text-slate-500 focus:border-indigo-400",
@@ -1402,12 +1394,20 @@ export function TextCenterTab({
 					</div>
 				) : viewMode === "grid" ? (
 					/* 2-Column Visual Card Grid */
-					<div className="grid grid-cols-2 gap-2.5">
+					<div className="text-preset-grid">
 						{filteredPresets.map((preset) => {
 							const isJustInserted = justInsertedId === preset.id;
 							return (
 								<div
 									key={preset.id}
+									role="button"
+									tabIndex={0}
+									onKeyDown={(e) => {
+										if (e.key === "Enter" || e.key === " ") {
+											e.preventDefault();
+											handleInsertPreset(preset);
+										}
+									}}
 									onClick={() => handleInsertPreset(preset)}
 									style={
 										isJustInserted
@@ -1437,7 +1437,7 @@ export function TextCenterTab({
 
 										{/* Quick Hover Overlay with Insert Pill */}
 										<div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-2 backdrop-blur-[2px]">
-											<div className="px-3 py-1.5 rounded-full text-[11px] font-extrabold flex items-center gap-1 shadow-lg bg-indigo-600 text-white transform scale-90 group-hover:scale-100 transition-transform">
+											<div className="px-3 py-1.5 rounded-full text-[11px] font-extrabold flex items-center gap-1 shadow-lg bg-[var(--win-primary)] text-[var(--win-ink)] transform scale-90 group-hover:scale-100 transition-transform">
 												{isJustInserted ? (
 													<>
 														<Check className="w-3 h-3 stroke-[3]" />
