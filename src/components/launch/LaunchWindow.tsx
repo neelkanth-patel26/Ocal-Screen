@@ -205,6 +205,10 @@ export function LaunchWindow() {
 	const isLight = themeMode === "light";
 	const activeAccent = ACCENT_COLOR_MAP[accentColor] || ACCENT_COLOR_MAP.lime;
 
+	useEffect(() => {
+		document.documentElement.dataset.theme = themeMode;
+	}, [themeMode]);
+
 	const toggleTheme = () => {
 		const nextTheme = themeMode === "dark" ? "light" : "dark";
 		setThemeMode(nextTheme);
@@ -760,7 +764,7 @@ export function LaunchWindow() {
 			{systemLocaleSuggestion && (
 				<div
 					data-hud-interactive="true"
-					className={`fixed top-8 left-1/2 z-30 w-[calc(100vw-1rem)] max-w-[520px] -translate-x-1/2 rounded-2xl border border-white/15 bg-[#0e0f14]/95 p-4 shadow-2xl backdrop-blur-2xl text-white animate-in fade-in-0 zoom-in-95 duration-200 ${styles.electronNoDrag}`}
+					className={`fixed top-8 left-1/2 z-30 w-[calc(100vw-1rem)] max-w-[520px] -translate-x-1/2 rounded-2xl border border-white/15 bg-[var(--win-surface)] p-4 shadow-2xl backdrop-blur-2xl text-white animate-in fade-in-0 zoom-in-95 duration-200 ${styles.electronNoDrag}`}
 				>
 					<div className="text-[13px] font-semibold text-white">
 						{t("systemLanguagePrompt.title")}
@@ -810,10 +814,10 @@ export function LaunchWindow() {
 					{/* Mic selector */}
 					{showMicControls && (
 						<div
-							className={`flex h-9 items-center gap-2 overflow-hidden rounded-md border ${
+							className={`flex h-9 items-center gap-2 overflow-hidden rounded-full border ${
 								isLight
 									? "border-zinc-200/80 bg-white/95 text-zinc-900 backdrop-blur-xl"
-									: "border-white/12 bg-[#0e0f14]/95 text-white backdrop-blur-2xl"
+									: "border-white/12 bg-[var(--win-surface)] text-white backdrop-blur-2xl"
 							} px-3 py-1.5 transition-all duration-300 ${!micExpanded ? "opacity-75 grayscale-[0.3]" : "opacity-100"}`}
 							onMouseEnter={handleMicEnter}
 							onMouseLeave={handleMicLeave}
@@ -887,10 +891,10 @@ export function LaunchWindow() {
 					{/* Webcam selector */}
 					{showWebcamControls && (
 						<div
-							className={`flex h-9 items-center gap-2 overflow-hidden rounded-md border ${
+							className={`flex h-9 items-center gap-2 overflow-hidden rounded-full border ${
 								isLight
 									? "border-zinc-200/80 bg-white/95 text-zinc-900 backdrop-blur-xl"
-									: "border-white/12 bg-[#0e0f14]/95 text-white backdrop-blur-2xl"
+									: "border-white/12 bg-[var(--win-surface)] text-white backdrop-blur-2xl"
 							} px-3 py-1.5 transition-all duration-300 ${!webcamExpanded ? "opacity-75 grayscale-[0.3]" : "opacity-100"}`}
 							onMouseEnter={handleWebcamEnter}
 							onMouseLeave={handleWebcamLeave}
@@ -990,7 +994,7 @@ export function LaunchWindow() {
 				ref={setHudBarEl}
 				data-hud-interactive="true"
 				data-tray-layout={trayLayout}
-				className={`fixed bottom-5 left-1/2 flex rounded-lg transition-colors duration-150 select-none ${styles.noScrollbar} ${
+				className={`fixed bottom-5 left-1/2 flex transition-colors duration-150 select-none ${styles.noScrollbar} ${
 					isLight ? styles.hudBarLight : styles.hudBarDark
 				} ${
 					trayLayout === "vertical"
@@ -1026,7 +1030,7 @@ export function LaunchWindow() {
 								isLight ? "text-zinc-950" : "text-white",
 							)}
 						>
-							ocal screen
+							Ocal Screen
 						</span>
 					</div>
 				)}
@@ -1307,7 +1311,7 @@ export function LaunchWindow() {
 											hasSelectedSource
 												? isLight
 													? "bg-white"
-													: "bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)] animate-pulse"
+													: "bg-white"
 												: isLight
 													? "bg-zinc-500"
 													: "bg-zinc-400",

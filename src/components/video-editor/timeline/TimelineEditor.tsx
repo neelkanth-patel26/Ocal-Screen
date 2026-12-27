@@ -1543,8 +1543,8 @@ function Timeline({
 					onToggleMute={() => onToggleTrackMute?.(MAIN_AUDIO_ROW_ID)}
 				>
 					{mainAudioItems.length === 0 ? (
-						<div className="h-full flex items-center px-4 text-[11px] font-medium text-emerald-400/50 italic select-none">
-							+ Drop audio here or click "+ Add" on audio in Media Bin
+						<div className="h-full flex items-center px-4 text-[11px] font-medium text-[var(--win-muted)] select-none">
+							Drop audio here or add it from the media bin
 						</div>
 					) : (
 						mainAudioItems.map((item) => (
@@ -3498,7 +3498,7 @@ export default function TimelineEditor({
 				className={`studio-timeline-command flex items-center justify-between gap-3 px-3 py-1.5 border-b ${isLight ? "bg-white/95 border-[#e4e4e7]" : "bg-[#0b0c10]/95 border-white/[0.08]"}`}
 			>
 				{/* Left Side: Filmora Action Suite & Effect Clusters */}
-				<div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+				<div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:thin]">
 					{/* Wondershare Filmora Core Actions: Undo, Redo, Delete, Split */}
 					<div
 						className={`flex items-center gap-0.5 rounded-md border p-0.5 shadow-2xs ${isLight ? "bg-[#f4f4f5] border-[#e4e4e7]" : "bg-white/[0.04] border-white/[0.08]"}`}

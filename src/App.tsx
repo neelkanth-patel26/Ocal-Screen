@@ -69,7 +69,7 @@ export default function App() {
 					<ShortcutsProvider>
 						<Suspense
 							fallback={
-								<div className="flex flex-col items-center justify-center gap-3 h-screen bg-[#0c0c0c]">
+								<div className="flex flex-col items-center justify-center gap-3 h-screen studio-loading">
 									<OcalLoader size="lg" text={tEditor("loadingEditor")} />
 								</div>
 							}
@@ -91,7 +91,7 @@ export default function App() {
 	return (
 		<TooltipProvider>
 			{content}
-			<Toaster theme="dark" />
+			<Toaster theme="system" />
 		</TooltipProvider>
 	);
 }

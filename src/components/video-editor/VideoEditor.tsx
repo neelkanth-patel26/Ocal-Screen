@@ -3178,11 +3178,11 @@ export default function VideoEditor() {
 
 	if (loading) {
 		return (
-			<div className="flex flex-col items-center justify-center h-screen bg-[#0b0c10] gap-4">
+			<div className="flex flex-col items-center justify-center h-screen studio-loading gap-4">
 				{/* Animated spinner */}
 				<div className="relative w-12 h-12">
 					<div className="absolute inset-0 rounded-full border-2 border-white/10" />
-					<div className="absolute inset-0 rounded-full border-2 border-t-[#e8ff47] border-r-transparent border-b-transparent border-l-transparent animate-spin" />
+					<div className="absolute inset-0 rounded-full border-2 border-t-[var(--win-accent)] border-r-transparent border-b-transparent border-l-transparent animate-spin" />
 				</div>
 				<p className="text-sm font-medium text-slate-300">{t("loadingVideo")}</p>
 				<p className="text-xs text-slate-500">Setting up your workspace…</p>
@@ -3208,7 +3208,7 @@ export default function VideoEditor() {
 
 	return (
 		<div
-			className={`flex flex-col h-screen overflow-hidden selection:bg-white/20 transition-colors duration-200 ${
+			className={`studio-root flex flex-col h-screen overflow-hidden selection:bg-white/20 transition-colors duration-200 ${
 				isLight ? "bg-[#edf0f2] text-zinc-900" : "bg-[#0b0c10] text-zinc-200"
 			}`}
 		>
@@ -3423,39 +3423,33 @@ export default function VideoEditor() {
 			</Dialog>
 
 			<div
+				data-editing={Boolean(videoPath)}
 				className={`win-command-bar h-15 pt-2.5 pb-1.5 flex-shrink-0 border-b flex items-center justify-between px-4.5 z-50 backdrop-blur-2xl transition-colors duration-200 select-none ${
 					isLight
 						? "bg-white/85 border-black/[0.05] text-zinc-900 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.03)]"
 						: "bg-[#0e1017]/85 border-white/[0.06] text-zinc-100 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.5)]"
 				}`}
-				style={{ WebkitAppRegion: "drag" } as CSSProperties}
+				style={
+					{
+						WebkitAppRegion: "drag",
+						"--active-accent-color": activeAccent.hex,
+						"--accent-ink": activeAccent.textHex,
+					} as CSSProperties
+				}
 			>
-				{/* Brand Lockup (Left) */}
+				{/* App and current project */}
 				<div
 					className={`flex items-center gap-3 ${isMac ? "ml-16" : "ml-3.5"}`}
 					style={{ WebkitAppRegion: "no-drag" } as CSSProperties}
 				>
-					<div className="flex items-center gap-2.5">
+					<div className="app-brand flex items-center gap-2.5">
+						<Video size={18} />
 						<span
 							className={`text-[13px] font-bold tracking-tight ${
 								isLight ? "text-zinc-950" : "text-white"
 							}`}
 						>
-							ocal screen
-						</span>
-						<span
-							className={cn(
-								"flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase border shadow-2xs",
-								isLight
-									? "bg-zinc-100/80 border-black/[0.06] text-zinc-700"
-									: "bg-white/[0.06] border-white/10 text-zinc-300",
-							)}
-						>
-							<span
-								className="w-1.5 h-1.5 rounded-full animate-pulse shadow-sm"
-								style={{ backgroundColor: activeAccent.hex }}
-							/>
-							<span>Studio</span>
+							Ocal Screen
 						</span>
 					</div>
 
@@ -3480,7 +3474,7 @@ export default function VideoEditor() {
 					)}
 				</div>
 
-				{/* Actions & Controls (Right) - Unified Segmented Glass Docks */}
+				{/* Project commands and preferences */}
 				<div
 					className={`flex items-center gap-2.5 ${isWin ? "mr-36" : ""}`}
 					style={{ WebkitAppRegion: "no-drag" } as CSSProperties}
@@ -3875,7 +3869,7 @@ export default function VideoEditor() {
 							<span className="text-[11px] font-bold truncate max-w-[70px]">{userName}</span>
 						</div>
 
-						{/* Filmora Primary Export Button */}
+						{/* Export */}
 						{videoPath && (
 							<button
 								id="tour-export-button"

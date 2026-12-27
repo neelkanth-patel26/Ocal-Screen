@@ -3,9 +3,12 @@ import ReactDOM from "react-dom/client";
 import App from "./App.tsx";
 import { I18nProvider } from "./contexts/I18nContext";
 import "./index.css";
-import "./windows-ui.css";
+import "./browser-ui.css";
 import "./studio-editor.css";
 
+import { loadUserPreferences } from "./lib/userPreferences";
+
+document.documentElement.dataset.theme = loadUserPreferences().theme;
 const windowType = new URLSearchParams(window.location.search).get("windowType") || "";
 if (
 	windowType === "hud-overlay" ||

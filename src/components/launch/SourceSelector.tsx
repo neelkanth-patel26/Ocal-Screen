@@ -124,7 +124,8 @@ export function SourceSelector() {
 	if (loading) {
 		return (
 			<div
-				className={`h-full flex items-center justify-center ${isLight ? styles.glassContainerLight : styles.glassContainer}`}
+				className={`h-full flex items-center justify-center ${styles.picker}`}
+				data-theme={themeMode}
 				style={{ minHeight: "100vh" }}
 			>
 				<OcalLoader text={t("sourceSelector.loading")} />
@@ -135,7 +136,8 @@ export function SourceSelector() {
 	if (hasNoSources) {
 		return (
 			<div
-				className={`h-full flex items-center justify-center p-6 ${isLight ? styles.glassContainerLight : styles.glassContainer}`}
+				className={`h-full flex items-center justify-center p-6 ${styles.picker}`}
+				data-theme={themeMode}
 				style={{ minHeight: "100vh" }}
 			>
 				<div className="max-w-[340px] text-center flex flex-col items-center">
@@ -157,7 +159,7 @@ export function SourceSelector() {
 					<Button
 						onClick={() => void fetchSources()}
 						style={{ backgroundColor: activeAccent.hex, color: activeAccent.textHex }}
-						className="mt-4 h-8 rounded-md px-5 text-[11px] font-extrabold transition-all duration-150 hover:opacity-90 active:opacity-80 cursor-pointer shadow-md"
+						className="mt-4 h-8 rounded-full px-5 text-[11px] font-extrabold transition-all duration-150 hover:opacity-90 active:opacity-80 cursor-pointer shadow-md"
 					>
 						{tc("actions.reload")}
 					</Button>
@@ -317,6 +319,7 @@ export function SourceSelector() {
 	return (
 		<div
 			data-theme={themeMode}
+			style={{ "--picker-accent": activeAccent.hex } as React.CSSProperties}
 			className={`${styles.picker} h-screen flex flex-col justify-between transition-colors duration-200 ${
 				isLight ? "bg-[#f8f9fa] text-zinc-900" : "bg-[#0b0c10] text-zinc-100"
 			}`}
@@ -334,7 +337,7 @@ export function SourceSelector() {
 				<Tabs
 					value={activeTab}
 					onValueChange={(val) => setActiveTab(val as "screens" | "windows")}
-					className="flex-1 flex flex-col"
+					className="flex-1 min-h-0 flex flex-col"
 				>
 					{/* Header Controls: Segmented Tabs + Layout Switcher */}
 					<div className="flex items-center justify-between gap-3 mb-3">
@@ -345,28 +348,12 @@ export function SourceSelector() {
 						>
 							<TabsTrigger
 								value="screens"
-								style={
-									activeTab === "screens"
-										? {
-												backgroundColor: isLight ? "#ffffff" : "#383838",
-												color: isLight ? "#1a1a1a" : "#ffffff",
-											}
-										: undefined
-								}
 								className="rounded-md py-1 text-xs font-bold transition-all duration-150 text-zinc-400 data-[state=active]:text-black"
 							>
 								{t("sourceSelector.screens", { count: String(screenSources.length) })}
 							</TabsTrigger>
 							<TabsTrigger
 								value="windows"
-								style={
-									activeTab === "windows"
-										? {
-												backgroundColor: isLight ? "#ffffff" : "#383838",
-												color: isLight ? "#1a1a1a" : "#ffffff",
-											}
-										: undefined
-								}
 								className="rounded-md py-1 text-xs font-bold transition-all duration-150 text-zinc-400 data-[state=active]:text-black"
 							>
 								{t("sourceSelector.windows", { count: String(windowSources.length) })}
@@ -453,7 +440,7 @@ export function SourceSelector() {
 					<div className="flex-1 min-h-0">
 						<TabsContent value="screens" className="h-full mt-0">
 							{filteredScreenSources.length === 0 ? (
-								<div className="h-[235px] flex flex-col items-center justify-center text-center p-4">
+								<div className="h-full flex flex-col items-center justify-center text-center p-4">
 									<p className={`text-xs ${isLight ? "text-zinc-500" : "text-zinc-400"}`}>
 										No screens found matching &quot;{searchQuery}&quot;
 									</p>
@@ -464,7 +451,7 @@ export function SourceSelector() {
 										layoutMode === "grid"
 											? "grid grid-cols-2 gap-3 auto-rows-min"
 											: "flex flex-col gap-2"
-									} h-[235px] overflow-y-auto pr-1.5 pt-0.5 ${
+									} h-full overflow-y-auto pr-1.5 pt-0.5 ${
 										isLight ? styles.sourceGridScrollLight : styles.sourceGridScroll
 									}`}
 								>
@@ -475,7 +462,7 @@ export function SourceSelector() {
 
 						<TabsContent value="windows" className="h-full mt-0">
 							{filteredWindowSources.length === 0 ? (
-								<div className="h-[235px] flex flex-col items-center justify-center text-center p-4">
+								<div className="h-full flex flex-col items-center justify-center text-center p-4">
 									<p className={`text-xs ${isLight ? "text-zinc-500" : "text-zinc-400"}`}>
 										No windows found matching &quot;{searchQuery}&quot;
 									</p>
@@ -486,7 +473,7 @@ export function SourceSelector() {
 										layoutMode === "grid"
 											? "grid grid-cols-2 gap-3 auto-rows-min"
 											: "flex flex-col gap-2"
-									} h-[235px] overflow-y-auto pr-1.5 pt-0.5 ${
+									} h-full overflow-y-auto pr-1.5 pt-0.5 ${
 										isLight ? styles.sourceGridScrollLight : styles.sourceGridScroll
 									}`}
 								>

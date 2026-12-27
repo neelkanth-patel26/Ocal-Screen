@@ -47,7 +47,7 @@ export const ACCENT_COLOR_MAP: Record<
 	indigo: { label: "Deep Indigo", hex: "#6366f1", textHex: "#ffffff" },
 	blue: { label: "Sky Blue", hex: "#0ea5e9", textHex: "#ffffff" },
 	teal: { label: "Mint Teal", hex: "#14b8a6", textHex: "#000000" },
-	green: { label: "Emerald Green", hex: "#22c55e", textHex: "#ffffff" },
+	green: { label: "Emerald Green", hex: "#22c55e", textHex: "#102515" },
 };
 
 export interface UserPreferences {
@@ -84,7 +84,7 @@ export const DEFAULT_PREFS: UserPreferences = {
 	projectFolder: null,
 	trayLayout: "horizontal",
 	theme: "dark",
-	accentColor: "blue",
+	accentColor: "green",
 	userName: "Ocal User",
 	lastSeenTutorialVersion: null,
 };

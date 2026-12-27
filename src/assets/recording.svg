@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 232">
+<defs>
+ <linearGradient id="sky" x2=".25" y2="1"><stop stop-color="#94d5fa"/><stop offset=".57" stop-color="#ffdf99"/><stop offset="1" stop-color="#ff996f"/></linearGradient>
+ <linearGradient id="hill" x2="1" y2=".2"><stop stop-color="#1bba78"/><stop offset="1" stop-color="#b2e944"/></linearGradient>
+ <clipPath id="frame"><rect x="56" y="25" width="268" height="167" rx="15"/></clipPath>
+</defs>
+<g transform="rotate(-5 190 112)">
+ <rect x="46" y="15" width="288" height="187" rx="24" fill="#101821" opacity=".15" transform="translate(1 9)"/>
+ <rect x="46" y="15" width="288" height="187" rx="24" fill="#fff"/>
+ <g clip-path="url(#frame)">
+ <path fill="url(#sky)" d="M56 25h268v167H56z"/>
+ <circle cx="229" cy="98" r="32" fill="#fff9cd"/>
+ <path fill="#fd9562" d="M53 145Q107 66 184 114T334 71v125H53"/>
+ <path fill="url(#hill)" d="M49 105C146 92 173 189 335 110v90H49"/>
+ <path fill="#107558" d="M50 187Q108 171 175 149T334 154v48H50"/>
+ <path fill="#0a4643" d="M50 142Q131 149 155 174T336 150v50H50"/>
+ <g fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><path d="M76 62V44h19m190 0h19v18M76 155v18h19m190 0h19v-18"/></g>
+ </g>
+</g>
+<rect x="267" y="29" width="94" height="38" rx="19" fill="#192027"/>
+<circle cx="288" cy="48" r="7" fill="#ff555f"/>
+<text x="303" y="54" fill="white" font-family="sans-serif" font-size="16" font-weight="bold" letter-spacing="1">REC</text>
+<rect x="15" y="148" width="133" height="56" rx="28" fill="#192027"/>
+<path d="M38 173v6m8-12v18m8-24v30m8-21v12m8-14v16m8-24v32m8-26v20m8-14v8m8-14v20m8-24v28m8-20v12m8-9v6" stroke="#d4fc2b" stroke-width="4" stroke-linecap="round"/>
+<path d="m263 139 16 58 12-17 20 25 11-9-21-24 21-7z" fill="#17191f" stroke="#fff" stroke-linejoin="round" stroke-width="5"/>
+</svg>

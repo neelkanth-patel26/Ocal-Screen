@@ -205,7 +205,7 @@ export function MediaCenterTab({
 			</button>
 			<div className="desktop-list-tools">
 				<label>
-					Show{" "}
+					<span>Show</span>
 					<select
 						aria-label="Media type"
 						value={activeSubFilter}

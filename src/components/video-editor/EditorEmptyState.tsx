@@ -1,10 +1,4 @@
 import {
-	Button as FluentButton,
-	FluentProvider,
-	webDarkTheme,
-	webLightTheme,
-} from "@fluentui/react-components";
-import {
 	AlertCircle,
 	ArrowRight,
 	ChevronLeft,
@@ -17,6 +11,7 @@ import {
 	X,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import recordingArt from "@/assets/recording.svg";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useScopedT } from "@/contexts/I18nContext";
 import { CHANGELOG_DATA } from "@/data/changelog";
@@ -288,112 +283,104 @@ export function EditorEmptyState({
 				</DialogContent>
 			</Dialog>
 
-			<FluentProvider theme={isLight ? webLightTheme : webDarkTheme} className="win-home">
-				<nav className="win-navigation" aria-label="Start navigation">
-					<div className="win-nav-heading">Workspace</div>
-					<FluentButton
-						appearance="subtle"
-						icon={<Home size={18} />}
-						className="win-nav-selected"
-						aria-current="page"
-						onClick={() => setWhatsNewOpen(false)}
-					>
+			<div
+				className="win-home"
+				style={
+					accentColor === "green"
+						? undefined
+						: ({
+								"--win-primary": activeAccent.hex,
+								"--win-ink": activeAccent.textHex,
+							} as React.CSSProperties)
+				}
+			>
+				<nav className="win-navigation" aria-label="Workspace">
+					<button type="button" aria-current="page" onClick={() => setWhatsNewOpen(false)}>
+						<Home size={18} />
 						Home
-					</FluentButton>
+					</button>
 					{onStartRecording && (
-						<FluentButton appearance="subtle" icon={<Video size={18} />} onClick={onStartRecording}>
+						<button type="button" onClick={onStartRecording}>
+							<Video size={18} />
 							New recording
-						</FluentButton>
+						</button>
 					)}
-					<FluentButton
-						appearance="subtle"
-						icon={<FolderOpen size={18} />}
-						onClick={handleLoadProject}
-					>
-						{te("emptyState.loadProjectButton")}
-					</FluentButton>
-					<FluentButton appearance="subtle" icon={<Upload size={18} />} onClick={handleImportVideo}>
+					<button type="button" onClick={handleImportVideo}>
+						<Upload size={18} />
 						Import video
-					</FluentButton>
-					<div className="win-nav-bottom">
-						<FluentButton
-							appearance="subtle"
-							icon={<Sparkles size={18} />}
-							onClick={() => setWhatsNewOpen(true)}
-						>
-							What's new
-						</FluentButton>
-						<span>Ocal Screen · {CHANGELOG_DATA[0].version}</span>
-					</div>
+					</button>
+					<button type="button" onClick={handleLoadProject}>
+						<FolderOpen size={18} />
+						{te("emptyState.loadProjectButton")}
+					</button>
+					<button
+						type="button"
+						className="win-news"
+						aria-expanded={whatsNewOpen}
+						onClick={() => setWhatsNewOpen(!whatsNewOpen)}
+					>
+						<Sparkles size={18} />
+						What's new
+					</button>
+					<small>Ocal Screen · {CHANGELOG_DATA[0].version}</small>
 				</nav>
 				<main className="win-home-content">
-					<header className="win-home-heading">
-						<h1>Home</h1>
-						<p>Welcome back{userName ? `, ${userName}` : ""}. Ready when you are.</p>
-					</header>
-					<section className="win-start-panel" aria-labelledby="start-title">
-						<div className="win-app-icon">
-							<Video size={32} strokeWidth={1.5} />
+					<div className="home-layout">
+						<h1>
+							{userName && userName !== "Ocal User"
+								? `Welcome back, ${userName}`
+								: "Welcome to Ocal Screen"}
+						</h1>
+						<section className="win-start-panel" aria-labelledby="start-title">
+							<div>
+								<h2 id="start-title">Record your screen</h2>
+								<p>Capture a display or a single window with your camera and audio.</p>
+								{onStartRecording && (
+									<button type="button" onClick={onStartRecording}>
+										<Video size={18} /> New recording
+									</button>
+								)}
+							</div>
+							<img alt="" src={recordingArt} />
+						</section>
+						<div className="win-action-list">
+							<button type="button" className="win-action-row" onClick={handleImportVideo}>
+								<span className="win-action-icon">
+									<Film size={24} strokeWidth={1.5} />
+								</span>
+								<span>
+									<strong>Open a video</strong>
+									<small>Import a video to edit</small>
+								</span>
+								<kbd>Ctrl + O</kbd>
+								<ArrowRight size={16} />
+							</button>
+							<button type="button" className="win-action-row" onClick={handleLoadProject}>
+								<span className="win-action-icon">
+									<FolderOpen size={24} strokeWidth={1.5} />
+								</span>
+								<span>
+									<strong>Open a project</strong>
+									<small>Resume a saved edit</small>
+								</span>
+								<ArrowRight size={16} />
+							</button>
 						</div>
-						<div>
-							<h2 id="start-title">Create something worth sharing</h2>
-							<p>Record your screen or open a video to start editing.</p>
+						<div className="win-drop-area">
+							<Upload size={22} strokeWidth={1.5} />
+							<span>Drop a video or project anywhere in this window</span>
+							<small>MP4, MOV, WebM, MKV, AVI, M4V, WMV</small>
 						</div>
-						{onStartRecording && (
-							<FluentButton
-								appearance="primary"
-								size="large"
-								icon={<Video size={18} />}
-								onClick={onStartRecording}
-							>
-								New recording
-							</FluentButton>
-						)}
-					</section>
-					<h2 className="win-section-heading">Get started</h2>
-					<div className="win-action-list">
-						<button type="button" className="win-action-row" onClick={handleImportVideo}>
-							<span className="win-action-icon">
-								<Film size={24} strokeWidth={1.5} />
-							</span>
-							<span>
-								<strong>Open a video</strong>
-								<small>Import a recording to trim, style, and export</small>
-							</span>
-							<kbd>Ctrl + O</kbd>
-							<ArrowRight size={16} />
-						</button>
-						<button type="button" className="win-action-row" onClick={handleLoadProject}>
-							<span className="win-action-icon">
-								<FolderOpen size={24} strokeWidth={1.5} />
-							</span>
-							<span>
-								<strong>Open a project</strong>
-								<small>Continue editing an .ocalscreen or .openscreen project</small>
-							</span>
-							<ArrowRight size={16} />
-						</button>
 					</div>
-					<div className="win-drop-area">
-						<Upload size={22} strokeWidth={1.5} />
-						<span>Drop a video or project anywhere in this window</span>
-						<small>MP4, MOV, WebM, MKV, AVI, M4V, WMV</small>
-					</div>
-					<footer className="win-home-footer">
-						<span>
-							<span className="win-status-dot" /> Ready to create
-						</span>
-						<span>Files stay on your device</span>
-					</footer>
 				</main>
-			</FluentProvider>
+			</div>
 
 			{/* Slide-In "What's New" Panel — Right Side, No Overlay */}
 			<div
 				hidden={!whatsNewOpen}
 				style={{ display: whatsNewOpen ? undefined : "none" }}
 				className={cn(
-					"absolute top-0 right-0 bottom-0 z-30 flex flex-col transition-transform duration-300 ease-out",
+					"news-panel absolute top-0 right-0 bottom-0 z-30 flex flex-col transition-transform duration-300 ease-out",
 					"w-[380px] max-w-[90vw]",
 					isLight
 						? "bg-white border-l border-zinc-200 shadow-[-8px_0_30px_rgba(0,0,0,0.06)]"

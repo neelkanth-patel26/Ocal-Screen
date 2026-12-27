@@ -18,81 +18,12 @@
 	height: 0;
 }
 
-/* Tactile Squircle Bar Styles (Floating Ambient Dock) - 100% SOLID OPAQUE */
-.hudBarDark {
-	background: #0e1017;
-	border: 1px solid #232736;
-	box-shadow:
-		0 20px 50px -10px rgba(0, 0, 0, 0.85),
-		0 0 0 1px rgba(255, 255, 255, 0.04),
-		inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-.hudBarLight {
-	background: #ffffff;
-	border: 1px solid #e2e5eb;
-	box-shadow:
-		0 16px 40px -10px rgba(0, 0, 0, 0.12),
-		0 2px 8px -2px rgba(0, 0, 0, 0.03),
-		inset 0 1px 0 rgba(255, 255, 255, 1);
-}
-
-/* Elevated Sub-Capsule for Hardware Media Controls - 100% SOLID OPAQUE */
-.mediaCapsuleDark {
-	background: #181b26;
-	border: 1px solid #282d3e;
-	border-radius: 4px;
-}
-
-.mediaCapsuleLight {
-	background: #f1f3f6;
-	border: 1px solid #dce0e6;
-	border-radius: 4px;
-}
-
-/* Source Selector Pill - 100% SOLID OPAQUE */
-.sourcePillDark {
-	background: #181b26;
-	border: 1px solid #282d3e;
-	border-radius: 4px;
-	transition: all 180ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.sourcePillDark:hover {
-	background: #202433;
-	border-color: #383e54;
-}
-
-.sourcePillLight {
-	background: #f1f3f6;
-	border: 1px solid #dce0e6;
-	border-radius: 4px;
-	transition: all 180ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.sourcePillLight:hover {
-	background: #e4e7ea;
-	border-color: #cfd4dd;
-}
-
-/* Record Button Pulsing Glow */
-@keyframes rec-glow-pulse {
-	0%, 100% {
-		box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4), inset 0 0 8px rgba(239, 68, 68, 0.2);
-	}
-	50% {
-		box-shadow: 0 0 18px 2px rgba(239, 68, 68, 0.45), inset 0 0 12px rgba(239, 68, 68, 0.35);
-	}
-}
-
-.recGlowActive {
-	animation: rec-glow-pulse 2s infinite ease-in-out;
-}
-
 /* Drag Grip Texture */
 .dragGrip {
 	cursor: grab;
-	transition: opacity 150ms ease, transform 150ms ease;
+	transition:
+		opacity 150ms ease,
+		transform 150ms ease;
 	opacity: 0.45;
 }
 
@@ -131,7 +62,7 @@
 }
 
 .languageMenuScroll::-webkit-scrollbar-thumb:hover {
-	background: #e8ff47;
+	background: var(--win-accent);
 }
 
 .languageMenuContainer {
@@ -139,205 +70,98 @@
 	z-index: 20;
 }
 
-.languageMenuPanel {
-	position: fixed;
-	width: 12.5rem;
-	padding: 0.4rem;
-	border-radius: 1rem;
-	border: 1px solid #282d3e;
-	background: #12141d;
-	box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-	pointer-events: auto;
-	box-sizing: border-box;
+.hudBarDark,
+.hudBarLight {
+	background: var(--win-surface);
+	color: var(--win-text);
+	border: 1px solid var(--win-border);
+	border-radius: 26px;
+	box-shadow: 0 5px 16px #0002;
 }
-
-.languageMenuItem {
-	width: 100%;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: 0.45rem 0.65rem;
-	border-radius: 0.6rem;
-	font-size: 11.5px;
-	font-weight: 500;
-	color: #d4d4d8;
+.hudBarDark button,
+.hudBarLight button {
+	border-radius: 100px;
+	box-shadow: none;
+	transition:
+		background 0.15s,
+		color 0.15s;
+}
+.mediaCapsuleDark,
+.mediaCapsuleLight {
 	background: transparent;
-	border: 0;
-	cursor: pointer;
-	transition: all 120ms cubic-bezier(0.4, 0, 0.2, 1);
+	padding: 0;
 }
-
-.languageMenuItem:hover,
-.languageMenuItem:focus-visible {
-	background: rgba(255, 255, 255, 0.08);
-	color: #ffffff;
-	outline: none;
+.sourcePillDark,
+.sourcePillLight,
+.languagePillDark,
+.languagePillLight {
+	background: var(--win-raised);
+	color: var(--win-text);
+	border: 1px solid var(--win-border);
 }
-
-.languageMenuItemActive {
-	background: rgba(232, 255, 71, 0.15) !important;
-	color: #e8ff47 !important;
-	font-weight: 600;
+.hudBarDark button:hover,
+.hudBarLight button:hover {
+	background: var(--win-hover);
 }
-
+.languageMenuPanel,
 .languageMenuPanelLight {
 	position: fixed;
 	width: 12.5rem;
-	padding: 0.4rem;
-	border-radius: 1rem;
-	border: 1px solid #dce0e6;
-	background: #ffffff;
-	box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+	padding: 6px;
+	border-radius: 18px;
+	background: var(--win-surface);
+	border: 1px solid var(--win-border);
+	box-shadow: 0 8px 24px #0002;
 	pointer-events: auto;
-	box-sizing: border-box;
 }
-
+.languageMenuItem,
 .languageMenuItemLight {
 	width: 100%;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 0.45rem 0.65rem;
-	border-radius: 0.6rem;
-	font-size: 11.5px;
-	font-weight: 500;
-	color: #27272a;
-	background: transparent;
-	border: 0;
-	cursor: pointer;
-	transition: all 120ms cubic-bezier(0.4, 0, 0.2, 1);
+	padding: 8px 12px;
+	color: var(--win-text);
+	font-size: 12px;
 }
-
-.languageMenuItemLight:hover,
-.languageMenuItemLight:focus-visible {
-	background: #f4f4f5;
-	color: #09090b;
-	outline: none;
-}
-
+.languageMenuItemActive,
 .languageMenuItemActiveLight {
-	background: rgba(232, 255, 71, 0.4) !important;
-	color: #000000 !important;
-	font-weight: 700;
+	color: var(--win-accent);
+	background: var(--win-hover);
 }
-
-/* Language Selector Pill - 100% SOLID OPAQUE */
-.languagePillDark {
-	background: #181b26;
-	border: 1px solid #282d3e;
-	border-radius: 4px;
-	color: #d4d4d8;
-	transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.languagePillDark:hover {
-	background: #202433;
-	border-color: #383e54;
-	color: #ffffff;
-}
-
-.languagePillLight {
-	background: #f1f3f6;
-	border: 1px solid #dce0e6;
-	border-radius: 4px;
-	color: #27272a;
-	transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.languagePillLight:hover {
-	background: #e4e7ea;
-	border-color: #cfd4dd;
-	color: #09090b;
-}
-
-/* Window Control Buttons - 100% SOLID OPAQUE */
+.windowControlBtnLight,
 .windowControlBtnDark {
-	color: #a1a1aa;
-	border-radius: 4px;
-	transition: all 150ms ease;
+	color: var(--win-muted);
 }
-
-.windowControlBtnDark:hover {
-	color: #ffffff;
-	background: #202433;
-}
-
-.windowControlBtnLight {
-	color: #71717a;
-	border-radius: 4px;
-	transition: all 150ms ease;
-}
-
-.windowControlBtnLight:hover {
-	color: #09090b;
-	background: #e4e7ea;
-}
-
+.windowControlCloseLight:hover,
 .windowControlCloseDark:hover {
-	color: #f87171 !important;
-	background: #2e151b !important;
+	color: white !important;
+	background: #cf3434 !important;
 }
-
-.windowControlCloseLight:hover {
-	color: #dc2626 !important;
-	background: #fee2e2 !important;
-}
-
-/* Solid Dividers */
-.dividerDark {
-	background: #232736;
-}
-
+.dividerDark,
 .dividerLight {
-	background: #e2e5eb;
+	background: var(--win-border);
 }
-
-/* Fluent recording toolbar surfaces */
-.hudBarDark { background: #202020; border-color: #454545; border-radius: 8px; box-shadow: 0 8px 24px #0004; }
-.hudBarLight { background: #f3f3f3; border-color: #d1d1d1; border-radius: 8px; box-shadow: 0 8px 24px #0002; }
-.mediaCapsuleDark, .sourcePillDark { background: #2d2d2d; border-color: #454545; }
-.mediaCapsuleLight, .sourcePillLight { background: #fff; border-color: #dedede; }
-/* Fluent command-bar controls, shared by horizontal and vertical layouts. */
-.hudBarDark, .hudBarLight {
-  border-radius: 8px;
-  font-family: "Segoe UI Variable Text", "Segoe UI", sans-serif;
+.recGlowActive {
+	background: #db3041;
 }
-.hudBarDark { --toolbar-hover: #ffffff12; --toolbar-focus: #60cdff; }
-.hudBarLight { --toolbar-hover: #00000009; --toolbar-focus: #0067c0; }
-.hudBarDark button, .hudBarLight button {
-  border-radius: 4px;
-  box-shadow: none;
-  font-weight: 400;
-  transition: background-color 120ms, color 120ms;
-}
-.hudBarDark button:focus-visible, .hudBarLight button:focus-visible {
-  outline: 2px solid var(--toolbar-focus);
-  outline-offset: 2px;
-}
-.mediaCapsuleDark, .mediaCapsuleLight {
-  background: transparent;
-  border-color: transparent;
-  border-radius: 4px;
-  box-shadow: none;
-  padding: 0;
-}
-.mediaCapsuleDark button:hover, .mediaCapsuleLight button:hover { background: var(--toolbar-hover); }
-.sourcePillDark, .sourcePillLight, .languagePillDark, .languagePillLight { border-radius: 4px; }
-.languagePillDark { background: #2d2d2d; border-color: #454545; }
-.languagePillLight { background: #fff; border-color: #dedede; }
-.languageMenuPanel, .languageMenuPanelLight { border-radius: 8px; padding: 4px; }
-.languageMenuPanel { background: #292929; border-color: #454545; }
-.languageMenuItem, .languageMenuItemLight { border-radius: 4px; padding: 8px 10px; font-size: 12px; }
-.languageMenuItemActive { background: #60cdff18 !important; color: #60cdff !important; }
-.languageMenuItemActiveLight { background: #0067c010 !important; color: #0067c0 !important; }
-.languageMenuScroll::-webkit-scrollbar-thumb:hover { background: #888; }
-.windowControlCloseDark:hover, .windowControlCloseLight:hover { color: white !important; background: #c42b1c !important; }
-.recGlowActive { animation: none; }
 .hudBarDark [data-testid="launch-record-button"]:not(:disabled):not([data-paused="true"]),
-.hudBarLight [data-testid="launch-record-button"]:not(:disabled):not([data-paused="true"]) { background: #c42b1c; color: white; border-color: #b3261b; }
+.hudBarLight [data-testid="launch-record-button"]:not(:disabled):not([data-paused="true"]) {
+	background: #d73343;
+	color: white;
+	border-color: #b3261b;
+}
 .hudBarDark [data-testid="launch-record-button"]:not(:disabled):not([data-paused="true"]):hover,
-.hudBarLight [data-testid="launch-record-button"]:not(:disabled):not([data-paused="true"]):hover { background: #b42619; }
+.hudBarLight [data-testid="launch-record-button"]:not(:disabled):not([data-paused="true"]):hover {
+	background: #b42619;
+}
 .hudBarDark [data-testid="launch-record-button"] span,
-.hudBarLight [data-testid="launch-record-button"] span { color: inherit; }
+.hudBarLight [data-testid="launch-record-button"] span {
+	color: inherit;
+}
 .hudBarDark [data-testid="launch-record-button"] .rounded-full,
-.hudBarLight [data-testid="launch-record-button"] .rounded-full { background: currentColor; box-shadow: none; animation: none; }
+.hudBarLight [data-testid="launch-record-button"] .rounded-full {
+	background: currentColor;
+	box-shadow: none;
+	animation: none;
+}
